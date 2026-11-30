@@ -231,7 +231,7 @@ def load_lessons():
 
 def meta_from_changelog():
     text = open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8').read()
-    m = re.search(r'##\s*v(\d+\.\d+(?:\.\d+)?)\s*—\s*(\d{4})-(\d{2})-(\d{2})', text)
+    m = re.search(r'##\s*(?:安装包\s*)?v(\d+\.\d+(?:\.\d+)?)\s*(?:—|·)\s*(\d{4})-(\d{2})-(\d{2})', text)
     if not m:
         return 'v0.0', '二〇二六年十一月'
     ver, y, mo, _d = m.groups()
@@ -442,6 +442,117 @@ def toc_page_next():
             '</div>' % '\n'.join(grp))
 
 
+
+
+NAV_A = 'style="color:#A2503B;text-decoration:none"'
+NAV_OPEN = ('<!--seo:nav--><nav style="max-width:760px;margin:48px auto 0;'
+            'padding:18px 28px 40px;border-top:1px solid rgba(0,0,0,.12);display:flex;'
+            'flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;'
+            'font-family:Noto Sans SC,sans-serif;color:#7B6E5C">')
+NAV_CLOSE = '</nav><!--/seo:nav-->'
+# 第 1–5 课的单课页不在此列，第 6 课的上一课需单独给
+FIVE = ('05', '昔孟母，择邻处。子不学，断机杼。')
+
+
+def nav_lesson(lessons, i, total):
+    """单课页底部的「上一课／下一课」导航，由课次自动排。"""
+    d = lessons[i]
+    n = int(d['n'])
+    items = ['<a href="index.html" %s>三字经·%d 课总目录</a>' % (NAV_A, total)]
+    if i > 0:
+        pv = lessons[i - 1]
+    elif n == 6:
+        pv = {'n': FIVE[0], 'line': FIVE[1]}
+    else:
+        pv = None
+    if pv:
+        items.append('<a href="lesson%02d.html" %s>← 第 %d 课 %s</a>'
+                     % (int(pv['n']), NAV_A, int(pv['n']), pv['line']))
+    if i + 1 < len(lessons):
+        nx = lessons[i + 1]
+        items.append('<a href="lesson%02d.html" %s>第 %d 课 %s →</a>'
+                     % (int(nx['n']), NAV_A, int(nx['n']), nx['line']))
+    items.append('<a href="appendix.html" %s>附录：次第链条</a>' % NAV_A)
+    items.append('<a href="apk.html" %s>安卓 APK 下载</a>' % NAV_A)
+    return NAV_OPEN + ''.join(items) + NAV_CLOSE
+
+
+BASE_URL = 'https://q1z2q3-debug.github.io/daokedao-sanzijing'
+OG_IMAGE = BASE_URL + '/og.png'
+
+
+def _esc(t):
+    return t.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+
+
+def seo_lesson(d):
+    """单课页 SEO 头：由课号与本句生成，不手写。"""
+    n = int(d['n'])
+    url = '%s/lesson%02d.html' % (BASE_URL, n)
+    line = d['line_plain']
+    title = '三字经·第 %d 课 %s｜润泽说' % (n, line)
+    desc = ('《三字经》第 %d 课「%s」：田字格与字源、少儿共读、'
+            '成人研学·古今汇观，附配图与课前次第。' % (n, line))
+    ld = ('{"@context":"https://schema.org","@type":"LearningResource",'
+          '"name":"%s","description":"%s","url":"%s","inLanguage":"zh-Hans",'
+          '"learningResourceType":"读本一课","educationalLevel":"小学低年级",'
+          '"isPartOf":{"@type":"Book","@id":"%s/book.html#book",'
+          '"name":"润泽说 少儿启蒙国学读本《三字经》"},'
+          '"author":{"@type":"Person","name":"润泽"},'
+          '"breadcrumb":{"@type":"BreadcrumbList","itemListElement":['
+          '{"@type":"ListItem","position":1,"name":"三字经·201 课","item":"%s/"},'
+          '{"@type":"ListItem","position":2,"name":"第 %d 课 %s","item":"%s"}]}}'
+          % (_esc(title), _esc(desc), url, BASE_URL, BASE_URL, n, _esc(line), url))
+    return title, ('<!-- seo:begin -->\n'
+                   '<meta name="description" content="%s">\n'
+                   '<meta name="robots" content="index,follow,max-image-preview:large">\n'
+                   '<link rel="canonical" href="%s">\n'
+                   '<meta property="og:type" content="article">\n'
+                   '<meta property="og:site_name" content="润泽说 道可道">\n'
+                   '<meta property="og:title" content="%s">\n'
+                   '<meta property="og:description" content="%s">\n'
+                   '<meta property="og:url" content="%s">\n'
+                   '<meta property="og:image" content="%s">\n'
+                   '<meta name="twitter:card" content="summary_large_image">\n'
+                   '<meta name="twitter:title" content="%s">\n'
+                   '<meta name="twitter:description" content="%s">\n'
+                   '<meta name="twitter:image" content="%s">\n'
+                   '<meta name="author" content="润泽">\n'
+                   '<script type="application/ld+json">%s</script>\n'
+                   '<!-- seo:end -->\n'
+                   % (_esc(desc), url, _esc(title), _esc(desc), url, OG_IMAGE,
+                      _esc(title), _esc(desc), OG_IMAGE, ld))
+
+
+def apply_seo(page, title, seo):
+    """把标题与 SEO 段放进装配器生成的 head（顺序同历代单课页：seo 段 → title → viewport）。"""
+    page = re.sub(r'<title>.*?</title>\n', '', page, count=1)
+    return page.replace('<meta charset="utf-8">\n',
+                        '<meta charset="utf-8">\n\n\n\n\n%s<title>%s</title>\n'
+                        % (seo, title), 1)
+
+SEO_RE = re.compile(r'<!-- seo:begin -->.*?<!-- seo:end -->\n', re.S)
+
+
+def carry_head(html, prev_path):
+    """沿用旧站点的 SEO 头与站点标题。
+
+    这段由发布环节手工写入 docs/book.html，不在装配器内；重建时若直接覆盖，
+    线上 SEO 与 og 卡片会整段消失。以现有成品为准搬过来，--check 才可能通过。
+    """
+    if not os.path.exists(prev_path):
+        return html
+    prev = open(prev_path, encoding='utf-8').read()
+    t = re.search(r'<title>(.*?)</title>', prev, re.S)
+    if t:
+        html = re.sub(r'<title>.*?</title>', '<title>%s</title>' % t.group(1), html, count=1)
+    m = SEO_RE.search(prev)
+    if m:
+        html = html.replace('<meta charset="utf-8">\n',
+                            '<meta charset="utf-8">\n\n\n\n%s' % m.group(0), 1)
+    return html
+
+
 def head_pages(count=5):
     """取第 1–5 课原页（不重排）。
 
@@ -540,6 +651,7 @@ def main():
     name = '三字经·样书·%s课合览.html' % cn_num(n + 5)
     out_book = os.path.join(ROOT, name)
     docs_book = os.path.join(DOCS, 'book.html')
+    html = carry_head(html, docs_book)
 
     # 站点轻册：图落 docs/assets/，正文只写相对路径
     light, used = externalize(html, 'assets/')
@@ -572,8 +684,12 @@ def main():
         all_used = set(used)
         for d in lessons:
             p = os.path.join(DOCS, 'lesson%02d.html' % int(d['n']))
-            page = (B.head('%s　%s——润泽说·少儿启蒙国学读本' % (d['no_short'], d['line_plain']), d['fav'], css)
+            title, seo = seo_lesson(d)
+            page = (B.head(title, d['fav'], css)
                     + B.kid_page(d, 2 * int(d['n'])) + '\n' + B.adult_page(d, 2 * int(d['n']) + 1) + B.TAIL)
+            page = apply_seo(page, title, seo)
+            page = page.replace(B.TAIL, '\n</div>\n\n' + nav_lesson(lessons, lessons.index(d), n + 5)
+                                + '\n\n</body>\n</html>\n', 1)
             page, u = externalize(page, 'assets/')
             all_used |= u
             open(p, 'w', encoding='utf-8').write(page)

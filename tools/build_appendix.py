@@ -56,7 +56,6 @@ def lessons():
 ]
 异文 = [
     ('第十一、十二课', '十七世', '十六世', '正文从通行本'),
-    ('第十七课', '弟于长', '悌于长', '正文从通行本'),
     ('第一百一十八课', '子思笔', '乃孔伋', '正文从通行本'),
     ('第二百零一课', '當講求', '当讲究', '正文从通行本'),
     ('第六十二课', '臊（《素问》）', '膻（童蒙本）', '正文从童蒙本'),
@@ -71,6 +70,38 @@ def full(line):
     line = line.strip()
     return line if line.endswith('。') else line + '。'
 
+
+
+BASE_URL = 'https://q1z2q3-debug.github.io/daokedao-sanzijing'
+APPENDIX_SEO = ('<!-- seo:begin -->\n'
+ '<meta name="description" content="《三字经》201 课次第链条全表、甲补十八课、乙复原三处、丙异文四则、丁口径说明。">\n'
+ '<meta name="robots" content="index,follow,max-image-preview:large">\n'
+ '<link rel="canonical" href="%(u)s/appendix.html">\n'
+ '<meta property="og:type" content="article">\n'
+ '<meta property="og:site_name" content="润泽说 道可道">\n'
+ '<meta property="og:title" content="三字经·附录 次第链条与经文对照｜润泽说">\n'
+ '<meta property="og:description" content="《三字经》201 课次第链条全表、甲补十八课、乙复原三处、丙异文四则、丁口径说明。">\n'
+ '<meta property="og:url" content="%(u)s/appendix.html">\n'
+ '<meta property="og:image" content="%(u)s/og.png">\n'
+ '<meta name="twitter:card" content="summary_large_image">\n'
+ '<meta name="twitter:title" content="三字经·附录 次第链条与经文对照｜润泽说">\n'
+ '<meta name="twitter:description" content="《三字经》201 课次第链条全表、甲补十八课、乙复原三处、丙异文四则、丁口径说明。">\n'
+ '<meta name="twitter:image" content="%(u)s/og.png">\n'
+ '<meta name="author" content="润泽">\n'
+ '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage",'
+ '"name":"三字经·附录 次第链条与经文对照","url":"%(u)s/appendix.html","inLanguage":"zh-Hans"}</script>\n'
+ '<!-- seo:end -->\n')
+
+
+def with_seo(page):
+    """附录页头部：SEO 段与站点标题（与历代附录页一致）。"""
+    seo = APPENDIX_SEO % {'u': BASE_URL}
+    page = page.replace('<title>三字经·附录 次第链条与经文对照</title>\n', '', 1)
+    page = page.replace('<meta charset="utf-8">\n',
+                        '<meta charset="utf-8">%s%s'
+                        '<title>三字经·附录 次第链条与经文对照｜润泽说</title>\n'
+                        % ('\n' * 15, seo), 1)
+    return page
 
 def main():
     D = lessons()
@@ -100,7 +131,7 @@ def main():
            '| 课 | 现文 | 底本 | 说明 |', '|---|---|---|---|']
     for n, base, note in 改:
         md.append('| %d | %s | %s | %s |' % (n, D[n]['line_plain'], base, note))
-    md += ['', '### 丙 异文存此不校（5）', '',
+    md += ['', '### 丙 异文存此不校（4）', '',
            '两本皆通者存此不校，仅于成人页标出。', '',
            '| 处 | 清版 | 通行本 | 处置 |', '|---|---|---|---|']
     for a1, a2, a3, a4 in 异文:
@@ -185,7 +216,7 @@ h2 + .lede{margin-top:10px}
 <div class="sub2">乙 改笔复元（3）</div>
 <div class="lede">底本原句与现文对照；旧稿改笔之文不入本表。</div>
 <div class="cards">''' + 改html + '''</div>
-<div class="sub2">丙 异文存此不校（5）</div>
+<div class="sub2">丙 异文存此不校（4）</div>
 <div class="lede">两本皆通者存此不校，仅于成人页标出。</div>
 <div class="cards">''' + 异html + '''</div>
 <div class="sub2">丁 校读口径</div>
@@ -193,6 +224,7 @@ h2 + .lede{margin-top:10px}
 <li>原版有而本书缺者补；作者改笔而失原貌者复；异文可两存者存此不校。</li>
 <li>全书 201 课、402 图位；补 18 课、复 3 处。删并之课不入本附录。</li>
 <li>异文释义只入成人页，少儿页不载，免乱正文。</li>
+<li>第十九课「弟于长」从通行本作「悌于长」，底本作「弟」系通假：<b>此为全书唯一改从通行本处，不复两存</b>（见校勘表第六节）。</li>
 </ul>
 </div>
 
@@ -201,6 +233,7 @@ h2 + .lede{margin-top:10px}
 </body>
 </html>
 '''
+    page = with_seo(page)
     open(os.path.join(DOCS, 'appendix.html'), 'w', encoding='utf-8').write(page)
     print('ok', len(md), 'md lines; html', len(page))
 
