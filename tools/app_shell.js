@@ -14,7 +14,7 @@
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
   var total = 201;
   var state = {
-    n: LS.get('n', 1), zoom: LS.get('zoom', 1), night: LS.get('night', 0),
+    n: LS.get('n', 1), zoom: LS.get('zoom', 3), night: LS.get('night', 0),
     read: LS.get('read', {}), fav: LS.get('fav', {}), y: LS.get('y', {})
   };
 
@@ -35,12 +35,24 @@
   }
   function applyZoom() {
     var b = bridge();
-    var levels = [90, 100, 112, 125];
+    var levels = [80, 90, 100, 112, 125];
     var pct = levels[state.zoom - 1] || 100;
     if (b && b.setTextZoom) { try { b.setTextZoom(pct); } catch (e) {} }
   }
   function applyNight() {
     document.documentElement.className = state.night ? 'theme-night' : 'theme-paper';
+  }
+
+  function updateProg() {
+    var el = document.getElementById('progI');
+    if (!el) return;
+    var page = byN[state.n];
+    var vh = window.innerHeight || 800, y = window.scrollY;
+    if (!page) { el.style.width = '0%'; return; }
+    var r = page.getBoundingClientRect();
+    var top = y + r.top, h = r.height;
+    var p = (y - top + vh * 0.6) / Math.max(1, h - vh * 0.4);
+    el.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%';
   }
 
   /* ---------- 显示 ---------- */
@@ -66,6 +78,7 @@
       window.scrollTo(0, typeof y === 'number' ? y : 0);
     }
     markCurrentInToc();
+    updateProg();
   }
   function showAux(k) {
     secs.forEach(function (s) { s.style.display = 'none'; });
@@ -177,8 +190,32 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  /* ---------- 手势翻课（左右滑；纵向滚动不抢） ---------- */
+  var t0 = null;
+  document.getElementById('stage').addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || anySheetOpen()) { t0 = null; return; }
+    var t = e.touches[0];
+    t0 = { x: t.clientX, y: t.clientY, tm: Date.now() };
+  }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', function (e) {
+    if (!t0 || !e.changedTouches.length) { t0 = null; return; }
+    var t = e.changedTouches[0];
+    var dx = t.clientX - t0.x, dy = t.clientY - t0.y, dt = Date.now() - t0.tm;
+    t0 = null;
+    if (dt > 700 || Math.abs(dy) > 46 || Math.abs(dx) < 72) return;
+    if (dx < 0 && state.n > 0) show(state.n + 1);
+    else if (dx > 0 && state.n > 1) show(state.n - 1);
+  }, { passive: true });
+
   /* ---------- 事件 ---------- */
   document.getElementById('btnToc').addEventListener('click', function () { openSheet('drawer'); });
+  var tt = document.getElementById('toolsToggle');
+  if (tt) tt.addEventListener('click', function (e) { e.stopPropagation(); document.body.classList.toggle('tools-on'); });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('tools-on')) return;
+    if (e.target.closest('#tools') || e.target.closest('#toolsToggle')) return;
+    document.body.classList.remove('tools-on');
+  });
   document.getElementById('mask').addEventListener('click', closeSheets);
   document.querySelectorAll('[data-close]').forEach(function (b) {
     b.addEventListener('click', function () { closeSheets(); });
@@ -208,8 +245,8 @@
   document.querySelectorAll('#tools button').forEach(function (b) {
     b.addEventListener('click', function () {
       var a = b.dataset.act;
-      if (a === 'smaller') { state.zoom = Math.max(1, state.zoom - 1); applyZoom(); LS.set('zoom', state.zoom); toast('字号 ' + [90, 100, 112, 125][state.zoom - 1] + '%'); }
-      if (a === 'bigger') { state.zoom = Math.min(4, state.zoom + 1); applyZoom(); LS.set('zoom', state.zoom); toast('字号 ' + [90, 100, 112, 125][state.zoom - 1] + '%'); }
+      if (a === 'smaller') { state.zoom = Math.max(1, state.zoom - 1); applyZoom(); LS.set('zoom', state.zoom); toast('字号 ' + [80, 90, 100, 112, 125][state.zoom - 1] + '%'); }
+      if (a === 'bigger') { state.zoom = Math.min(5, state.zoom + 1); applyZoom(); LS.set('zoom', state.zoom); toast('字号 ' + [80, 90, 100, 112, 125][state.zoom - 1] + '%'); }
       if (a === 'night') { state.night = state.night ? 0 : 1; applyNight(); LS.set('night', state.night); b.classList.toggle('active', !!state.night); }
       if (a === 'search') openSheet('search');
       if (a === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -230,6 +267,8 @@
           if (!state.read[state.n]) { state.read[state.n] = 1; LS.set('read', state.read); }
         }
       }
+      updateProg();
+      if (window.scrollY > 30) document.body.classList.remove('tools-on');
     }, 200);
   }, { passive: true });
 

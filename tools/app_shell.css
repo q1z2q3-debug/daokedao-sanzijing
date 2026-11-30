@@ -24,6 +24,11 @@ body{
 #nowNo{display:block;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.22em;color:#A2503B;font-weight:400}
 #nowTi{display:block;font-size:15px;color:#2F2A24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #btnFav .on{color:#A2503B}
+/* 本课阅读进度（顶栏下一条赭线，随滚动生长） */
+#prog{position:sticky;top:var(--bar-h);z-index:29;height:2px;background:#E7DDC8}
+#prog i{display:block;height:2px;width:0;background:#A2503B;transition:width .18s linear}
+html.theme-night #prog{background:#2C2620}
+html.theme-night #prog i{background:#C0805F}
 /* 底栏 */
 #bar2{
   position:fixed;left:0;right:0;bottom:0;z-index:31;
@@ -40,9 +45,19 @@ body{
 #pgn .sl{opacity:.6}
 /* 工具条（浮在底栏上方右侧） */
 #tools{
-  position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:29;
+  position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:29;
   display:flex;flex-direction:column;gap:8px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s;
 }
+body.tools-on #tools{opacity:1;pointer-events:auto;transform:none}
+#toolsToggle{
+  position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:29;
+  width:44px;height:44px;border-radius:50%;border:1px solid #E0D5BF;
+  background:rgba(252,248,239,.94);color:#8A6A56;font-size:15px;font-family:"Noto Serif SC",Georgia,serif;
+  cursor:pointer;box-shadow:0 2px 8px rgba(60,45,30,.10);
+}
+body.tools-on #toolsToggle{background:#A2503B;color:#FBF6EA;border-color:#A2503B}
+html.theme-night #toolsToggle{background:rgba(34,29,23,.94);color:#D8CCB4;border-color:#3A332A}
 #tools button{
   width:44px;height:44px;border-radius:50%;border:1px solid #E0D5BF;
   background:rgba(252,248,239,.94);color:#5B5142;font-size:12px;
@@ -50,6 +65,17 @@ body{
   box-shadow:0 2px 8px rgba(60,45,30,.10);
 }
 #tools button.active{background:#A2503B;color:#FBF6EA;border-color:#A2503B}
+/* 手机端书页：边距放宽，框线随之内收，不贴字 */
+@media(max-width:760px){
+  .book-wrap{padding:10px 6px 40px}
+  .book-wrap .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide):not(.ax),
+  .book-wrap .adult{padding:34px 30px 58px}
+  .book-wrap .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide):not(.ax)::after,
+  .book-wrap .adult::after{inset:12px}
+  .book-wrap .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide):not(.ax)::before,
+  .book-wrap .adult::before{inset:18px}
+  .book-wrap .page{margin:0 0 10px}
+}
 /* 抽屉 */
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:40;height:78vh;

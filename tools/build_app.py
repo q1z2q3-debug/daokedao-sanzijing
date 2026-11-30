@@ -101,6 +101,8 @@ def main():
 
     appendix = build_appendix_page()
 
+    ensure_fonts(s)
+
     app_css = open(os.path.join(HERE, 'app_shell.css'), encoding='utf-8').read()
     app_js = open(os.path.join(HERE, 'app_shell.js'), encoding='utf-8').read()
 
@@ -128,6 +130,8 @@ def main():
   <button id="btnFav" aria-label="收藏"><span class="ic" id="favIc">☆</span></button>
 </header>
 
+<div id="prog"><i id="progI"></i></div>
+
 <main id="stage">%s</main>
 
 <nav id="bar2">
@@ -136,6 +140,7 @@ def main():
   <button id="next">下一课 ›</button>
 </nav>
 
+<button id="toolsToggle" aria-label="阅读设置">Aa</button>
 <div id="tools">
   <button data-act="smaller">A−</button>
   <button data-act="bigger">A+</button>
@@ -163,11 +168,38 @@ def main():
 <script>%s</script>
 </body>
 </html>
-''' % (css, app_css, body, json.dumps(toc, ensure_ascii=False), json.dumps(segs, ensure_ascii=False), app_js)
+''' % (css, FONT_CSS + app_css, body, json.dumps(toc, ensure_ascii=False), json.dumps(segs, ensure_ascii=False), app_js)
 
     p = os.path.join(OUTDIR, 'app.html')
     open(p, 'w', encoding='utf-8').write(html)
     print('app.html', round(os.path.getsize(p) / 1e6, 1), 'MB; imgs', len(cache), '; lessons', len(lessons))
+
+
+FONT_CSS = '''@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/serif-Regular.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/serif-Bold.woff2") format("woff2")}
+'''
+
+
+def ensure_fonts(html):
+    """按全书实际用字裁宋体子集（两档），落 app/assets/fonts/；Android 不自带中文宋体，不内嵌即掉成黑体。"""
+    import html as H, subprocess
+    d = os.path.join(OUTDIR, 'fonts')
+    os.makedirs(d, exist_ok=True)
+    t = re.sub(r'<(script|style)[\s\S]*?</\1>', '', html)
+    t = H.unescape(re.sub(r'<<[^>]+>', '', t))
+    cs = set(ch for ch in t if ch.strip())
+    cs |= set(' 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ，。、；：？！「」『』（）《》…—·“”‘’∕/')
+    txt = os.path.join(d, '_chars.txt')
+    open(txt, 'w', encoding='utf-8').write(''.join(sorted(cs)))
+    for w in ('Regular', 'Bold'):
+        out = os.path.join(d, 'serif-%s.woff2' % w)
+        subprocess.run([sys.executable, '-m', 'fontTools.subset',
+                        '/usr/share/fonts/opentype/noto/NotoSerifCJK-%s.ttc' % w,
+                        '--font-number=2', '--text-file=' + txt, '--flavor=woff2',
+                        '--layout-features=', '--no-hinting', '--desubroutinize',
+                        '--output-file=' + out], check=True)
+    os.remove(txt)
+    print('fonts', len(cs), 'chars', round(os.path.getsize(os.path.join(d, 'serif-Regular.woff2')) / 1e6, 2), 'MB x2')
 
 
 def build_appendix_page():
