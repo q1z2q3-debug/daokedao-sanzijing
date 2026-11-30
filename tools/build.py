@@ -55,6 +55,13 @@ def head(title, fav_char, css):
 TAIL = '\n</div>\n\n</body>\n</html>\n'
 
 
+def mark_page(html, d, kind):
+    '''按标注表在本页 HTML 上包 <mark>；幂等，最多两处。'''
+    for frag in MK.for_lesson(int(d['n']), kind):
+        html, _ = MK.mark_html(html, frag)
+    return html
+
+
 def _mark_first(text, pool):
     '''在本段里标出池中第一句命中，命中即从池中移除。'''
     for frag in list(pool):
@@ -88,14 +95,9 @@ def kid_page(d, folio):
         cols = [grid_col('① 先读右列', d['col_r']),
                 grid_col('② 再读左列', d['col_l'])]
     body = []
-    _kid_left = list(MK.for_lesson(int(d['n']), 'kid'))
     for block in d['kid']:
         kind = block[0]
         text = block[1] if kind in ('p', 'lead', 'fig', 'ph') else ''
-        if kind in ('p', 'lead') and _kid_left:
-            t2, ok = _mark_first(text, _kid_left)
-            if ok:
-                text = t2
         if kind == 'p':
             body.append('    <p>%s</p>' % text)
         elif kind == 'lead':
@@ -168,14 +170,7 @@ def kid_page(d, folio):
 
 def adult_page(d, folio):
     secs = []
-    _ad_left = list(MK.for_lesson(int(d['n']), 'adult'))
     for (num, paras) in d['adult']:
-        for i, p in enumerate(paras):
-            if not _ad_left:
-                break
-            t2, ok = _mark_first(p, _ad_left)
-            if ok:
-                paras[i] = t2
         body = ''.join('    <p>%s</p>\n' % p for p in paras)
         secs.append('  <section class="sect"><span class="num">%s</span>\n'
                     '    <div class="secbody">\n%s    </div></section>\n' % (num, body))
@@ -209,8 +204,8 @@ def main(lessons):
     new_pages = []
     for i, d in enumerate(lessons):
         folio = 2 * (int(d['n']) )  # 少儿页
-        kid = kid_page(d, folio)
-        adult = adult_page(d, folio + 1)
+        kid = mark_page(kid_page(d, folio), d, 'kid')
+        adult = mark_page(adult_page(d, folio + 1), d, 'adult')
         new_pages.append(kid + adult)
 
         single = head('三字经·%s｜%s（样张）' % (d['no_short'], d['line_plain']), d['fav'], css) + kid + adult + TAIL
