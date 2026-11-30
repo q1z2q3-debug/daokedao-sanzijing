@@ -12,6 +12,10 @@
 import base64
 import os
 import re
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marks_v11 as MK  # 一处亮：浅赭底 mark 标注表
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, '三字经·第五课样张.html')
@@ -51,6 +55,16 @@ def head(title, fav_char, css):
 TAIL = '\n</div>\n\n</body>\n</html>\n'
 
 
+def _mark_first(text, pool):
+    '''在本段里标出池中第一句命中，命中即从池中移除。'''
+    for frag in list(pool):
+        t2, ok = MK.mark_text(text, frag)
+        if ok:
+            pool.remove(frag)
+            return t2, True
+    return text, False
+
+
 def img_tag(fname, alt, cap):
     path = os.path.join(ASSETS, fname)
     data = base64.b64encode(open(path, 'rb').read()).decode()
@@ -74,12 +88,18 @@ def kid_page(d, folio):
         cols = [grid_col('① 先读右列', d['col_r']),
                 grid_col('② 再读左列', d['col_l'])]
     body = []
+    _kid_left = list(MK.for_lesson(int(d['n']), 'kid'))
     for block in d['kid']:
         kind = block[0]
+        text = block[1] if kind in ('p', 'lead', 'fig', 'ph') else ''
+        if kind in ('p', 'lead') and _kid_left:
+            t2, ok = _mark_first(text, _kid_left)
+            if ok:
+                text = t2
         if kind == 'p':
-            body.append('    <p>%s</p>' % block[1])
+            body.append('    <p>%s</p>' % text)
         elif kind == 'lead':
-            body.append('    <p class="lead">%s</p>' % block[1])
+            body.append('    <p class="lead">%s</p>' % text)
         elif kind == 'fig':
             body.append('    ' + img_tag(block[1], block[2], block[3]))
         elif kind == 'ph':
@@ -148,7 +168,14 @@ def kid_page(d, folio):
 
 def adult_page(d, folio):
     secs = []
+    _ad_left = list(MK.for_lesson(int(d['n']), 'adult'))
     for (num, paras) in d['adult']:
+        for i, p in enumerate(paras):
+            if not _ad_left:
+                break
+            t2, ok = _mark_first(p, _ad_left)
+            if ok:
+                paras[i] = t2
         body = ''.join('    <p>%s</p>\n' % p for p in paras)
         secs.append('  <section class="sect"><span class="num">%s</span>\n'
                     '    <div class="secbody">\n%s    </div></section>\n' % (num, body))
