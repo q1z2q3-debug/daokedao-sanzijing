@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -363,36 +466,44 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>汤伐夏，国号商</h2>
   <div class="meta">汤伐夏，国号商 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>汤，商汤，子履，商族首领；伐，吊民伐罪，奉正理而讨有罪，与侵、袭有别；夏，指夏桀，夏末之君；国号商，新朝定名。</p>
-  <p>全句释义：夏桀暴虐，成汤顺民心而兴师讨之，覆夏之政，立新朝，定国号为商。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）世袭与革命的边界</b></p>
-  <p>家天下既立血脉传承之框，此框自带一缺：德行不可世袭。禅让是选贤在先，世袭是定血脉在先，以德行为隐约束；一旦君德尽失，约束失效，便有「伐」之因缘。</p>
-  <p>须分清：古人所许之革命，非随意造反，其前提是在上者弃仁虐民、民心尽失。这不是鼓励动乱，而是给秩序留一道自我校正的通道。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>我们常以为，只要制度条文齐备，一切自安。「汤伐夏」提醒：任何制度框架，都须由人的本心德行承托。条文是外缘，仁心与同理心是底盘；底盘一坏，再完备的框架亦崩。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>夏、商、征伐、国号、王权，全是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：安民之仁是空，恒常不易；夏、商、世袭、征伐，是不同持用之相，相有生灭更替。不可执某一王朝、某一套传承为实相。</p>
-  <p>呼应「本乎数」：一治一乱，一承一革，阴阳往复，是数的自然流转。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：凡所有相，皆是虚妄。王朝兴衰，皆因缘之相。</p>
-  <p>《道德经》：兵者不祥之器，不得已而用之。吊民伐罪，起于不得已，非乐于战。</p>
-  <p>《坛经》：法无定法。传承、治理之法，随因缘而调。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：失道而后德，失德而后仁……夏桀之世，正是逐层背离本心，秩序由是崩坏。</p>
-  <p>《庄子》：贵贱有时，未可以为常也。王权名号，无恒常者。</p>
-  <p>串联前文：由公天下而家天下，由家天下而伐罪革鼎，一路所见：外在治理之相不断流转，教化落点始终回归本心仁德。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 夏传子，家天下 → <b>汤伐夏，国号商</b></p>
-  <p>呼应「曰仁义，礼智信」：汤伐夏，正是以仁义为衡量权柄之标尺；</p>
-  <p>呼应「教之道，贵以专」：专守安民仁德，不死守世袭之形；</p>
-  <p>呼应「玉不琢，不成器」：王朝更迭，亦是人间秩序自我打磨、自我校正的过程。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>汤，商汤，子履，商族首领；伐，吊民伐罪，奉正理而讨有罪，与侵、袭有别；夏，指夏桀，夏末之君；国号商，新朝定名。</p>
+    <p>全句释义：夏桀暴虐，成汤顺民心而兴师讨之，覆夏之政，立新朝，定国号为商。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）世袭与革命的边界</b></p>
+    <p>家天下既立血脉传承之框，此框自带一缺：德行不可世袭。禅让是选贤在先，世袭是定血脉在先，以德行为隐约束；一旦君德尽失，约束失效，便有「伐」之因缘。</p>
+    <p>须分清：古人所许之革命，非随意造反，其前提是在上者弃仁虐民、民心尽失。这不是鼓励动乱，而是给秩序留一道自我校正的通道。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>我们常以为，只要制度条文齐备，一切自安。「汤伐夏」提醒：任何制度框架，都须由人的本心德行承托。条文是外缘，仁心与同理心是底盘；底盘一坏，再完备的框架亦崩。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>夏、商、征伐、国号、王权，全是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：安民之仁是空，恒常不易；夏、商、世袭、征伐，是不同持用之相，相有生灭更替。不可执某一王朝、某一套传承为实相。</p>
+    <p>呼应「本乎数」：一治一乱，一承一革，阴阳往复，是数的自然流转。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：凡所有相，皆是虚妄。王朝兴衰，皆因缘之相。</p>
+    <p>《道德经》：兵者不祥之器，不得已而用之。吊民伐罪，起于不得已，非乐于战。</p>
+    <p>《坛经》：法无定法。传承、治理之法，随因缘而调。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：失道而后德，失德而后仁……夏桀之世，正是逐层背离本心，秩序由是崩坏。</p>
+    <p>《庄子》：贵贱有时，未可以为常也。王权名号，无恒常者。</p>
+    <p>串联前文：由公天下而家天下，由家天下而伐罪革鼎，一路所见：外在治理之相不断流转，教化落点始终回归本心仁德。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 夏传子，家天下 → <b>汤伐夏，国号商</b></p>
+    <p>呼应「曰仁义，礼智信」：汤伐夏，正是以仁义为衡量权柄之标尺；</p>
+    <p>呼应「教之道，贵以专」：专守安民仁德，不死守世袭之形；</p>
+    <p>呼应「玉不琢，不成器」：王朝更迭，亦是人间秩序自我打磨、自我校正的过程。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

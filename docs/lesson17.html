@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -345,23 +448,31 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>孝于亲，所当执</h2>
   <div class="meta">《说文》字训　｜　由事入理　｜　《论语》色难　｜　德性作为稳定倾向</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>执，《说文》「捕也」，引申为持守、固守。全句：对于双亲的孝爱体恤，是人子应当长久持守的本分。</p>
-  <p>承接上则黄香典故：前面举范例，此处提炼宗旨，由事入理。四句一组，构成「事例—纲领」的完整段落。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p>勘误重点：后世常把「执」解读为固执恪守旧礼、无条件服从长辈，这是偏失。</p>
-  <p>本句的层级是：孝的内核是爱敬体恤，这是应当持守的；表达孝的方法、仪节，可以随时代变通。</p>
-  <p>《论语》「色难」正是此处注脚：最难的不是物质奉养，是长久保有温和敬顺的态度。一时善待容易，长久不变很难，这才是本句重心。</p>
-  <p>权责双向：孝是子女的本分，但本分不等于无限度牺牲。人伦是双向滋养，慈与敬互为呼应。</p>
-  <span class="num">三 · 中西对照</span>
-  <p><b>《孝经》</b>：「立身行道，扬名于后世，以显父母，孝之终也。」根基始终在事亲之敬。</p>
-  <p><b>德性伦理学</b>：德性不是单次善行，而是持续稳定的人格倾向，反复践行方能成型，与「执」同义。</p>
-  <p><b>依恋理论</b>：稳定、持续的温情互动，塑造稳定的共情人格；短暂的善意，很难内化为人格底色。</p>
-  <p><b>反向思辨</b>：长久持守的伦理，极易滑向固化枷锁。必须分清：内核可守，形式可变；敬心长存，不代表放弃理性判断。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>整条脉络连贯落地：为人子，方少时（时节）→ 亲师友，习礼仪（向外修习分寸）→ 香九龄，能温席（事例示范）→ 孝于亲，所当执（守住本心、长久自持）。</p>
-  <p>呼应第十二课「玉不琢，不成器」：孝心也是璞玉之质，需要持续打磨持守。</p>
-  <p>呼应第四课「教之道，贵以专」：家庭教化稳定一贯，才利于孩子守住这份仁爱，不容易随习气流转。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>执，《说文》「捕也」，引申为持守、固守。全句：对于双亲的孝爱体恤，是人子应当长久持守的本分。</p>
+    <p>承接上则黄香典故：前面举范例，此处提炼宗旨，由事入理。四句一组，构成「事例—纲领」的完整段落。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p>勘误重点：后世常把「执」解读为固执恪守旧礼、无条件服从长辈，这是偏失。</p>
+    <p>本句的层级是：孝的内核是爱敬体恤，这是应当持守的；表达孝的方法、仪节，可以随时代变通。</p>
+    <p>《论语》「色难」正是此处注脚：最难的不是物质奉养，是长久保有温和敬顺的态度。一时善待容易，长久不变很难，这才是本句重心。</p>
+    <p>权责双向：孝是子女的本分，但本分不等于无限度牺牲。人伦是双向滋养，慈与敬互为呼应。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 中西对照</span>
+    <div class="secbody">
+    <p><b>《孝经》</b>：「立身行道，扬名于后世，以显父母，孝之终也。」根基始终在事亲之敬。</p>
+    <p><b>德性伦理学</b>：德性不是单次善行，而是持续稳定的人格倾向，反复践行方能成型，与「执」同义。</p>
+    <p><b>依恋理论</b>：稳定、持续的温情互动，塑造稳定的共情人格；短暂的善意，很难内化为人格底色。</p>
+    <p><b>反向思辨</b>：长久持守的伦理，极易滑向固化枷锁。必须分清：内核可守，形式可变；敬心长存，不代表放弃理性判断。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>整条脉络连贯落地：为人子，方少时（时节）→ 亲师友，习礼仪（向外修习分寸）→ 香九龄，能温席（事例示范）→ 孝于亲，所当执（守住本心、长久自持）。</p>
+    <p>呼应第十二课「玉不琢，不成器」：孝心也是璞玉之质，需要持续打磨持守。</p>
+    <p>呼应第四课「教之道，贵以专」：家庭教化稳定一贯，才利于孩子守住这份仁爱，不容易随习气流转。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

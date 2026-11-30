@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,24 +445,32 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>此六谷，人所食</h2>
   <div class="meta">所食二字　｜　相待假名　｜　资具与目的　｜　一饭之般若</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>食，取之以养身。</p>
-  <p>全句释义：此稻粱菽麦黍稷六谷，是人择取、耕植，用以滋养色身。把天地生化之物，接入人的生命脉络，完成天人相接的一层日用缘起。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）相待假名的核心义理。</b>草木只是草木。对人而言，籽粒饱满、宜于充饥滋养，名为「谷」；其余草木不适宜食用，便唤作杂草。换到虫鸟的视角，野草的种子、花叶，也是它们的食粮。这就是经文暗藏的一层：一切名相，都是相待而立，恰是「佛说A，即非A，是名A」的现成示例。没有独立实存、恒常不变的「粮食」自性。</p>
-  <p><b>（二）对照当下现代语境。</b>现代农学、营养学，会分析谷物的营养成分；经文不做成分辨析，重在体用次第。修行与修身，都不否定色身的供养，但警戒一件事：把资养的工具，变成追逐的目标。当代很多内耗，就来自不断刺激食欲、消费欲，把维持生命的饮食，变成享乐竞赛。</p>
-  <p><b>（三）般若范式互参。</b>六谷、食者、滋养之效，三者因缘和合，缺一不可。联动空杯模型：虚空自性为本，水土、时节、人力为外缘，六谷、滋养是缘起显现。谷不能独立自存，人的色身也不能脱离外缘滋养；但二者都不是本体。</p>
-  <p>呼应「本乎数」：六是前面约定的归类之数，不代表天地间可供人食用的谷物只有六种，只是传习取象的方便。</p>
-  <p><b>（四）延伸义理。</b>《金刚经》第十七分：「所言一切法者，即非一切法，是故名一切法。」这里以日常饮食直观演示：同样一粒谷，在仓中是储粮，种下是种子，入口是滋养，腐坏便是朽物——随缘换名，无固定自性。修行者托钵乞食，也是「取食养身」，但不住食相，正是这一层中道。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>：「知足者富。」知食为资具，知止，即是知足。</p>
-  <p><b>《庄子·逍遥游》</b>：「鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹。」食量本有限，多余的追逐，都是心上的妄相。</p>
-  <p>串联前文：山河、四时、草木鸟兽，都是外缘；到这一句，外缘和我们的五蕴色身直接相接，日用大道就在一饭一食之间。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义即是明了相待缘起，分清资具与目标，不被口腹困住。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就在一餐一饭之中，觉察贪味、知止知足。</p>
-  <p>呼应「教之道，贵以专」：见闻之学由造化万物，落于饮食日用，在最平凡处见般若。</p>
-  <p>次第链条继续延伸：…… → 稻粱菽，麦黍稷 → 本课</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>食，取之以养身。</p>
+    <p>全句释义：此稻粱菽麦黍稷六谷，是人择取、耕植，用以滋养色身。把天地生化之物，接入人的生命脉络，完成天人相接的一层日用缘起。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）相待假名的核心义理。</b>草木只是草木。对人而言，籽粒饱满、宜于充饥滋养，名为「谷」；其余草木不适宜食用，便唤作杂草。换到虫鸟的视角，野草的种子、花叶，也是它们的食粮。这就是经文暗藏的一层：一切名相，都是相待而立，恰是「佛说A，即非A，是名A」的现成示例。没有独立实存、恒常不变的「粮食」自性。</p>
+    <p><b>（二）对照当下现代语境。</b>现代农学、营养学，会分析谷物的营养成分；经文不做成分辨析，重在体用次第。修行与修身，都不否定色身的供养，但警戒一件事：把资养的工具，变成追逐的目标。当代很多内耗，就来自不断刺激食欲、消费欲，把维持生命的饮食，变成享乐竞赛。</p>
+    <p><b>（三）般若范式互参。</b>六谷、食者、滋养之效，三者因缘和合，缺一不可。联动空杯模型：虚空自性为本，水土、时节、人力为外缘，六谷、滋养是缘起显现。谷不能独立自存，人的色身也不能脱离外缘滋养；但二者都不是本体。</p>
+    <p>呼应「本乎数」：六是前面约定的归类之数，不代表天地间可供人食用的谷物只有六种，只是传习取象的方便。</p>
+    <p><b>（四）延伸义理。</b>《金刚经》第十七分：「所言一切法者，即非一切法，是故名一切法。」这里以日常饮食直观演示：同样一粒谷，在仓中是储粮，种下是种子，入口是滋养，腐坏便是朽物——随缘换名，无固定自性。修行者托钵乞食，也是「取食养身」，但不住食相，正是这一层中道。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>：「知足者富。」知食为资具，知止，即是知足。</p>
+    <p><b>《庄子·逍遥游》</b>：「鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹。」食量本有限，多余的追逐，都是心上的妄相。</p>
+    <p>串联前文：山河、四时、草木鸟兽，都是外缘；到这一句，外缘和我们的五蕴色身直接相接，日用大道就在一饭一食之间。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义即是明了相待缘起，分清资具与目标，不被口腹困住。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就在一餐一饭之中，觉察贪味、知止知足。</p>
+    <p>呼应「教之道，贵以专」：见闻之学由造化万物，落于饮食日用，在最平凡处见般若。</p>
+    <p>次第链条继续延伸：…… → 稻粱菽，麦黍稷 → 本课</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

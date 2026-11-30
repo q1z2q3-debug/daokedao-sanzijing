@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -363,51 +466,61 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>为学者，必有初。小学终，至四书</h2>
   <div class="meta">为学者，必有初。小学终，至四书 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>为学，修学、求学；初，始也，根基、入道之首阶。</p>
-  <p>上句释义：但凡修学问道之人，必有起步的根基与先后次第，不可凭空超阶，一蹴而就。</p>
-  <p>小学：古之基础学，包含文字训诂、音韵、名物、礼则、洒扫应对；终，有成、够用，障难渐消；四书：《大学》《中庸》《论语》《孟子》，宋儒定为义理核心典籍。</p>
-  <p>下句释义：基础的小学功夫修习有成，能够独立读懂文句、明辨名物、安守伦常，而后方可进至四书，深究明德、性命、仁义之旨。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）次第与顿悟的中道平衡</b></p>
-  <p>本体系一贯兼容顿渐：自性无先后，是顿；修行安立次第，是渐。</p>
-  <p>“为学者，必有初”，就是渐修的总原则。即便六祖门下顿悟法门，也不是废弃根基；只是利根之人，根基在一念之间顿显，不是没有“初”。</p>
-  <p>反过来，渐修之人，久久扎根，也不可把次第当成实有层级，执着“我在初地、我还未到高处”，生出阶位分别。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>当下学习圈盛行“速成”：求快速开悟、快速读懂古籍、跳过基础直取心法。</p>
-  <p>这句恰是对治：速成大多是虚浮的影子。没有根基的感悟，很容易变成自我感动的知见，遇到异说、疑问，立刻崩塌。</p>
-  <p>不是反对顿悟，是顿悟不可以作为逃避基础功夫的借口。</p>
-  <p>今人读四书两大通病：</p>
-  <p>一是零基础上手，依靠白话译文、短视频解说，拿四书句子做鸡汤，义理浮在表面，遇到版本异文、古字歧义，完全无力分辨；</p>
-  <p>二是长期埋在文献考据，博闻多识，却从未往心性、践行上落实，知识越厚，我慢越重。</p>
-  <p>“小学终，至四书”给出中道：先具备独立读典的能力，再以四书为纲领，向内观照、落地践行。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>次第、初学、阶位，都是因缘假名，是教化的方便。</p>
-  <p>小学、四书的先后次序，都是教化假名，为对治习气而设立。</p>
-  <p>联动三才五蕴太极空杯模型：虚空自性无初无后；为对治众生习气，安立初学、进阶的次第路径。如同杯子空间本无远近，我们自设入口，循序而入。虚空自性本无先后；为破除学人“躐等好高”的习气，安立先小学、后四书的路标。如同入杯观空，先扫清杯壁遮蔽，再体会虚空本体。</p>
-  <p>呼应“本乎数”：万物生必有始，数起于一，一即是初，由一推演万千，治学同此理。由一而进，由器入道，数序递进，由繁文名物，收摄于心性之一。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：一切法如筏喻。次第就是筏，用来载渡学人，渡河之后不必执着阶位。筏喻，小学是前一段筏程，四书是向彼岸的主航，筏非彼岸，渡河当舍。</p>
-  <p>《道德经》：合抱之木，生于毫末；九层之台，起于累土，正是“必有初”。为学日益，为道日损。小学属于日益，积累文字名物；四书导向日损，省察私欲、复归明德。</p>
-  <p>《坛经》：迷时渐修，悟即刹那。刹那之悟，也不能否定渐修扎根的价值。佛法在世间，不离世间觉。小学的日用伦常，就是世间；四书明德良知，就是觉，本不相离。</p>
-  <p><b>（4）次第的转关：向外积累，转向向内明心</b></p>
-  <p>前面训诂、句读，都属于小学范畴。小学解决“看得懂”；四书解决“做得到、明本心”。</p>
-  <p>这不是割裂两段学问：小学里面也含人伦，四书里面也离不开训诂。二者是侧重不同：小学重在器、文、事；四书重在体、心、德。</p>
-  <p>“终”是一个关键分寸：不是要穷尽所有异文冷僻名相，而是不再被文字卡住，有能力去辨析义理。这就回答上一课的疑问：初阶完成，以“读典无障碍、伦常有本分”为标尺，而非见闻数量。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：天下难事，必作于易；天下大事，必作于细。初学，就是易、细的开端。九层之台，起于累土。小学就是累土，四书是高台明德。</p>
-  <p>· 《庄子》：积厚者，负大舟。初学扎根，即是积厚。道行之而成。小学是行的基础，四书是道的归向。</p>
-  <p>· 串联前文：自天地人伦，立本心大同；转入教化讲究，落地训诂句读；再确立治学根本原则——为学必有初，完成一套由理到法、由高到落地的修学架构。自天地万物、七情八音、九族五伦十义，建立人伦本心；转入教化讲究，落地训诂句读；立定“必有初”的原则；至此给出完整进学路线——小学筑基，而后进四书，完成由文字到心性的通路搭建。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 详训诂，明句读 → 为学者，必有初 → 小学终，至四书</p>
-  <p>呼应“人不学，不知义”：学从初起，由根基慢慢通达义理；小学铺路，到四书，才深入仁义明德的本义；</p>
-  <p>呼应“玉不琢，不成器”：初学打磨，就是最初的雕琢功夫；小学是粗琢，四书是细磨心性；</p>
-  <p>呼应“教之道，贵以专”：专一守住初学之本，不向外散乱追逐高妙名目。专一沿着次第推进，不旁骛猎奇、不凌空求妙。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>为学，修学、求学；初，始也，根基、入道之首阶。</p>
+    <p>上句释义：但凡修学问道之人，必有起步的根基与先后次第，不可凭空超阶，一蹴而就。</p>
+    <p>小学：古之基础学，包含文字训诂、音韵、名物、礼则、洒扫应对；终，有成、够用，障难渐消；四书：《大学》《中庸》《论语》《孟子》，宋儒定为义理核心典籍。</p>
+    <p>下句释义：基础的小学功夫修习有成，能够独立读懂文句、明辨名物、安守伦常，而后方可进至四书，深究明德、性命、仁义之旨。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）次第与顿悟的中道平衡</b></p>
+    <p>本体系一贯兼容顿渐：自性无先后，是顿；修行安立次第，是渐。</p>
+    <p>“为学者，必有初”，就是渐修的总原则。即便六祖门下顿悟法门，也不是废弃根基；只是利根之人，根基在一念之间顿显，不是没有“初”。</p>
+    <p>反过来，渐修之人，久久扎根，也不可把次第当成实有层级，执着“我在初地、我还未到高处”，生出阶位分别。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>当下学习圈盛行“速成”：求快速开悟、快速读懂古籍、跳过基础直取心法。</p>
+    <p>这句恰是对治：速成大多是虚浮的影子。没有根基的感悟，很容易变成自我感动的知见，遇到异说、疑问，立刻崩塌。</p>
+    <p>不是反对顿悟，是顿悟不可以作为逃避基础功夫的借口。</p>
+    <p>今人读四书两大通病：</p>
+    <p>一是零基础上手，依靠白话译文、短视频解说，拿四书句子做鸡汤，义理浮在表面，遇到版本异文、古字歧义，完全无力分辨；</p>
+    <p>二是长期埋在文献考据，博闻多识，却从未往心性、践行上落实，知识越厚，我慢越重。</p>
+    <p>“小学终，至四书”给出中道：先具备独立读典的能力，再以四书为纲领，向内观照、落地践行。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>次第、初学、阶位，都是因缘假名，是教化的方便。</p>
+    <p>小学、四书的先后次序，都是教化假名，为对治习气而设立。</p>
+    <p>联动三才五蕴太极空杯模型：虚空自性无初无后；为对治众生习气，安立初学、进阶的次第路径。如同杯子空间本无远近，我们自设入口，循序而入。虚空自性本无先后；为破除学人“躐等好高”的习气，安立先小学、后四书的路标。如同入杯观空，先扫清杯壁遮蔽，再体会虚空本体。</p>
+    <p>呼应“本乎数”：万物生必有始，数起于一，一即是初，由一推演万千，治学同此理。由一而进，由器入道，数序递进，由繁文名物，收摄于心性之一。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：一切法如筏喻。次第就是筏，用来载渡学人，渡河之后不必执着阶位。筏喻，小学是前一段筏程，四书是向彼岸的主航，筏非彼岸，渡河当舍。</p>
+    <p>《道德经》：合抱之木，生于毫末；九层之台，起于累土，正是“必有初”。为学日益，为道日损。小学属于日益，积累文字名物；四书导向日损，省察私欲、复归明德。</p>
+    <p>《坛经》：迷时渐修，悟即刹那。刹那之悟，也不能否定渐修扎根的价值。佛法在世间，不离世间觉。小学的日用伦常，就是世间；四书明德良知，就是觉，本不相离。</p>
+    <p><b>（4）次第的转关：向外积累，转向向内明心</b></p>
+    <p>前面训诂、句读，都属于小学范畴。小学解决“看得懂”；四书解决“做得到、明本心”。</p>
+    <p>这不是割裂两段学问：小学里面也含人伦，四书里面也离不开训诂。二者是侧重不同：小学重在器、文、事；四书重在体、心、德。</p>
+    <p>“终”是一个关键分寸：不是要穷尽所有异文冷僻名相，而是不再被文字卡住，有能力去辨析义理。这就回答上一课的疑问：初阶完成，以“读典无障碍、伦常有本分”为标尺，而非见闻数量。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：天下难事，必作于易；天下大事，必作于细。初学，就是易、细的开端。九层之台，起于累土。小学就是累土，四书是高台明德。</p>
+    <p>· 《庄子》：积厚者，负大舟。初学扎根，即是积厚。道行之而成。小学是行的基础，四书是道的归向。</p>
+    <p>· 串联前文：自天地人伦，立本心大同；转入教化讲究，落地训诂句读；再确立治学根本原则——为学必有初，完成一套由理到法、由高到落地的修学架构。自天地万物、七情八音、九族五伦十义，建立人伦本心；转入教化讲究，落地训诂句读；立定“必有初”的原则；至此给出完整进学路线——小学筑基，而后进四书，完成由文字到心性的通路搭建。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 详训诂，明句读 → 为学者，必有初 → 小学终，至四书</p>
+    <p>呼应“人不学，不知义”：学从初起，由根基慢慢通达义理；小学铺路，到四书，才深入仁义明德的本义；</p>
+    <p>呼应“玉不琢，不成器”：初学打磨，就是最初的雕琢功夫；小学是粗琢，四书是细磨心性；</p>
+    <p>呼应“教之道，贵以专”：专一守住初学之本，不向外散乱追逐高妙名目。专一沿着次第推进，不旁骛猎奇、不凌空求妙。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -349,22 +452,30 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>香九龄，能温席</h2>
   <div class="meta">《说文》字训　｜　史传孝童　｜　《孝经》始于事亲　｜　共情在关系中养成</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>龄，年也；席，卧席。全句：黄香年方九岁，便能体恤亲长，有温席侍亲之行。</p>
-  <p>《东观汉记》《后汉书》并有黄香传：字文强，江夏安陆人，少失母，事父至孝，冬月为父温席，暑则扇枕。由前面的义理纲领，转入古人事迹举例，以实例印证「为人子，方少时」的修习。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p>勘误重点：后世常固化故事，执着于行为复刻，甚至用来苛责孩童。故事的载体是古，内核是共情体恤。器物与生活条件变迁，行为可以迭代；「心中存敬、体察他人苦辛」这个内核不变。</p>
-  <p>再厘清：黄香的孝，是情感的自然回馈，不是宗法之下的强制任务。孝是双向滋养，不是单向的付出与索取。</p>
-  <p>三点人格品质尤须点出：<b>幼年失恃而不怨怼</b>，逆境养出柔软心；<b>家境清贫而能安贫</b>，简朴养出知足心；<b>无人督促而自发体恤</b>，纯然本心，无人为之善。</p>
-  <span class="num">三 · 中西对照</span>
-  <p><b>《孝经》</b>：「夫孝，始于事亲。」事亲之本在爱敬，不在仪节之繁。</p>
-  <p><b>发展心理学</b>：共情能力在早期亲子互动中萌芽；关照他人，是良知的落地形态。</p>
-  <p><b>存在伦理学（列维纳斯一路）</b>：看见他者的辛苦，是跳出自我中心的起点。</p>
-  <p><b>反向思辨</b>：孝的叙事极易异化，变成长辈索取、压制晚辈的工具，需时刻警觉边界。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>承接第十五课「亲师友，习礼仪」：礼仪是通用交往之敬；孝亲，是敬最先生根的地方。</p>
-  <p>串联第十三课「人不学，不知义」：义最先在亲子之间实践。黄香不是天生就懂，也是在长期教化熏习中长出这份体察，呼应第四课「教之道，贵以专」——稳定的家庭教化，滋养这份善念。</p>
-  <p>收束一句：教有专，则性不乱；学有义，则行自善。性本善 → 需教化 → 教贵专 → 学知义 → 落地为人伦孝行。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>龄，年也；席，卧席。全句：黄香年方九岁，便能体恤亲长，有温席侍亲之行。</p>
+    <p>《东观汉记》《后汉书》并有黄香传：字文强，江夏安陆人，少失母，事父至孝，冬月为父温席，暑则扇枕。由前面的义理纲领，转入古人事迹举例，以实例印证「为人子，方少时」的修习。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p>勘误重点：后世常固化故事，执着于行为复刻，甚至用来苛责孩童。故事的载体是古，内核是共情体恤。器物与生活条件变迁，行为可以迭代；「心中存敬、体察他人苦辛」这个内核不变。</p>
+    <p>再厘清：黄香的孝，是情感的自然回馈，不是宗法之下的强制任务。孝是双向滋养，不是单向的付出与索取。</p>
+    <p>三点人格品质尤须点出：<b>幼年失恃而不怨怼</b>，逆境养出柔软心；<b>家境清贫而能安贫</b>，简朴养出知足心；<b>无人督促而自发体恤</b>，纯然本心，无人为之善。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 中西对照</span>
+    <div class="secbody">
+    <p><b>《孝经》</b>：「夫孝，始于事亲。」事亲之本在爱敬，不在仪节之繁。</p>
+    <p><b>发展心理学</b>：共情能力在早期亲子互动中萌芽；关照他人，是良知的落地形态。</p>
+    <p><b>存在伦理学（列维纳斯一路）</b>：看见他者的辛苦，是跳出自我中心的起点。</p>
+    <p><b>反向思辨</b>：孝的叙事极易异化，变成长辈索取、压制晚辈的工具，需时刻警觉边界。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>承接第十五课「亲师友，习礼仪」：礼仪是通用交往之敬；孝亲，是敬最先生根的地方。</p>
+    <p>串联第十三课「人不学，不知义」：义最先在亲子之间实践。黄香不是天生就懂，也是在长期教化熏习中长出这份体察，呼应第四课「教之道，贵以专」——稳定的家庭教化，滋养这份善念。</p>
+    <p>收束一句：教有专，则性不乱；学有义，则行自善。性本善 → 需教化 → 教贵专 → 学知义 → 落地为人伦孝行。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

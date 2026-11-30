@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -361,50 +464,60 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>论语者，二十篇。群弟子，记善言</h2>
   <div class="meta">论语者，二十篇。群弟子，记善言 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>论（lún），论纂、编排次第；语，言语答问。弟子相与辑而论纂，故称《论语》，凡二十篇。</p>
-  <p>上句释义：《论语》这部典籍，由孔门弟子、再传弟子汇集夫子应答教诲之语，编排为二十篇，是四书之中极重要的一部。</p>
-  <p>群弟子，孔门及门弟子、再传后学；善言，善化之言，契合仁道、对治迷情的教诲。</p>
-  <p>下句释义：《论语》所载，出自一众弟子，亲闻夫子教诲之后，记录下这些应机启悟的善言，汇集成书，传之后世。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）四书阅读次序的两种传统</b></p>
-  <p>宋儒定四书次第：《大学》→《论语》→《孟子》→《中庸》。以《大学》立规模，再以《论语》见日用功夫。</p>
-  <p>蒙学诵读，常先取《论语》：长短错落、故事问答丰富，门槛更低，适合初学。二者并不冲突：先立格局，再看活的践履示范。</p>
-  <p>二十篇，是后世整理归类，并非孔子预设的写作大纲。每篇篇题，只是取开篇二三字，不代表全篇总主旨，这也是读此书容易忽略的要点。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>当下网络上大量《论语》解读，最大弊病就是断章取义，脱离问答语境，改造为心灵鸡汤或者权谋口诀。</p>
-  <p>“论语者，二十篇”一句，暗含提醒：它是一部对话集。义理不是悬浮的公理，是面对具体人、具体困惑的对症开示。离开对象与场景，道理就容易僵化。</p>
-  <p>今天很多人读经典，有两种极端：一种是文本原教旨，一字不可疑；一种是随意发挥，脱离原文空谈感悟。</p>
-  <p>“群弟子，记善言”给出中道：文本是弟子传承的记录，值得严谨考据；记录是中转，不是本源，义理体悟不能困死在文字里。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>篇章、问答、文字言说，都是教化假名。</p>
-  <p>善言、笔录、简册文本，全是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：仁心自性如杯中空性，本自一如；问答言语、二十篇文字，如同因缘显现的种种影像，用来指引人返归空性本心。影像不是虚空，借影像可以识虚空，不可执影像为虚空。仁心自性如同杯中之空，本自圆满；善言如同指点虚空的手指，弟子记录，是把手指的样貌留存下来。指不是月，借指望月，不可执指为月。</p>
-  <p>呼应“本乎数”：二十为偶数，两两相对，一问一答，阴阳相感，显发仁道。群为多，记为存，一多相摄，众缘汇聚，方有典籍流传。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：无有定法可说。孔子也无固定一套死法，随弟子根器差别而答，与般若“应机说法”同构。如来有所说法耶？无有定法如来可说。孔子善言，同样无定法，因人而说。</p>
-  <p>《道德经》：善行无辙迹。夫子应答，也是随方解缚，不留下固定教条的桎梏。希言自然。夫子不多言，只在当惑之时出善言，正是不多言而契自然。</p>
-  <p>《坛经》：惠能随机开示，和《论语》杏坛问答，同为对机施教，不落定相。经诵三千部，曹溪一句亡。善言舟筏，渡己即舍。</p>
-  <p><b>（4）言说、听闻、笔录的三重边界</b></p>
-  <p>夫子无心著书，只是随缘开示；弟子有心记录，是为了不忘所学、利益后来者。</p>
-  <p>这里有一层很关键的边界：言说有局限，听闻有取舍，笔录有偏差。</p>
-  <p>这不是否定文本价值，而是建立一种审慎的读法：训诂校勘，是尽量贴近当时语境；义理参悟，是超越文字，直探仁体。</p>
-  <p>刚好回应上一问：为什么本心具足，仍要听闻善言？因为习气覆蔽，需要善言作为外缘敲破迷局，善言是助缘，不是本心本身。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：上善若水，水善利万物而不争。孔子因材施教，如水随器，正是此意。言者不知，知者不言。夫子不得已而言善言，弟子不得已而记录，知不在言。</p>
-  <p>· 《庄子》寓言重言，也是借言语破执；《论语》用真人实事问答，温和切近，路径不同，皆为导人返本。：《庄子》寓言重言，也是借言语破执；《论语》用真人实事问答，温和切近，路径不同，皆为导人返本。</p>
-  <p>· 串联前文：自天地万物、七情八音、九族五伦十义建立人伦之本；转入教化讲究、训诂句读，确立治学次第；由小学升阶四书；至此，正式进入四书首部《论语》的研读，以问答启仁心。自天地万物、七情八音、九族五伦十义立本心；转入教化讲究、训诂句读，建立治学次第；由小学升阶四书；入《论语》，先明篇目，再明成书缘起——善言由夫子而发，由弟子笔录传承。</p>
-  <p>· 《庄子》：言之所以在意，得意而忘言。弟子记言，为存其意。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言</p>
-  <p>呼应“人不学，不知义”：《论语》就是义理在人事问答里的活显现；善言就是义理的活载体，由记录得以流传；</p>
-  <p>呼应“玉不琢，不成器”：借夫子的提点，打磨自身习气，涵养仁心；善言是打磨习气的工具；</p>
-  <p>呼应“教之道，贵以专”：专一在“仁”这个核心上体会，不沉迷搜罗故事、考据闲话。专于领会仁心，不在字句考据上向外追逐见闻。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>论（lún），论纂、编排次第；语，言语答问。弟子相与辑而论纂，故称《论语》，凡二十篇。</p>
+    <p>上句释义：《论语》这部典籍，由孔门弟子、再传弟子汇集夫子应答教诲之语，编排为二十篇，是四书之中极重要的一部。</p>
+    <p>群弟子，孔门及门弟子、再传后学；善言，善化之言，契合仁道、对治迷情的教诲。</p>
+    <p>下句释义：《论语》所载，出自一众弟子，亲闻夫子教诲之后，记录下这些应机启悟的善言，汇集成书，传之后世。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）四书阅读次序的两种传统</b></p>
+    <p>宋儒定四书次第：《大学》→《论语》→《孟子》→《中庸》。以《大学》立规模，再以《论语》见日用功夫。</p>
+    <p>蒙学诵读，常先取《论语》：长短错落、故事问答丰富，门槛更低，适合初学。二者并不冲突：先立格局，再看活的践履示范。</p>
+    <p>二十篇，是后世整理归类，并非孔子预设的写作大纲。每篇篇题，只是取开篇二三字，不代表全篇总主旨，这也是读此书容易忽略的要点。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>当下网络上大量《论语》解读，最大弊病就是断章取义，脱离问答语境，改造为心灵鸡汤或者权谋口诀。</p>
+    <p>“论语者，二十篇”一句，暗含提醒：它是一部对话集。义理不是悬浮的公理，是面对具体人、具体困惑的对症开示。离开对象与场景，道理就容易僵化。</p>
+    <p>今天很多人读经典，有两种极端：一种是文本原教旨，一字不可疑；一种是随意发挥，脱离原文空谈感悟。</p>
+    <p>“群弟子，记善言”给出中道：文本是弟子传承的记录，值得严谨考据；记录是中转，不是本源，义理体悟不能困死在文字里。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>篇章、问答、文字言说，都是教化假名。</p>
+    <p>善言、笔录、简册文本，全是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：仁心自性如杯中空性，本自一如；问答言语、二十篇文字，如同因缘显现的种种影像，用来指引人返归空性本心。影像不是虚空，借影像可以识虚空，不可执影像为虚空。仁心自性如同杯中之空，本自圆满；善言如同指点虚空的手指，弟子记录，是把手指的样貌留存下来。指不是月，借指望月，不可执指为月。</p>
+    <p>呼应“本乎数”：二十为偶数，两两相对，一问一答，阴阳相感，显发仁道。群为多，记为存，一多相摄，众缘汇聚，方有典籍流传。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：无有定法可说。孔子也无固定一套死法，随弟子根器差别而答，与般若“应机说法”同构。如来有所说法耶？无有定法如来可说。孔子善言，同样无定法，因人而说。</p>
+    <p>《道德经》：善行无辙迹。夫子应答，也是随方解缚，不留下固定教条的桎梏。希言自然。夫子不多言，只在当惑之时出善言，正是不多言而契自然。</p>
+    <p>《坛经》：惠能随机开示，和《论语》杏坛问答，同为对机施教，不落定相。经诵三千部，曹溪一句亡。善言舟筏，渡己即舍。</p>
+    <p><b>（4）言说、听闻、笔录的三重边界</b></p>
+    <p>夫子无心著书，只是随缘开示；弟子有心记录，是为了不忘所学、利益后来者。</p>
+    <p>这里有一层很关键的边界：言说有局限，听闻有取舍，笔录有偏差。</p>
+    <p>这不是否定文本价值，而是建立一种审慎的读法：训诂校勘，是尽量贴近当时语境；义理参悟，是超越文字，直探仁体。</p>
+    <p>刚好回应上一问：为什么本心具足，仍要听闻善言？因为习气覆蔽，需要善言作为外缘敲破迷局，善言是助缘，不是本心本身。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：上善若水，水善利万物而不争。孔子因材施教，如水随器，正是此意。言者不知，知者不言。夫子不得已而言善言，弟子不得已而记录，知不在言。</p>
+    <p>· 《庄子》寓言重言，也是借言语破执；《论语》用真人实事问答，温和切近，路径不同，皆为导人返本。：《庄子》寓言重言，也是借言语破执；《论语》用真人实事问答，温和切近，路径不同，皆为导人返本。</p>
+    <p>· 串联前文：自天地万物、七情八音、九族五伦十义建立人伦之本；转入教化讲究、训诂句读，确立治学次第；由小学升阶四书；至此，正式进入四书首部《论语》的研读，以问答启仁心。自天地万物、七情八音、九族五伦十义立本心；转入教化讲究、训诂句读，建立治学次第；由小学升阶四书；入《论语》，先明篇目，再明成书缘起——善言由夫子而发，由弟子笔录传承。</p>
+    <p>· 《庄子》：言之所以在意，得意而忘言。弟子记言，为存其意。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言</p>
+    <p>呼应“人不学，不知义”：《论语》就是义理在人事问答里的活显现；善言就是义理的活载体，由记录得以流传；</p>
+    <p>呼应“玉不琢，不成器”：借夫子的提点，打磨自身习气，涵养仁心；善言是打磨习气的工具；</p>
+    <p>呼应“教之道，贵以专”：专一在“仁”这个核心上体会，不沉迷搜罗故事、考据闲话。专于领会仁心，不在字句考据上向外追逐见闻。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

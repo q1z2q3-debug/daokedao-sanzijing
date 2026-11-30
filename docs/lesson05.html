@@ -230,6 +230,111 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 .tight .grid .ch{font-size:44px}
 .tight .colhead{margin-bottom:0}
 .tight + .readnote{margin-top:12px}
+
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
+@media(max-width:760px){ body > .page, body > .adult{max-width:100%} }
 </style>
 </head>
 <body>
@@ -334,21 +439,21 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>昔孟母，择邻处；子不学，断机杼</h2>
   <div class="meta">《列女传》叙事 · 择处的可迁性 · 断机的教育伦理 · 环境与意志</div>
 
-  <span class="num">一 · 字义与句读</span>
+  <section class="sect"><span class="num">一 · 字义与句读</span><div class="secbody">
   <p>“择”，拣选。“处”，居处、所在，读 chǔ。“机杼”，织机与梭，代指织事；“断机杼”即割断机上的经线，使织作中断。“子不学”，主语是孟子，非泛言。“断机杼”不是毁物泄愤，是一次<b>以可见之断，喻不可见之断</b>的现场教学。</p>
 
-  <span class="num">二 · 史料层级</span>
+  </div></section><section class="sect"><span class="num">二 · 史料层级</span><div class="secbody">
   <p>此二事出<b>刘向《列女传·母仪传·邹孟轲母》</b>，汉人追述，非战国同时代实录；《韩诗外传》亦有相近记载。作为教化叙事，它有整理与美化的可能，用作教例可以，用作史实须标明层级。</p>
   <p>另须分清：三字经把“择邻”与“断机”并作一课，是编者的裁剪；在《列女传》原文中，二者分属不同阶段，三迁在前，断机在后（孟子已就学而中途废学）。并作一课，便于童子记诵，但时间线被压缩了。</p>
 
-  <span class="num">三 · 中西对照</span>
+  </div></section><section class="sect"><span class="num">三 · 中西对照</span><div class="secbody">
   <p><b>荀子</b>：“君子居必择乡，游必就士，所以防邪僻而近中正也。”（《劝学》）此语为“择邻”提供了先秦的理论表述：择处不是势利，是防邪近正。</p>
   <p><b>颜之推《颜氏家训》</b>：“与善人居，如入芝兰之室，久而自芳也；与恶人居，如入鲍鱼之肆，久而自臭也。”——习染的嗅觉隐喻，与第二课互文。</p>
   <p><b>邻里效应研究（Chetty 等）</b>：儿童期迁往低贫困社区，成年后向上流动概率显著上升。这为“择邻”提供了现代计量证据，也划出了它的边界：迁得动，才谈得上择。</p>
   <p><b>布迪厄（文化资本）</b>：家庭传递的不只是钱财，还有语言方式、趣味与见识。择邻之所择，很多时候择的是这一层。</p>
   <p><b>反向：卢梭与“顺性”</b>。若环境即教育，则教育近乎宿命；卢梭提醒，过度的环境设计会把孩子养成“被安排的人”。择处之度，在于给条件，不代选择。</p>
 
-  <span class="num">四 · 与前四课的张力</span>
+  </div></section><section class="sect"><span class="num">四 · 与前四课的张力</span><div class="secbody">
   <p>第一课立“性本善”，第二课言“习相远”，第三课戒“不教则迁”，第四课立“贵以专”。到这第五课，抽象的“教”终于落到<b>具体的空间与具体的人</b>：教在哪里发生，和谁一起发生。</p>
   <p>“择邻”与第二课的“习染”是一体两面：习染是机制，择邻是对机制的主动应对。“断机”与第三课的“教而不继”亦是一体两面：不继是慢慢松掉，断机是当面截断——一个是无声的下坠，一个是可见的警醒。</p>
   <p>但本课也埋着一个风险：<b>若教育成败系于择处，人的意志还剩多少？</b>与第一课的“独立意志”对照，须答一句：择处本身，正是意志的第一次使用——不是改变环境的能力，而是选择环境的能力。</p>
@@ -360,7 +465,7 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
     <p>三、孟母叙事的史料层级：汉人追述的贤母典范，是否被后世不断加饰？我们用的究竟是孟子的事迹，还是汉代对“良母”的想象？此一问，决定本课该当史读，还是当训读。</p>
   </div>
 
-  <div class="folio" style="color:#B4A88F">— 11 —</div>
+  </div></section><div class="folio" style="color:#B4A88F">— 11 —</div>
 </div>
 
 </div>

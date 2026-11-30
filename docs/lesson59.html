@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -344,24 +447,32 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>爱恶欲，七情具</h2>
   <div class="meta">七情完备　｜　受与想的分界　｜　爱取与烦恼　｜　无念与无住</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>爱，悦而亲附；恶，厌而疏拒；欲，希求执取。具，完备、本自具足。</p>
-  <p>全句释义：于喜怒哀惧四受之上，复生爱、恶、欲三类分别攀缘之心，七情于此完备。经文由色入受，由受入想，层层剥开五蕴的内在结构。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）受与想的分界。</b>喜怒哀惧，偏向被动的觉受；爱恶欲，是在觉受之后，第六意识发起的分别取舍。见悦境，先有喜的感受，继而升起爱，再进一步生出占有之欲；见厌境，先有不悦，继而生恶，想要远离、排斥。这就是十二因缘「触→受→爱→取」的链条，经文以极简的方式呈现。</p>
-  <p><b>（二）对照当下现代语境。</b>现代心理学讲偏好、厌恶、动机与欲望。很多人的内耗，根源就在爱恶欲：执着于留住喜爱的一切，抗拒所有不顺心，不断向外抓取满足。修行不是变成没有好恶的麻木之人，而是可以感知喜爱与厌烦，但不被这份好恶绑架，不形成坚固的抓取与排斥。</p>
-  <p><b>（三）般若范式互参。</b>七情属于五蕴之中的受、想二蕴。联动三才五蕴太极空杯模型：虚空自性为本，根尘接触为外缘，七情波动与分别取舍是缘起显现；七情在自性中生灭来去，自性不受染污。</p>
-  <p><b>（四）延伸义理。</b>《金刚经》「应无所住而生其心」，落实在此处：可以有情、有感知，但不住于爱相、不住于恶相、不住于欲相。天台止观观烦恼源头，即是观爱取，知爱恶欲如幻即是修观。《坛经》讲无念，不是没有念头感受，是于念而无念，与此处同旨。</p>
-  <p>呼应「本乎数」：七为火之成数（河图「地二生火，天七成之」），以七统摄七情，是归类取象的方便，不是说心念只有这七种形态，心念变化无量，以此七类总摄。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>「不见可欲，使民心不乱」（第三章）——不是消灭可欲之物，是不令欲心攀执。</p>
-  <p><b>《庄子·马蹄》</b>「同乎无欲，是谓素朴」——「同乎好恶」出自《韩非子·奸劫弑臣》，非庄子语。至人不是没有好恶，是欲不黏着，故素朴而性得。</p>
-  <p>串联前文：自天地万物、六谷六畜一路外游，到此完全收摄向内，拆解人心的情与取，由见闻之学，转入心性内观的实修次第。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义即是明了爱恶欲是缘起之取，知取舍的边界。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就在每一次喜爱、厌烦、渴求升起之时，练习觉察。</p>
-  <p>呼应「教之道，贵以专」：见闻之学转入内观，读懂自心七情，是心性修持的起点。</p>
-  <p>次第链条继续延伸：…… → 前两课 → 本课</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>爱，悦而亲附；恶，厌而疏拒；欲，希求执取。具，完备、本自具足。</p>
+    <p>全句释义：于喜怒哀惧四受之上，复生爱、恶、欲三类分别攀缘之心，七情于此完备。经文由色入受，由受入想，层层剥开五蕴的内在结构。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）受与想的分界。</b>喜怒哀惧，偏向被动的觉受；爱恶欲，是在觉受之后，第六意识发起的分别取舍。见悦境，先有喜的感受，继而升起爱，再进一步生出占有之欲；见厌境，先有不悦，继而生恶，想要远离、排斥。这就是十二因缘「触→受→爱→取」的链条，经文以极简的方式呈现。</p>
+    <p><b>（二）对照当下现代语境。</b>现代心理学讲偏好、厌恶、动机与欲望。很多人的内耗，根源就在爱恶欲：执着于留住喜爱的一切，抗拒所有不顺心，不断向外抓取满足。修行不是变成没有好恶的麻木之人，而是可以感知喜爱与厌烦，但不被这份好恶绑架，不形成坚固的抓取与排斥。</p>
+    <p><b>（三）般若范式互参。</b>七情属于五蕴之中的受、想二蕴。联动三才五蕴太极空杯模型：虚空自性为本，根尘接触为外缘，七情波动与分别取舍是缘起显现；七情在自性中生灭来去，自性不受染污。</p>
+    <p><b>（四）延伸义理。</b>《金刚经》「应无所住而生其心」，落实在此处：可以有情、有感知，但不住于爱相、不住于恶相、不住于欲相。天台止观观烦恼源头，即是观爱取，知爱恶欲如幻即是修观。《坛经》讲无念，不是没有念头感受，是于念而无念，与此处同旨。</p>
+    <p>呼应「本乎数」：七为火之成数（河图「地二生火，天七成之」），以七统摄七情，是归类取象的方便，不是说心念只有这七种形态，心念变化无量，以此七类总摄。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>「不见可欲，使民心不乱」（第三章）——不是消灭可欲之物，是不令欲心攀执。</p>
+    <p><b>《庄子·马蹄》</b>「同乎无欲，是谓素朴」——「同乎好恶」出自《韩非子·奸劫弑臣》，非庄子语。至人不是没有好恶，是欲不黏着，故素朴而性得。</p>
+    <p>串联前文：自天地万物、六谷六畜一路外游，到此完全收摄向内，拆解人心的情与取，由见闻之学，转入心性内观的实修次第。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义即是明了爱恶欲是缘起之取，知取舍的边界。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就在每一次喜爱、厌烦、渴求升起之时，练习觉察。</p>
+    <p>呼应「教之道，贵以专」：见闻之学转入内观，读懂自心七情，是心性修持的起点。</p>
+    <p>次第链条继续延伸：…… → 前两课 → 本课</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,25 +445,33 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>父子恩，夫妇从</h2>
   <div class="meta">一纵一横　｜　恩与和　｜　从非顺从　｜　不执情相</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>恩，慈孝相感之恩；从，相从、相应、和合同心，非单向服从。父子为纵向传承，夫妇为横向匹配，是人伦两大根基。</p>
-  <p>全句释义：父子相待以恩，父慈子孝；夫妇相处以和顺，彼此呼应同心。在九族伦次之上，点明人伦关系内在的心性底色。</p>
-  <p>辨辞：《礼记·礼运》十义作「夫义、妇听」，此经作「夫和、妇从」。「义、听」重在各守其分，「和、从」重在彼此相就，义同而辞异。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）一纵一横的人伦架构。</b>纵向：父子接续生生，承上启下，对应九族的时间之流；横向：夫妇阴阳匹配，和合相生，是生生的起点。无夫妇和合，便无后世父子传承，二者互为根基。儒家五伦，先由此二伦奠基，再拓展兄弟、君臣、朋友。</p>
-  <p><b>（二）对照当下现代语境。</b>现代关系的困境在两端：一端冷漠疏离，一端情感绑架——以恩情、伴侣之名控制对方。此处的校准是：恩、和是相处的善法，不是捆绑的锁链。尽心善待，同时看见因缘迁变；可以深情，不可执缚。这就是在世俗情感里践行无住。</p>
-  <p><b>（三）般若范式互参。</b>亲缘、伴侣之缘属因缘和合的假名关系。联动三才五蕴太极空杯模型：虚空自性为本，业缘、相逢为外缘，才有父子、夫妇之名与情；情可显现，不可固着为实有不变之物。</p>
-  <p><b>（四）延伸义理。</b>《金刚经》「离一切诸相，即名诸佛」——不是教人绝情离亲，而是在恩情和顺之中不起执着、控制、占有之相，应无所住而生其慈心。《坛经》自性本自圆满，不因父子、夫妇的身份增减分毫。</p>
-  <p>呼应「本乎数」：一横一纵，两组关系，对应阴阳两仪，是人伦最基础的象。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>第四十二章「万物负阴而抱阳，冲气以为和」——夫妇之和，正是冲和的人间显现；父子之慈孝，是生生之德的体现。</p>
-  <p><b>《庄子·大宗师》</b>「相濡以沫，不如相忘于江湖」——珍惜相逢之恩，而不强求永久绑定。</p>
-  <p>串联前文：从天地四时、五行八音、九族次第，落到具体的关系心性，由理入事，从框架落到日用相处。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义即是明恩为因缘、从为和合，尽心而不执缚。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就在至亲相伴之间，消融占有与执念。</p>
-  <p>呼应「教之道，贵以专」：见闻之学，落于日常至亲相处的修心实践。</p>
-  <p>次第链条继续延伸：…… → 人之伦既立 → 本课（落于关系内核）。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>恩，慈孝相感之恩；从，相从、相应、和合同心，非单向服从。父子为纵向传承，夫妇为横向匹配，是人伦两大根基。</p>
+    <p>全句释义：父子相待以恩，父慈子孝；夫妇相处以和顺，彼此呼应同心。在九族伦次之上，点明人伦关系内在的心性底色。</p>
+    <p>辨辞：《礼记·礼运》十义作「夫义、妇听」，此经作「夫和、妇从」。「义、听」重在各守其分，「和、从」重在彼此相就，义同而辞异。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）一纵一横的人伦架构。</b>纵向：父子接续生生，承上启下，对应九族的时间之流；横向：夫妇阴阳匹配，和合相生，是生生的起点。无夫妇和合，便无后世父子传承，二者互为根基。儒家五伦，先由此二伦奠基，再拓展兄弟、君臣、朋友。</p>
+    <p><b>（二）对照当下现代语境。</b>现代关系的困境在两端：一端冷漠疏离，一端情感绑架——以恩情、伴侣之名控制对方。此处的校准是：恩、和是相处的善法，不是捆绑的锁链。尽心善待，同时看见因缘迁变；可以深情，不可执缚。这就是在世俗情感里践行无住。</p>
+    <p><b>（三）般若范式互参。</b>亲缘、伴侣之缘属因缘和合的假名关系。联动三才五蕴太极空杯模型：虚空自性为本，业缘、相逢为外缘，才有父子、夫妇之名与情；情可显现，不可固着为实有不变之物。</p>
+    <p><b>（四）延伸义理。</b>《金刚经》「离一切诸相，即名诸佛」——不是教人绝情离亲，而是在恩情和顺之中不起执着、控制、占有之相，应无所住而生其慈心。《坛经》自性本自圆满，不因父子、夫妇的身份增减分毫。</p>
+    <p>呼应「本乎数」：一横一纵，两组关系，对应阴阳两仪，是人伦最基础的象。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>第四十二章「万物负阴而抱阳，冲气以为和」——夫妇之和，正是冲和的人间显现；父子之慈孝，是生生之德的体现。</p>
+    <p><b>《庄子·大宗师》</b>「相濡以沫，不如相忘于江湖」——珍惜相逢之恩，而不强求永久绑定。</p>
+    <p>串联前文：从天地四时、五行八音、九族次第，落到具体的关系心性，由理入事，从框架落到日用相处。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义即是明恩为因缘、从为和合，尽心而不执缚。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就在至亲相伴之间，消融占有与执念。</p>
+    <p>呼应「教之道，贵以专」：见闻之学，落于日常至亲相处的修心实践。</p>
+    <p>次第链条继续延伸：…… → 人之伦既立 → 本课（落于关系内核）。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

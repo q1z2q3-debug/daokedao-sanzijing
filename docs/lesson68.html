@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -343,24 +446,32 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>乃九族，人之伦</h2>
   <div class="meta">九族总收　｜　次序非等级　｜　假名位次　｜　守分不住相</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>乃，是；九族，高祖、曾祖、祖、父、己身、子、孙、曾孙、玄孙；伦，伦次、理序、本分。</p>
-  <p>全句释义：这一脉九代相续的谱系，即是人天然的伦理次序。由天道生生，落地为人伦实践。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）天道与人伦同构。</b>四时、五行、八音，是天地的条理；九族人伦，是条理落在人族生命上。儒家底层是「天人同序」：不是造一套礼法捆绑人，而是观察生生流转，安立伦次，安顿人心。孝悌，就是在这重因缘次序上践行：对上知敬，对下知慈。</p>
-  <p><b>（二）对照当下现代语境。</b>现代容易把「伦」直接等同于旧礼教、压迫。要点在区分：次序≠等级压迫。次序是时间与因缘的先后；等级固化，是在次序之上又附加了恒常的价值高低。我们顺着因缘承担对应责任，却不认同身份带来的贵贱——守伦而不执相。</p>
-  <p><b>（三）般若范式互参。</b>人伦位次属因缘假名。联动三才五蕴太极空杯模型：虚空自性为本，血脉、时间因缘为外缘，长幼尊卑只是缘起层面的标记；标记不改变自性本空、本自平等。</p>
-  <p><b>（四）延伸义理。</b>《金刚经》破众生相、尊卑相——在人伦中做事，不被尊卑标签困住，即是「应无所住而生其心」。《坛经》自性无长幼贵贱（经中「人虽有南北，佛性本无南北」之义）：色身有先后位次，自性无先后。</p>
-  <p>呼应「本乎数」：九为极数，九族是人伦一个完整周期的取象。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>第十八章「大道废，有仁义」——不是否定伦常，是警示仁义、伦序一旦固化成执念，便失其本源。</p>
-  <p><b>《庄子·德充符》</b>「自其异者视之，肝胆楚越也；自其同者视之，万物皆一也」——从相异处看，肝与胆远如楚越；从相同处看，万物本是一体。伦次是流转的表象，自性平等。（坊间多引作「万物一也」，是截句，宜引全句。）</p>
-  <p>串联前文：天地万物、七情音声一路铺展，收束到人伦次第，完成从外境到心性、再落到日用人伦的闭环。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义即是明人伦是因缘次序，知敬慈而离高下。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就在长幼相处之间，消融尊卑分别。</p>
-  <p>呼应「教之道，贵以专」：见闻之学，最终落脚在人伦日用的修持。</p>
-  <p>次第链条继续延伸：…… → 九族既具 → 本课（一句总收）。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>乃，是；九族，高祖、曾祖、祖、父、己身、子、孙、曾孙、玄孙；伦，伦次、理序、本分。</p>
+    <p>全句释义：这一脉九代相续的谱系，即是人天然的伦理次序。由天道生生，落地为人伦实践。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）天道与人伦同构。</b>四时、五行、八音，是天地的条理；九族人伦，是条理落在人族生命上。儒家底层是「天人同序」：不是造一套礼法捆绑人，而是观察生生流转，安立伦次，安顿人心。孝悌，就是在这重因缘次序上践行：对上知敬，对下知慈。</p>
+    <p><b>（二）对照当下现代语境。</b>现代容易把「伦」直接等同于旧礼教、压迫。要点在区分：次序≠等级压迫。次序是时间与因缘的先后；等级固化，是在次序之上又附加了恒常的价值高低。我们顺着因缘承担对应责任，却不认同身份带来的贵贱——守伦而不执相。</p>
+    <p><b>（三）般若范式互参。</b>人伦位次属因缘假名。联动三才五蕴太极空杯模型：虚空自性为本，血脉、时间因缘为外缘，长幼尊卑只是缘起层面的标记；标记不改变自性本空、本自平等。</p>
+    <p><b>（四）延伸义理。</b>《金刚经》破众生相、尊卑相——在人伦中做事，不被尊卑标签困住，即是「应无所住而生其心」。《坛经》自性无长幼贵贱（经中「人虽有南北，佛性本无南北」之义）：色身有先后位次，自性无先后。</p>
+    <p>呼应「本乎数」：九为极数，九族是人伦一个完整周期的取象。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>第十八章「大道废，有仁义」——不是否定伦常，是警示仁义、伦序一旦固化成执念，便失其本源。</p>
+    <p><b>《庄子·德充符》</b>「自其异者视之，肝胆楚越也；自其同者视之，万物皆一也」——从相异处看，肝与胆远如楚越；从相同处看，万物本是一体。伦次是流转的表象，自性平等。（坊间多引作「万物一也」，是截句，宜引全句。）</p>
+    <p>串联前文：天地万物、七情音声一路铺展，收束到人伦次第，完成从外境到心性、再落到日用人伦的闭环。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义即是明人伦是因缘次序，知敬慈而离高下。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就在长幼相处之间，消融尊卑分别。</p>
+    <p>呼应「教之道，贵以专」：见闻之学，最终落脚在人伦日用的修持。</p>
+    <p>次第链条继续延伸：…… → 九族既具 → 本课（一句总收）。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

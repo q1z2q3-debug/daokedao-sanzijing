@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -367,42 +470,50 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>相揖逊，称盛世</h2>
   <div class="meta">相揖逊，称盛世 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>揖逊：行揖礼而禅让传贤；相揖逊：尧传舜、舜传禹，以揖让相接，不传骨肉。称盛世：后世以此为公心大行的盛世。</p>
-  <p>全句释义：尧禅舜、舜禅禹，彼此揖礼谦让，传贤不传亲，公心流行，后世称之为盛世。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）阴阳开合的延续</b></p>
-  <p>尧阳，主开创、施化，而能主动逊位，是阳中有退；</p>
-  <p>舜阴，主承接、持守，功成复让，是阴中有虚。</p>
-  <p>一般阳主进、阴主守；而尧舜的可贵，在于阳进而不固，阴守而不滞。进退相和，这才是揖逊的太和。</p>
-  <p>盛世的核心指标，不是物质丰足，而是权位可以流动、可以相让，不被一家一己锁死。</p>
-  <p><b>（2）与全书体系互参</b></p>
-  <p>和般若对照：生其心而生作为（治理天下），又无所住（不执着天下属于自己），正是应无所住而生其心。</p>
-  <p>和老庄对照：老子“功成身退，天之道也”，揖逊便是天道落在人世的显化。有功而不居，德蓄而不有。</p>
-  <p><b>（3）对照当下现代语境</b></p>
-  <p>团队、组织之中同样适用：担当攻坚（阳），事成之后不霸占成果、位置，愿意扶持后继者；承接方向、稳住底盘（阴），不长期占位、阻塞新人。只知争位揽功，体系容易僵化闭塞。</p>
-  <p><b>（4）般若范式互参</b></p>
-  <p>揖逊、盛世是指月之筏。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；揖逊相让、盛世之相，是缘起层面阴阳相合的显现。知其为喻，不执着上古这个盛世为唯一范本。</p>
-  <p>呼应“本乎数”：一阳一阴，能进能退，相让和合。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》应无所住而生其心：尧舜治理天下，生济世之行，不住天子之相。</p>
-  <p>《道德经》功成身退，天之道也：揖逊，正是天道的人世践行。</p>
-  <p>《坛经》本来无一物：权位、声名，都是外缘，本心不为其牵绊。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》夫唯不争，故天下莫能与之争：揖逊的内核，便是不争。</p>
-  <p>《庄子》善卷、许由一类隐士脉络，和尧舜揖逊同源，皆是重本心而轻名位。</p>
-  <p>串联前文：长线考世系，三皇开文明，二帝以揖逊公心成盛世，公天下段落至此收束。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → 自羲农，至黄帝 → 号三皇，居上世 → 唐有虞，号二帝 → <b>相揖逊，称盛世</b></p>
-  <p>呼应“人不学，不知义”：知尧阳能辞、舜阴能逊，揖让不争、公和为盛之义；</p>
-  <p>呼应“玉不琢，不成器”：以进退揖逊打磨自心，能担当能谦退，不贪位、不居功；</p>
-  <p>呼应“教之道，贵以专”：专守中正，循世系长线，体察公天下揖逊太和的节律。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>揖逊：行揖礼而禅让传贤；相揖逊：尧传舜、舜传禹，以揖让相接，不传骨肉。称盛世：后世以此为公心大行的盛世。</p>
+    <p>全句释义：尧禅舜、舜禅禹，彼此揖礼谦让，传贤不传亲，公心流行，后世称之为盛世。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）阴阳开合的延续</b></p>
+    <p>尧阳，主开创、施化，而能主动逊位，是阳中有退；</p>
+    <p>舜阴，主承接、持守，功成复让，是阴中有虚。</p>
+    <p>一般阳主进、阴主守；而尧舜的可贵，在于阳进而不固，阴守而不滞。进退相和，这才是揖逊的太和。</p>
+    <p>盛世的核心指标，不是物质丰足，而是权位可以流动、可以相让，不被一家一己锁死。</p>
+    <p><b>（2）与全书体系互参</b></p>
+    <p>和般若对照：生其心而生作为（治理天下），又无所住（不执着天下属于自己），正是应无所住而生其心。</p>
+    <p>和老庄对照：老子“功成身退，天之道也”，揖逊便是天道落在人世的显化。有功而不居，德蓄而不有。</p>
+    <p><b>（3）对照当下现代语境</b></p>
+    <p>团队、组织之中同样适用：担当攻坚（阳），事成之后不霸占成果、位置，愿意扶持后继者；承接方向、稳住底盘（阴），不长期占位、阻塞新人。只知争位揽功，体系容易僵化闭塞。</p>
+    <p><b>（4）般若范式互参</b></p>
+    <p>揖逊、盛世是指月之筏。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；揖逊相让、盛世之相，是缘起层面阴阳相合的显现。知其为喻，不执着上古这个盛世为唯一范本。</p>
+    <p>呼应“本乎数”：一阳一阴，能进能退，相让和合。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》应无所住而生其心：尧舜治理天下，生济世之行，不住天子之相。</p>
+    <p>《道德经》功成身退，天之道也：揖逊，正是天道的人世践行。</p>
+    <p>《坛经》本来无一物：权位、声名，都是外缘，本心不为其牵绊。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》夫唯不争，故天下莫能与之争：揖逊的内核，便是不争。</p>
+    <p>《庄子》善卷、许由一类隐士脉络，和尧舜揖逊同源，皆是重本心而轻名位。</p>
+    <p>串联前文：长线考世系，三皇开文明，二帝以揖逊公心成盛世，公天下段落至此收束。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → 自羲农，至黄帝 → 号三皇，居上世 → 唐有虞，号二帝 → <b>相揖逊，称盛世</b></p>
+    <p>呼应“人不学，不知义”：知尧阳能辞、舜阴能逊，揖让不争、公和为盛之义；</p>
+    <p>呼应“玉不琢，不成器”：以进退揖逊打磨自心，能担当能谦退，不贪位、不居功；</p>
+    <p>呼应“教之道，贵以专”：专守中正，循世系长线，体察公天下揖逊太和的节律。</p>
+    </div></section>
 
 
   <div class="folio" style="color:#B4A88F">— 197 —</div>

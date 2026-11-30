@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -361,51 +464,61 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>孟子者，七篇止。讲道德，说仁义</h2>
   <div class="meta">孟子者，七篇止。讲道德，说仁义 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>孟子，孟轲；七篇：《梁惠王》《公孙丑》《滕文公》《离娄》《万章》《告子》《尽心》；止，定本止于此七篇。</p>
-  <p>上句释义：《孟子》这部典籍，传世的定本为七篇，以此为限，是四书之中承接《论语》的重要典籍。</p>
-  <p>道，寂然本体，万物本然之理；德，得道而存于己，自性之显；仁，一体不忍之心；义，应事裁断之宜。</p>
-  <p>下句释义：孔孟论语、孟子七篇，其立教本旨，便是讲明大道、显发内德，阐说仁义，引导人返归本心，落在人伦践行。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）孔孟之间的转进</b></p>
-  <p>孔子多是因材施教，点示仁体，少做大段体系论证；到孟子之时，杨墨之说盛行，仁义之道受到冲击，所以孟子不得已而起辩，把孔门隐微的性善之义、仁义内在，系统铺陈出来。</p>
-  <p>《论语》是“指月”，随手指点；《孟子》是画出地图，讲明路径，告诉你何以本心为善，何以扩充四端、养浩然之气。</p>
-  <p>“七篇止”，是蒙学一句平实的版本说明：我们研读四书，以这七篇为核心文本，不漫无边际搜罗杂说。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>今人读《孟子》，最容易陷入两个方向：</p>
-  <p>一是欣赏辩论逻辑，学话术，用来在争论里压倒别人；</p>
-  <p>二是觉得性善之说只是一个哲学观点，放在外面评判、辩论，不肯回来看自己的恻隐、羞恶之心。</p>
-  <p>孟子的本意：辩，是为了息邪说、正人心；论说，是为了唤醒本有的善端，不是向外争胜。</p>
-  <p>今天很多人一谈道德，便生出抵触，觉得是道德绑架。根源就是本末倒置：把仁义道德变成向外审判他人的工具。</p>
-  <p>本句给出儒门原点：道德仁义，首先是为己之学，是打磨自己，不是审判别人。讲说，是启发自觉，不是居高临下的规训。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>七篇论说，都是教化假名。</p>
-  <p>道德、仁义这些名目，都是教化假名。</p>
-  <p>联动三才五蕴太极空杯模型：性善之体如同杯中空性，本来具足；七篇文字，是详尽的指引说明，帮我们拨开后天习气遮蔽。文字说明不是空性本身，借文字唤醒自性，得意便不被篇章束缚。道如同杯中空性，本自具足；仁义之德，是空性在人事上的显化。讲说文字，是指引的路标；路标不是虚空，借路标回归自性，不执名相。</p>
-  <p>呼应“本乎数”：七为奇数，主生发，推扩向上，由四端扩充而至于仁，是生生不息之象。道一，德二，仁义成对，体用相济，阴阳和合。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：无有定法可说，孟子立性善，也是对治当时性无善无恶、性恶等偏执的方便。离一切相而行善法，和此处仁义践行可以互参：行仁义而不执仁义之相。</p>
-  <p>《道德经》：大辩若讷。孟子之辩，是不得已之辩，非好辩。失道而后德，失德而后仁，失仁而后义，是另一层勘破；儒门立足世间，以仁义复归于道德。</p>
-  <p>《坛经》：何期自性，本自清净；和孟子性善，同是直指自性，路径一禅一儒。一行三昧，直下见性；儒门以仁义日用，循序渐进，路径不同，皆以本心为根。</p>
-  <p><b>（4）四书体系的收束</b></p>
-  <p>前面由小学筑基，入四书，先《论语》应机点示，再《孟子》系统推阐，到此一句，收拢四书大义。</p>
-  <p>《论语》多在当下人事指点仁，《孟子》立性善、扩四端，都是“讲道德，说仁义”的不同路径。</p>
-  <p>道，在儒门，不是玄虚天外之理，就在人伦日用；仁义，不是悬空理念，就是当下一念恻隐、一事取舍。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：大道废，有仁义。孟子在仁义被埋没之时，阐发仁义，是救时之论。上德不德，是以有德。正是提醒，德不可执为表象。</p>
-  <p>· 《庄子》同样好辩，而意在泯是非；孟子之辩，意在立仁义之大本。：《庄子》同样好辩，而意在泯是非；孟子之辩，意在立仁义之大本。</p>
-  <p>· 串联前文：自天地人伦立本心；建立治学次第；入四书，先读《论语》应机善言；继而转入《孟子》七篇，系统推明性善仁义，把孔门心法由提点转为体系阐发。蒙学治学次第，由识字训诂、立初学次序，升阶四书；从《论语》应机善言，到《孟子》性善辩说，至此总括宗旨——全部研读，最终都是为了明道德、行仁义。</p>
-  <p>· 《庄子》：仁义，先王之蘧庐也，止可以一宿而不可久处。是勘破仁义名相，回归大道。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义</p>
-  <p>呼应“人不学，不知义”：《孟子》把仁义内在、性善之义铺展开来；学四书，就是明道德仁义之义；</p>
-  <p>呼应“玉不琢，不成器”：借七篇义理，雕琢习气，扩充善端；以道德仁义打磨心念习气；</p>
-  <p>呼应“教之道，贵以专”：专一在性善本心，不在言辞辩论上向外求胜。专一在本心仁义，不向外追逐文辞辩说。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>孟子，孟轲；七篇：《梁惠王》《公孙丑》《滕文公》《离娄》《万章》《告子》《尽心》；止，定本止于此七篇。</p>
+    <p>上句释义：《孟子》这部典籍，传世的定本为七篇，以此为限，是四书之中承接《论语》的重要典籍。</p>
+    <p>道，寂然本体，万物本然之理；德，得道而存于己，自性之显；仁，一体不忍之心；义，应事裁断之宜。</p>
+    <p>下句释义：孔孟论语、孟子七篇，其立教本旨，便是讲明大道、显发内德，阐说仁义，引导人返归本心，落在人伦践行。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）孔孟之间的转进</b></p>
+    <p>孔子多是因材施教，点示仁体，少做大段体系论证；到孟子之时，杨墨之说盛行，仁义之道受到冲击，所以孟子不得已而起辩，把孔门隐微的性善之义、仁义内在，系统铺陈出来。</p>
+    <p>《论语》是“指月”，随手指点；《孟子》是画出地图，讲明路径，告诉你何以本心为善，何以扩充四端、养浩然之气。</p>
+    <p>“七篇止”，是蒙学一句平实的版本说明：我们研读四书，以这七篇为核心文本，不漫无边际搜罗杂说。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>今人读《孟子》，最容易陷入两个方向：</p>
+    <p>一是欣赏辩论逻辑，学话术，用来在争论里压倒别人；</p>
+    <p>二是觉得性善之说只是一个哲学观点，放在外面评判、辩论，不肯回来看自己的恻隐、羞恶之心。</p>
+    <p>孟子的本意：辩，是为了息邪说、正人心；论说，是为了唤醒本有的善端，不是向外争胜。</p>
+    <p>今天很多人一谈道德，便生出抵触，觉得是道德绑架。根源就是本末倒置：把仁义道德变成向外审判他人的工具。</p>
+    <p>本句给出儒门原点：道德仁义，首先是为己之学，是打磨自己，不是审判别人。讲说，是启发自觉，不是居高临下的规训。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>七篇论说，都是教化假名。</p>
+    <p>道德、仁义这些名目，都是教化假名。</p>
+    <p>联动三才五蕴太极空杯模型：性善之体如同杯中空性，本来具足；七篇文字，是详尽的指引说明，帮我们拨开后天习气遮蔽。文字说明不是空性本身，借文字唤醒自性，得意便不被篇章束缚。道如同杯中空性，本自具足；仁义之德，是空性在人事上的显化。讲说文字，是指引的路标；路标不是虚空，借路标回归自性，不执名相。</p>
+    <p>呼应“本乎数”：七为奇数，主生发，推扩向上，由四端扩充而至于仁，是生生不息之象。道一，德二，仁义成对，体用相济，阴阳和合。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：无有定法可说，孟子立性善，也是对治当时性无善无恶、性恶等偏执的方便。离一切相而行善法，和此处仁义践行可以互参：行仁义而不执仁义之相。</p>
+    <p>《道德经》：大辩若讷。孟子之辩，是不得已之辩，非好辩。失道而后德，失德而后仁，失仁而后义，是另一层勘破；儒门立足世间，以仁义复归于道德。</p>
+    <p>《坛经》：何期自性，本自清净；和孟子性善，同是直指自性，路径一禅一儒。一行三昧，直下见性；儒门以仁义日用，循序渐进，路径不同，皆以本心为根。</p>
+    <p><b>（4）四书体系的收束</b></p>
+    <p>前面由小学筑基，入四书，先《论语》应机点示，再《孟子》系统推阐，到此一句，收拢四书大义。</p>
+    <p>《论语》多在当下人事指点仁，《孟子》立性善、扩四端，都是“讲道德，说仁义”的不同路径。</p>
+    <p>道，在儒门，不是玄虚天外之理，就在人伦日用；仁义，不是悬空理念，就是当下一念恻隐、一事取舍。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：大道废，有仁义。孟子在仁义被埋没之时，阐发仁义，是救时之论。上德不德，是以有德。正是提醒，德不可执为表象。</p>
+    <p>· 《庄子》同样好辩，而意在泯是非；孟子之辩，意在立仁义之大本。：《庄子》同样好辩，而意在泯是非；孟子之辩，意在立仁义之大本。</p>
+    <p>· 串联前文：自天地人伦立本心；建立治学次第；入四书，先读《论语》应机善言；继而转入《孟子》七篇，系统推明性善仁义，把孔门心法由提点转为体系阐发。蒙学治学次第，由识字训诂、立初学次序，升阶四书；从《论语》应机善言，到《孟子》性善辩说，至此总括宗旨——全部研读，最终都是为了明道德、行仁义。</p>
+    <p>· 《庄子》：仁义，先王之蘧庐也，止可以一宿而不可久处。是勘破仁义名相，回归大道。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义</p>
+    <p>呼应“人不学，不知义”：《孟子》把仁义内在、性善之义铺展开来；学四书，就是明道德仁义之义；</p>
+    <p>呼应“玉不琢，不成器”：借七篇义理，雕琢习气，扩充善端；以道德仁义打磨心念习气；</p>
+    <p>呼应“教之道，贵以专”：专一在性善本心，不在言辞辩论上向外求胜。专一在本心仁义，不向外追逐文辞辩说。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

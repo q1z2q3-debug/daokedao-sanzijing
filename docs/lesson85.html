@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -365,48 +468,58 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>孝经通，四书熟。如六经，始可读</h2>
   <div class="meta">孝经通，四书熟。如六经，始可读 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>孝：天性亲亲之敬，仁之根；经：常道；通：义理洞达，知行相应；熟：融会贯通，随事能照，不滞文辞。</p>
-  <p>上句释义：通达《孝经》所传天性人伦之本，融会四书的仁义、中和、修齐治平之学，令根与枝干一体，知与行不二。</p>
-  <p>六经：《诗》《书》《礼》《易》《乐》《春秋》；始可读：不是不能翻看，是适宜深入研读、取其教化义理。</p>
-  <p>下句释义：待《孝经》人伦之本通达、四书性命修齐之义熟透，建立稳定的义理权衡之后，才适合深入研读六经，借上古典册印证本心、开阔教化格局。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）全书结构的转折</b></p>
-  <p>前面一路，从小学训诂，升阶四书，走完论语、孟子、中庸、大学；此句回溯源头，点明整套四书的根基是《孝经》。</p>
-  <p>仁不是凭空构想出来的高尚理念，它的第一现场，就是亲子之间天然的感通。由孝扩而充之，便是孟子所说的四端，向外推扩，就是修齐治平。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>现代家庭关系里，常常走向两端：一端是长辈权威压制晚辈，以孝为名控制；另一端是疏离淡漠，视亲情为负担。</p>
-  <p>《孝经》与四书合参，给出中道：孝的核心是敬，是双向的体谅与尊重，不是单向的支配或者单向的牺牲。仁爱有源头，同时仁爱有边界，与中庸不偏、大学诚意一脉相承。</p>
-  <p>现代人的信息困境，就是“先杂博，无纲领”。海量典籍、各家学说扑面而来，没有一套稳定的心性框架，今天认同这一家，明天倾倒那一说，随观点摇摆。</p>
-  <p>这套次第给的解法：先收敛，立根本，再放开博览。先把自己的良知、中和、本末判断稳住，再去接纳多元的文明记载。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>孝、四书，都是接引的假名经教。</p>
-  <p>六经典籍，是教化假名载体。</p>
-  <p>联动三才五蕴太极空杯模型：自性虚空一体，便是孝所源自的同体本心；四书种种义理条目，是用来显发这一体之心的路径。路径再好，路径不是虚空本身；读经通达，是回归同体之仁，而不是困在文字之中。明德自性是虚空；四书是校准虚空的标尺；六经是投射在虚空之上万千历史、礼制、情志影像。影像千姿百态，虚空本身不动。我们阅六经万象，是借影像体会虚空之德，而不是抓取影像当成真实本体。</p>
-  <p>呼应“本乎数”：孝为一源，开四书四纲，一本散万殊。一纲（孝、四书）御六典，约以统博。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：同体大悲，可以和孝的一体之心互参；孝是世间同体之始，大悲是法界同体。说法如筏喻，六经四书皆是筏；筏有大小，终归渡向自性。</p>
-  <p>《道德经》：六亲不和，有孝慈，是勘破表象孝慈，回归浑朴本源；儒门立足世间，以孝慈立仁本。博者不智，和这里“先立约、后博观”可以互参；老子偏向归约，儒门约而后博。</p>
-  <p>《坛经》：心佛众生三无差别，也是同体；儒门从最近的亲情入手，循序渐进。不立文字，不是废文字，是不执文字；此句教人有序读典，正是读而不执的前行防护。</p>
-  <p><b>（4）蒙学治学阶梯总节点</b></p>
-  <p>三字经这条脉络非常清晰：小学识字训诂 → 孝经、四书立心法定盘 → 六经博观。</p>
-  <p>四书是浓缩的判准：何为善、何为中、何为仁、何为本末；六经是历史场景下的实践样本。</p>
-  <p>同一个仁义大本，在不同时代、不同人群、不同处境，演化出诗的情志、书的政令、礼的节文、易的天人、春秋的褒贬。没有四书的标尺，读者很容易把古制当成永恒标准，或者全盘否定古教。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：孝慈为德之显，勘其迹而存其本。知其要者，一言而终；不知其要，流散无穷，正是先立纲领再博览。</p>
-  <p>· 《庄子》：仁义孝悌为人间之迹，贵在不忘其本。</p>
-  <p>· 串联前文：蒙学次第，识字、训诂、四书，至此返归仁孝本源，收束四书阶段，开启新的典籍序列。治学链条，由蒙学识字，入孝经四书，至此开启上古六经的博观阶段。</p>
-  <p>· 《庄子》六经为先王之陈迹，迹不是所以迹，与本句要义相合：读经贵见本心，不贵陈迹。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读</p>
-  <p>呼应“人不学，不知义”：知仁义之本在孝；知读书治学先后本末之义；</p>
-  <p>呼应“玉不琢，不成器”：在亲情日用打磨这一念仁敬；以六经万象，继续打磨本心；</p>
-  <p>呼应“教之道，贵以专”：专守仁孝之本，贯通四书全部义理。专守仁义中和之纲领，博览而不散乱。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>孝：天性亲亲之敬，仁之根；经：常道；通：义理洞达，知行相应；熟：融会贯通，随事能照，不滞文辞。</p>
+    <p>上句释义：通达《孝经》所传天性人伦之本，融会四书的仁义、中和、修齐治平之学，令根与枝干一体，知与行不二。</p>
+    <p>六经：《诗》《书》《礼》《易》《乐》《春秋》；始可读：不是不能翻看，是适宜深入研读、取其教化义理。</p>
+    <p>下句释义：待《孝经》人伦之本通达、四书性命修齐之义熟透，建立稳定的义理权衡之后，才适合深入研读六经，借上古典册印证本心、开阔教化格局。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）全书结构的转折</b></p>
+    <p>前面一路，从小学训诂，升阶四书，走完论语、孟子、中庸、大学；此句回溯源头，点明整套四书的根基是《孝经》。</p>
+    <p>仁不是凭空构想出来的高尚理念，它的第一现场，就是亲子之间天然的感通。由孝扩而充之，便是孟子所说的四端，向外推扩，就是修齐治平。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>现代家庭关系里，常常走向两端：一端是长辈权威压制晚辈，以孝为名控制；另一端是疏离淡漠，视亲情为负担。</p>
+    <p>《孝经》与四书合参，给出中道：孝的核心是敬，是双向的体谅与尊重，不是单向的支配或者单向的牺牲。仁爱有源头，同时仁爱有边界，与中庸不偏、大学诚意一脉相承。</p>
+    <p>现代人的信息困境，就是“先杂博，无纲领”。海量典籍、各家学说扑面而来，没有一套稳定的心性框架，今天认同这一家，明天倾倒那一说，随观点摇摆。</p>
+    <p>这套次第给的解法：先收敛，立根本，再放开博览。先把自己的良知、中和、本末判断稳住，再去接纳多元的文明记载。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>孝、四书，都是接引的假名经教。</p>
+    <p>六经典籍，是教化假名载体。</p>
+    <p>联动三才五蕴太极空杯模型：自性虚空一体，便是孝所源自的同体本心；四书种种义理条目，是用来显发这一体之心的路径。路径再好，路径不是虚空本身；读经通达，是回归同体之仁，而不是困在文字之中。明德自性是虚空；四书是校准虚空的标尺；六经是投射在虚空之上万千历史、礼制、情志影像。影像千姿百态，虚空本身不动。我们阅六经万象，是借影像体会虚空之德，而不是抓取影像当成真实本体。</p>
+    <p>呼应“本乎数”：孝为一源，开四书四纲，一本散万殊。一纲（孝、四书）御六典，约以统博。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：同体大悲，可以和孝的一体之心互参；孝是世间同体之始，大悲是法界同体。说法如筏喻，六经四书皆是筏；筏有大小，终归渡向自性。</p>
+    <p>《道德经》：六亲不和，有孝慈，是勘破表象孝慈，回归浑朴本源；儒门立足世间，以孝慈立仁本。博者不智，和这里“先立约、后博观”可以互参；老子偏向归约，儒门约而后博。</p>
+    <p>《坛经》：心佛众生三无差别，也是同体；儒门从最近的亲情入手，循序渐进。不立文字，不是废文字，是不执文字；此句教人有序读典，正是读而不执的前行防护。</p>
+    <p><b>（4）蒙学治学阶梯总节点</b></p>
+    <p>三字经这条脉络非常清晰：小学识字训诂 → 孝经、四书立心法定盘 → 六经博观。</p>
+    <p>四书是浓缩的判准：何为善、何为中、何为仁、何为本末；六经是历史场景下的实践样本。</p>
+    <p>同一个仁义大本，在不同时代、不同人群、不同处境，演化出诗的情志、书的政令、礼的节文、易的天人、春秋的褒贬。没有四书的标尺，读者很容易把古制当成永恒标准，或者全盘否定古教。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：孝慈为德之显，勘其迹而存其本。知其要者，一言而终；不知其要，流散无穷，正是先立纲领再博览。</p>
+    <p>· 《庄子》：仁义孝悌为人间之迹，贵在不忘其本。</p>
+    <p>· 串联前文：蒙学次第，识字、训诂、四书，至此返归仁孝本源，收束四书阶段，开启新的典籍序列。治学链条，由蒙学识字，入孝经四书，至此开启上古六经的博观阶段。</p>
+    <p>· 《庄子》六经为先王之陈迹，迹不是所以迹，与本句要义相合：读经贵见本心，不贵陈迹。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读</p>
+    <p>呼应“人不学，不知义”：知仁义之本在孝；知读书治学先后本末之义；</p>
+    <p>呼应“玉不琢，不成器”：在亲情日用打磨这一念仁敬；以六经万象，继续打磨本心；</p>
+    <p>呼应“教之道，贵以专”：专守仁孝之本，贯通四书全部义理。专守仁义中和之纲领，博览而不散乱。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

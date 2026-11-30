@@ -230,6 +230,111 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 .tight .grid .ch{font-size:44px}
 .tight .colhead{margin-bottom:0}
 .tight + .readnote{margin-top:12px}
+
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
+@media(max-width:760px){ body > .page, body > .adult{max-width:100%} }
 </style>
 </head>
 <body>
@@ -367,12 +472,12 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>人之初，性本善</h2>
   <div class="meta">四端 · 良知 · 四大天赋 · 中西对照与存疑</div>
 
-  <span class="num">一 · 字义与句读</span>
+  <section class="sect"><span class="num">一 · 字义与句读</span><div class="secbody">
   <p>“初”，《说文》训“始也，从刀从衣，裁衣之始”。本义是裁布的第一刀，是<b>一个刹那的切口</b>，不是一段流程。“始”则指一段历程的开端。“人之初”，落在生命脱离母体、独立呼吸的那一刻，是节点，不是阶段。</p>
   <p>“性”，不是已成的德行，而是“生之谓性”的本然禀赋。孟子言性善，落点在“端”：恻隐、羞恶、辞让、是非，是四颗芽，不是四棵树。“善”在此不作道德成就解，而作<b>可向善的潜能</b>解。</p>
   <div class="quote">故“人之初，性本善”不是“婴儿天生会行善”，而是：唯有人，天生带着长出自觉利他之善的禀赋。</div>
 
-  <span class="num">二 · 四大天赋：这句经文的现代读法</span>
+  </div></section><section class="sect"><span class="num">二 · 四大天赋：这句经文的现代读法</span><div class="secbody">
   <p>若把这句经文拆成人心可验证的四重能力，恰好对应四种天赋，且它们有明确的发育次序——这正是“潜能”二字最实在的证据。</p>
   <table>
     <thead><tr><th style="width:16%">天赋</th><th style="width:26%">经典对应</th><th style="width:30%">发育节点</th><th style="width:28%">在句中的位置</th></tr></thead>
@@ -385,7 +490,7 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   </table>
   <p>次序值得注意：良知最早，自我意识次之，想象力再次，意志最后。这意味着<b>善在“能感受”上是先天的，在“能选择”上是后天的</b>。婴儿的啼哭不是恶，只是尚未具备选择；两岁之后分得清人我，善恶的闸门才真正打开。</p>
 
-  <span class="num">三 · 中西对照：三处可对话、两处须留界</span>
+  </div></section><section class="sect"><span class="num">三 · 中西对照：三处可对话、两处须留界</span><div class="secbody">
   <p><b>可对话者一：亚里士多德。</b>亚氏言人是“理性的动物”，动物有欲无断，人有欲亦有断；德性（aretē）非天生，由习惯养成。与孟子“端—扩充”结构可互证：禀赋提供可能，实践完成实现。</p>
   <p><b>可对话者二：洛克与卢梭。</b>洛克白板说与“习相远”同频：人心待经验书写。卢梭则言自然人本善、社会败坏之，恰与本句构成一组张力：善是本性，还是被文明磨损的本性？</p>
   <p><b>可对话者三：演化人类学。</b>亲缘共情在多种动物中可见，人类特异处在于可对无血缘的陌生人主动利他。若采此说，则“性善”可读为演化筛选出的合作倾向，而非形上本体。</p>
@@ -399,7 +504,7 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
     <p>三、独立意志同时向善与向恶开放。那么“性本善”究竟在描述事实，还是在给出一个应当的方向？——这一问，可能是全句最要紧处。</p>
   </div>
 
-  <div class="folio" style="color:#B4A88F">— 3 —</div>
+  </div></section><div class="folio" style="color:#B4A88F">— 3 —</div>
 </div>
 <div class="page" id="k2">
   <div class="runhead"><span>润泽少儿启蒙国学 · 三字经</span><span class="c">第 二 课</span></div>

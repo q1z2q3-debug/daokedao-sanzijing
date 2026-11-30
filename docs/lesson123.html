@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -363,41 +466,49 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>迨至隋，一土宇</h2>
   <div class="meta">迨至隋，一土宇 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>迨：及、等到。至：到。隋：隋朝，杨坚受北周禅所建。一：统一。土宇：疆土、天下。</p>
-  <p>全句释义：到了隋朝，天下疆土才合为一统。隋建于五八一年，平陈在五八九年，自西晋末永嘉之乱至此，分裂近三百年。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p>（1）由分而合的三重积累</p>
-  <p>其一是制度的积累：北周府兵制合胡汉为一体，均田、租调、六官之制渐成体系，隋受其成法而损益之，中央之权与地方之治皆有凭依。</p>
-  <p>其二是地缘的积累：宇文氏取巴蜀、下江陵，据长江上游；北周灭齐，得关东之地；隋承其势，自北临南，形胜已在手。</p>
-  <p>其三是时机的积累：南陈后主荒怠，江防松弛，人心不附。</p>
-  <p>三者相合，一统遂成。所谓「一土宇」，非一人之力，是数十年制度与地势缓缓积成的结果。</p>
-  <p>（2）形合与心合之辨</p>
-  <p>开皇之政，轻徭薄赋、精简官制、广设仓廪、创科举以通寒素，其宽简处确有可取；然猜忌之性、峻法之习未除，炀帝继之，营东都、开运河、三征高句丽，役民无度，天下遂乱。</p>
-  <p>同一朝中，前宽后急，可见一统之形易成，一统之气难养。形合而气不和，则祚不永。</p>
-  <p>合天下者，合其形；安天下者，和其气。</p>
-  <p>（3）般若范式互参</p>
-  <p>隋、一统、土宇，皆是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：安民和众是杯中空；疆域、官制、年号、仓廪是器相。器相可以一代而备，气不和则一代而尽。</p>
-  <p>呼应「本乎数」：三百年之分为极，极则返；合而復以急政自伤，又是新一轮消长之始。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：一合相者，则是不可说。天下合为一，只是假名一合，其中因缘无量。</p>
-  <p>《道德经》：治大国若烹小鲜。开皇之宽得其意，大业之急失其度。</p>
-  <p>《坛经》：心平何劳持戒。治世亦尔，心平则法简，心急则法繁而民扰。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：其政闷闷，其民淳淳；其政察察，其民缺缺。开皇之宽与大业之急，恰是两照。</p>
-  <p>《庄子》：至人之用心若镜，不将不迎。为政者能如镜，则不以己意强加于天下。</p>
-  <p>串联前文：北魏合而复分；周齐各据半壁；至隋而南北并作一体，分合之数走完一轮。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>……宇文周，与高齐 → <b>迨至隋，一土宇</b></p>
-  <p>呼应「曰仁义，礼智信」：开皇轻徭薄赋、通科举，稍存仁义之实；大业役民无度，仁义遂失，隋祚随尽；</p>
-  <p>呼应「教之道，贵以专」：隋创科举、兴学校，使教化有常途；然专于取士之制而缓于养民之实，终难持久；</p>
-  <p>呼应「玉不琢，不成器」：隋之一统与速亡，是一面铜镜，照见「形合易，气和难」。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>迨：及、等到。至：到。隋：隋朝，杨坚受北周禅所建。一：统一。土宇：疆土、天下。</p>
+    <p>全句释义：到了隋朝，天下疆土才合为一统。隋建于五八一年，平陈在五八九年，自西晋末永嘉之乱至此，分裂近三百年。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p>（1）由分而合的三重积累</p>
+    <p>其一是制度的积累：北周府兵制合胡汉为一体，均田、租调、六官之制渐成体系，隋受其成法而损益之，中央之权与地方之治皆有凭依。</p>
+    <p>其二是地缘的积累：宇文氏取巴蜀、下江陵，据长江上游；北周灭齐，得关东之地；隋承其势，自北临南，形胜已在手。</p>
+    <p>其三是时机的积累：南陈后主荒怠，江防松弛，人心不附。</p>
+    <p>三者相合，一统遂成。所谓「一土宇」，非一人之力，是数十年制度与地势缓缓积成的结果。</p>
+    <p>（2）形合与心合之辨</p>
+    <p>开皇之政，轻徭薄赋、精简官制、广设仓廪、创科举以通寒素，其宽简处确有可取；然猜忌之性、峻法之习未除，炀帝继之，营东都、开运河、三征高句丽，役民无度，天下遂乱。</p>
+    <p>同一朝中，前宽后急，可见一统之形易成，一统之气难养。形合而气不和，则祚不永。</p>
+    <p>合天下者，合其形；安天下者，和其气。</p>
+    <p>（3）般若范式互参</p>
+    <p>隋、一统、土宇，皆是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：安民和众是杯中空；疆域、官制、年号、仓廪是器相。器相可以一代而备，气不和则一代而尽。</p>
+    <p>呼应「本乎数」：三百年之分为极，极则返；合而復以急政自伤，又是新一轮消长之始。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：一合相者，则是不可说。天下合为一，只是假名一合，其中因缘无量。</p>
+    <p>《道德经》：治大国若烹小鲜。开皇之宽得其意，大业之急失其度。</p>
+    <p>《坛经》：心平何劳持戒。治世亦尔，心平则法简，心急则法繁而民扰。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：其政闷闷，其民淳淳；其政察察，其民缺缺。开皇之宽与大业之急，恰是两照。</p>
+    <p>《庄子》：至人之用心若镜，不将不迎。为政者能如镜，则不以己意强加于天下。</p>
+    <p>串联前文：北魏合而复分；周齐各据半壁；至隋而南北并作一体，分合之数走完一轮。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>……宇文周，与高齐 → <b>迨至隋，一土宇</b></p>
+    <p>呼应「曰仁义，礼智信」：开皇轻徭薄赋、通科举，稍存仁义之实；大业役民无度，仁义遂失，隋祚随尽；</p>
+    <p>呼应「教之道，贵以专」：隋创科举、兴学校，使教化有常途；然专于取士之制而缓于养民之实，终难持久；</p>
+    <p>呼应「玉不琢，不成器」：隋之一统与速亡，是一面铜镜，照见「形合易，气和难」。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

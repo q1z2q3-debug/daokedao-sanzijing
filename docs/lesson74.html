@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -373,31 +476,39 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>斩齐衰，大小功。至缌麻，五服终</h2>
   <div class="meta">斩齐衰，大小功。至缌麻，五服终 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>斩衰：最重之服，粗麻不缝边，子为父、妻为夫服之。齐衰：次重，麻边缝齐，齐读 zī。大功、小功：以功布粗细分。缌麻：最轻，细麻。终：五等至此而尽。</p>
-  <p>全句释义：斩衰、齐衰、大功、小功，直到缌麻，五等丧服到此为止。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p>五服之制，见于《仪礼·丧服》，是一套极精密的亲属等差：以己为中心，上至高祖，下至玄孙，旁及三从，服有降有报。它同时是礼制、是法度——古代「准五服以制罪」，服制直接连着刑名。所以读五服，不能只当风俗看。</p>
-  <p>今人已不行此制，但「五服」作为亲属范围的代称仍在。要分清两层：麻布之服不可复，哀有节、亲有差之意可通。</p>
-  <p><b>般若范式互参</b></p>
-  <p>服制是因缘假名：麻之粗细、月之多少，皆一时之约。若执粗麻为孝之本，则贫者不能尽孝；若执一切礼为虚文，则人失所依。两边俱失。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：法尚应舍，何况非法。礼亦如是。</p>
-  <p>《道德经》：礼者，忠信之薄，而乱之首。老子之警，正防礼沦为虚壳。</p>
-  <p>《坛经》：心平何劳持戒。礼之根，在心。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《庄子》：居丧不哀，吾何以观之。庄子重情之真，不重服之备。</p>
-  <p>《道德经》：慎终如始。送死之慎，与养生同。</p>
-  <p>串联前文：十义立其理，五服落其事，理与事相配，人伦方不悬空。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：……君则敬，臣则忠 → 此十义，人所同 → 斩齐衰，大小功 → 至缌麻，五服终 → 礼乐射，御书数。</p>
-  <p>呼应「父子恩，夫妇从」：恩与从是情，五服是把情排成可守的次序。</p>
-  <p>呼应「此五常，不容紊」：五常不乱，五服亦不乱；乱则亲疏失位。</p>
-  <p>呼应「玉不琢，不成器」：礼是琢人之具，琢得太狠则伤，太轻则不成。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>斩衰：最重之服，粗麻不缝边，子为父、妻为夫服之。齐衰：次重，麻边缝齐，齐读 zī。大功、小功：以功布粗细分。缌麻：最轻，细麻。终：五等至此而尽。</p>
+    <p>全句释义：斩衰、齐衰、大功、小功，直到缌麻，五等丧服到此为止。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p>五服之制，见于《仪礼·丧服》，是一套极精密的亲属等差：以己为中心，上至高祖，下至玄孙，旁及三从，服有降有报。它同时是礼制、是法度——古代「准五服以制罪」，服制直接连着刑名。所以读五服，不能只当风俗看。</p>
+    <p>今人已不行此制，但「五服」作为亲属范围的代称仍在。要分清两层：麻布之服不可复，哀有节、亲有差之意可通。</p>
+    <p><b>般若范式互参</b></p>
+    <p>服制是因缘假名：麻之粗细、月之多少，皆一时之约。若执粗麻为孝之本，则贫者不能尽孝；若执一切礼为虚文，则人失所依。两边俱失。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：法尚应舍，何况非法。礼亦如是。</p>
+    <p>《道德经》：礼者，忠信之薄，而乱之首。老子之警，正防礼沦为虚壳。</p>
+    <p>《坛经》：心平何劳持戒。礼之根，在心。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《庄子》：居丧不哀，吾何以观之。庄子重情之真，不重服之备。</p>
+    <p>《道德经》：慎终如始。送死之慎，与养生同。</p>
+    <p>串联前文：十义立其理，五服落其事，理与事相配，人伦方不悬空。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：……君则敬，臣则忠 → 此十义，人所同 → 斩齐衰，大小功 → 至缌麻，五服终 → 礼乐射，御书数。</p>
+    <p>呼应「父子恩，夫妇从」：恩与从是情，五服是把情排成可守的次序。</p>
+    <p>呼应「此五常，不容紊」：五常不乱，五服亦不乱；乱则亲疏失位。</p>
+    <p>呼应「玉不琢，不成器」：礼是琢人之具，琢得太狠则伤，太轻则不成。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

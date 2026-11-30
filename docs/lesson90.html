@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -362,49 +465,59 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>诗既亡，春秋作。寓褒贬，别善恶</h2>
   <div class="meta">诗既亡，春秋作。寓褒贬，别善恶 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>诗既亡：温柔讽谏的诗教之道衰微；春秋作：孔子笔削鲁史，成《春秋》一经，以史载事、寓褒贬。</p>
-  <p>上句释义：委婉含蓄、感发人心的诗教化道衰微，不足以匡正乱世，孔子因而作《春秋》，以史笔明善恶、定是非，垂万世之义法。</p>
-  <p>寓：寄托、蕴藏；褒：扬善；贬：抑恶；别：分辨、甄别取舍。</p>
-  <p>下句释义：《春秋》记事，将扬善、警过的大义暗藏于简约文辞之间，以此分辨善恶正邪，立万世取舍之准，不另出断语，而大义自显。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）六经教化的刚柔转关</b></p>
-  <p>诗教是阴柔之化，主兴、主感，让人自发向善；适合风俗淳厚、人尚有廉耻之时。</p>
-  <p>当世道陵迟，诸侯僭越、臣弑君、子弑父，廉耻之心淡薄，委婉的讽咏、情志感化已经无力约束。此时需要一套明确的是非标尺，这便是《春秋》。</p>
-  <p>诗是劝，春秋是裁；诗是润，春秋是衡。二者不是对立，是教化的两套互补方案。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>很多人会陷入两端：一味共情包容，失去边界；或是严苛评判，处处是非对立。</p>
-  <p>这一句给出中道：优先感化包容；当感化无效，必须明定是非。知是非，但不陷于苛责、憎恨。能包容，也能决断，这才是完整的心性。</p>
-  <p>很多人两种极端：要么模糊善恶，空谈包容；要么是非分明，言辞锋利，处处与人对立。</p>
-  <p>“寓褒贬，别善恶”给出中道：心里有清晰的标尺，外在表达含蓄克制。明辨是非是内在的抉择，不必化为向外的攻击指责。觉察念头、处事待人，都适用这个分寸。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>史事褒贬，是标月之指。</p>
-  <p>善恶褒贬，是标月之指。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯之中本自具足之体；诗教、春秋褒贬，是应机教化的外缘。明善恶，而不住善恶之相，不被评判心困住。中正自性是空杯之中本自具足之体；褒贬别善恶，是用来校准心念的外缘工具。知善恶、做取舍，而不攀缘善恶相、不起憎爱。</p>
-  <p>呼应“本乎数”：诗阴、春秋阳，一柔一刚，阴阳成对。褒阳、贬阴，善恶一对，藏显互依。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：无住，明善恶而不执着善恶相，正是春秋大义的上层境界。无住，知善恶而不住善恶相，正是春秋大义的般若落点。</p>
-  <p>《道德经》：知雄守雌，诗是守雌之柔，春秋是知雄之义。知雄守雌，明善恶决断之雄，持宽厚不伐之雌。</p>
-  <p>《坛经》：善恶莫思量，思量即不中，正是超越褒贬对立的本心。不思善不思恶，正是超越善恶对立，回归本心的境界。</p>
-  <p><b>（4）微言大义的核心，在“寓”</b></p>
-  <p>上一句讲《春秋》因乱世而作，这一句讲它独特的教化方式：不直接下判决书。</p>
-  <p>孔子不跳出史事之外大声评判，只用记事的用字、称谓、记载的详略，暗暗传递价值取向。</p>
-  <p>为什么要“寓”？一是存厚道，不刻薄诛责；二是留空间，让读者自己体察、自省，而不是被动接受一个强制结论。这和诗教含蓄一脉相通，只是诗在感，春秋在断。</p>
-  <p>温柔的诗教感化无效之后，启用这套克制、内敛的义裁，刚而不暴。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：和光同尘，是诗教包容；天地不仁，以万物为刍狗，是春秋大公的裁断。善者吾善之，不善者吾亦善之，是包容底色；春秋别善恶，是包容之中的取舍准则。</p>
-  <p>· 《庄子》：是非之彰也，道之所以亏也，勘破刻意褒贬的边见，回归道体。是非之涂，樊然殽乱，勘破执着是非名相的边见，不废取舍之用。</p>
-  <p>· 串联前文：六经次第，《诗》主情志感化，《春秋》主义理裁断，刚柔相配。六经次第，诗主含蓄感化，春秋主含蓄义裁，刚柔合一。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶</p>
-  <p>呼应“人不学，不知义”：知感化与裁断、刚柔相济之义；知微言藏义、明善别恶而不苛责之义；</p>
-  <p>呼应“玉不琢，不成器”：借春秋大义，打磨自心，包容而有准则；借春秋微义，打磨自心，明断而存宽厚；</p>
-  <p>呼应“教之道，贵以专”：专守中正，感而不滥，断而不苛。专守中正，辨善恶而不住憎爱之相。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>诗既亡：温柔讽谏的诗教之道衰微；春秋作：孔子笔削鲁史，成《春秋》一经，以史载事、寓褒贬。</p>
+    <p>上句释义：委婉含蓄、感发人心的诗教化道衰微，不足以匡正乱世，孔子因而作《春秋》，以史笔明善恶、定是非，垂万世之义法。</p>
+    <p>寓：寄托、蕴藏；褒：扬善；贬：抑恶；别：分辨、甄别取舍。</p>
+    <p>下句释义：《春秋》记事，将扬善、警过的大义暗藏于简约文辞之间，以此分辨善恶正邪，立万世取舍之准，不另出断语，而大义自显。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）六经教化的刚柔转关</b></p>
+    <p>诗教是阴柔之化，主兴、主感，让人自发向善；适合风俗淳厚、人尚有廉耻之时。</p>
+    <p>当世道陵迟，诸侯僭越、臣弑君、子弑父，廉耻之心淡薄，委婉的讽咏、情志感化已经无力约束。此时需要一套明确的是非标尺，这便是《春秋》。</p>
+    <p>诗是劝，春秋是裁；诗是润，春秋是衡。二者不是对立，是教化的两套互补方案。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>很多人会陷入两端：一味共情包容，失去边界；或是严苛评判，处处是非对立。</p>
+    <p>这一句给出中道：优先感化包容；当感化无效，必须明定是非。知是非，但不陷于苛责、憎恨。能包容，也能决断，这才是完整的心性。</p>
+    <p>很多人两种极端：要么模糊善恶，空谈包容；要么是非分明，言辞锋利，处处与人对立。</p>
+    <p>“寓褒贬，别善恶”给出中道：心里有清晰的标尺，外在表达含蓄克制。明辨是非是内在的抉择，不必化为向外的攻击指责。觉察念头、处事待人，都适用这个分寸。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>史事褒贬，是标月之指。</p>
+    <p>善恶褒贬，是标月之指。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯之中本自具足之体；诗教、春秋褒贬，是应机教化的外缘。明善恶，而不住善恶之相，不被评判心困住。中正自性是空杯之中本自具足之体；褒贬别善恶，是用来校准心念的外缘工具。知善恶、做取舍，而不攀缘善恶相、不起憎爱。</p>
+    <p>呼应“本乎数”：诗阴、春秋阳，一柔一刚，阴阳成对。褒阳、贬阴，善恶一对，藏显互依。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：无住，明善恶而不执着善恶相，正是春秋大义的上层境界。无住，知善恶而不住善恶相，正是春秋大义的般若落点。</p>
+    <p>《道德经》：知雄守雌，诗是守雌之柔，春秋是知雄之义。知雄守雌，明善恶决断之雄，持宽厚不伐之雌。</p>
+    <p>《坛经》：善恶莫思量，思量即不中，正是超越褒贬对立的本心。不思善不思恶，正是超越善恶对立，回归本心的境界。</p>
+    <p><b>（4）微言大义的核心，在“寓”</b></p>
+    <p>上一句讲《春秋》因乱世而作，这一句讲它独特的教化方式：不直接下判决书。</p>
+    <p>孔子不跳出史事之外大声评判，只用记事的用字、称谓、记载的详略，暗暗传递价值取向。</p>
+    <p>为什么要“寓”？一是存厚道，不刻薄诛责；二是留空间，让读者自己体察、自省，而不是被动接受一个强制结论。这和诗教含蓄一脉相通，只是诗在感，春秋在断。</p>
+    <p>温柔的诗教感化无效之后，启用这套克制、内敛的义裁，刚而不暴。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：和光同尘，是诗教包容；天地不仁，以万物为刍狗，是春秋大公的裁断。善者吾善之，不善者吾亦善之，是包容底色；春秋别善恶，是包容之中的取舍准则。</p>
+    <p>· 《庄子》：是非之彰也，道之所以亏也，勘破刻意褒贬的边见，回归道体。是非之涂，樊然殽乱，勘破执着是非名相的边见，不废取舍之用。</p>
+    <p>· 串联前文：六经次第，《诗》主情志感化，《春秋》主义理裁断，刚柔相配。六经次第，诗主含蓄感化，春秋主含蓄义裁，刚柔合一。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶</p>
+    <p>呼应“人不学，不知义”：知感化与裁断、刚柔相济之义；知微言藏义、明善别恶而不苛责之义；</p>
+    <p>呼应“玉不琢，不成器”：借春秋大义，打磨自心，包容而有准则；借春秋微义，打磨自心，明断而存宽厚；</p>
+    <p>呼应“教之道，贵以专”：专守中正，感而不滥，断而不苛。专守中正，辨善恶而不住憎爱之相。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

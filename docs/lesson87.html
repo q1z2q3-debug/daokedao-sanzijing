@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -366,55 +469,65 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>有连山，有归藏。有周易，三易详</h2>
   <div class="meta">有连山，有归藏。有周易，三易详 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>连山：夏易，首艮；艮为山，山山相连，生生不绝；归藏：商易，首坤；坤为地，万物归地而藏。</p>
-  <p>上句释义：上古有《连山》《归藏》两套易道体系，与《周易》合称三易；取象不同，用以昭示万物生生接续、归根敛藏两大根本态。</p>
-  <p>三易：连山、归藏、周易；详：义理详备，本末、动静、生藏兼备，全体圆显。</p>
-  <p>下句释义：有《周易》以乾坤为纲领，开合周流，于是连山、归藏所昭示的生生、归藏之义，一并得以周全阐明，三易之道完备显发。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）易道的源头分流</b></p>
-  <p>很多人学易，直接从乾坤开篇的周易入手，以为这就是易的全貌。</p>
-  <p>连山首艮，艮为止、为始。一山接一山，前一个终点，就是下一个起点，讲的是因果相续、绵延不绝；</p>
-  <p>归藏首坤，坤为藏、为母，万物生长之后，终归大地，收敛涵容，讲的是归根复命。</p>
-  <p>周易首乾次坤，乾健坤顺，一辟一阖，周流循环，把“续”与“藏”收纳在一套流转体系之中。</p>
-  <p>三易不是三种不同的大道，是同一阴阳大道，从不同的观察切面建立教化。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>现代人的通病：要么一直向外追逐、持续消耗，不懂收敛归藏；要么一味枯静、躺平封闭，失去生生接续的活力。</p>
-  <p>连山教我们：善念、修行、事业，贵在持续相续，不要一曝十寒；</p>
-  <p>归藏教我们：喧嚣之后，一定要回到内在沉淀，不然所有向外的获取，都会变成负担。</p>
-  <p>一动一静，一伸一屈，刚好平衡。</p>
-  <p>现代人的生活两种极端：一种永不停歇，内卷消耗，不懂停下来休养；一种躺平退守，回避责任，放弃生长。</p>
-  <p>周易乾坤并建的模型，给出中道：积极创造、承担责任（乾），同时懂得接纳局限、定期沉淀、涵养根基（坤）。进取不是盲冲，静养不是逃避，二者互为根基。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>三易之象，皆是假名设施。</p>
-  <p>三易卦象，皆是标月之指。</p>
-  <p>联动三才五蕴太极空杯模型：自性虚空，是不变的易之本体；连山、归藏、周易，是三种不同角度的光影投射。光影形态不同，虚空不受影响。我们借三易的象，观察念头的生起、持续、收敛、沉寂，而不被象困住。自性虚空，是不变的易体；连山、归藏、周易，是从不同切面描述心念与万象的生灭循环。周易的周流，即是在生、住、异、灭之中，不取生相、不取灭相，行于中道。</p>
-  <p>呼应“本乎数”：三易，对应生、藏、周流三态。三易成全体，乾坤为二元，阴阳循环。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：不住生灭，连山见生而不住生，归藏入静而不住静。应无所住而生其心，乾是生其心，坤是无所住，周易正是二者并行。</p>
-  <p>《道德经》：夫物芸芸，各复归其根，正是归藏的内核；连山则近于“生生不息”。归根复命是归藏，道生万物是连山，道德经统此二者，和周易格局相通。</p>
-  <p>《坛经》：动静一如，不偏于动，不溺于静，是统摄三易的本心。动静一如，不执动，不溺静，与周易乾坤互根的中道义契合。</p>
-  <p><b>（4）三易体系收束</b></p>
-  <p>连山，重在“始”，山山相连，前终后始，持续不断；</p>
-  <p>归藏，重在“藏”，万物归根，敛蓄涵容；</p>
-  <p>周易，重在“循环”，乾开辟，坤收纳，由生而藏，藏而复生，环转无休。</p>
-  <p>单讲连山，容易一往无前，不知停歇；单讲归藏，容易沉守静境，失去生机。周易把两端合为一体，所以说“三易详”。后世独传周易，也正是因为它的框架最完备，可以兼容前二易的教化作用。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》归根曰静，和归藏宗旨高度契合；持续生生，即是连山之旨。：《道德经》归根曰静，和归藏宗旨高度契合；持续生生，即是连山之旨。</p>
-  <p>· 《庄子》万物有乎出，有乎入，出入无见其形，是谓天门，贯通连山、归藏的生藏之机。：《庄子》万物有乎出，有乎入，出入无见其形，是谓天门，贯通连山、归藏的生藏之机。</p>
-  <p>· 串联前文：六经讲求，深入《易》学，溯源三易体系，拓展易道格局。六经体系之内，深入《易》学，完成三易源流的完整铺陈。</p>
-  <p>· 《道德经》：道生万物，归根曰静，一乾一坤，即是三易的总旨。</p>
-  <p>· 《庄子》：消息盈虚，终则有始，正是周易周流、统摄生藏的写照。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详</p>
-  <p>呼应“人不学，不知义”：知易道生、续、归、藏的动静之义；知乾坤互根、生藏循环之中道义；</p>
-  <p>呼应“玉不琢，不成器”：借三易之象，打磨自心动静的分寸；借周易周流之理，打磨自心动静的分寸；</p>
-  <p>呼应“教之道，贵以专”：专守中和本心，随机选用生藏之教，不猎奇迷秘。专守中和，进退动静两相平衡。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>连山：夏易，首艮；艮为山，山山相连，生生不绝；归藏：商易，首坤；坤为地，万物归地而藏。</p>
+    <p>上句释义：上古有《连山》《归藏》两套易道体系，与《周易》合称三易；取象不同，用以昭示万物生生接续、归根敛藏两大根本态。</p>
+    <p>三易：连山、归藏、周易；详：义理详备，本末、动静、生藏兼备，全体圆显。</p>
+    <p>下句释义：有《周易》以乾坤为纲领，开合周流，于是连山、归藏所昭示的生生、归藏之义，一并得以周全阐明，三易之道完备显发。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）易道的源头分流</b></p>
+    <p>很多人学易，直接从乾坤开篇的周易入手，以为这就是易的全貌。</p>
+    <p>连山首艮，艮为止、为始。一山接一山，前一个终点，就是下一个起点，讲的是因果相续、绵延不绝；</p>
+    <p>归藏首坤，坤为藏、为母，万物生长之后，终归大地，收敛涵容，讲的是归根复命。</p>
+    <p>周易首乾次坤，乾健坤顺，一辟一阖，周流循环，把“续”与“藏”收纳在一套流转体系之中。</p>
+    <p>三易不是三种不同的大道，是同一阴阳大道，从不同的观察切面建立教化。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>现代人的通病：要么一直向外追逐、持续消耗，不懂收敛归藏；要么一味枯静、躺平封闭，失去生生接续的活力。</p>
+    <p>连山教我们：善念、修行、事业，贵在持续相续，不要一曝十寒；</p>
+    <p>归藏教我们：喧嚣之后，一定要回到内在沉淀，不然所有向外的获取，都会变成负担。</p>
+    <p>一动一静，一伸一屈，刚好平衡。</p>
+    <p>现代人的生活两种极端：一种永不停歇，内卷消耗，不懂停下来休养；一种躺平退守，回避责任，放弃生长。</p>
+    <p>周易乾坤并建的模型，给出中道：积极创造、承担责任（乾），同时懂得接纳局限、定期沉淀、涵养根基（坤）。进取不是盲冲，静养不是逃避，二者互为根基。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>三易之象，皆是假名设施。</p>
+    <p>三易卦象，皆是标月之指。</p>
+    <p>联动三才五蕴太极空杯模型：自性虚空，是不变的易之本体；连山、归藏、周易，是三种不同角度的光影投射。光影形态不同，虚空不受影响。我们借三易的象，观察念头的生起、持续、收敛、沉寂，而不被象困住。自性虚空，是不变的易体；连山、归藏、周易，是从不同切面描述心念与万象的生灭循环。周易的周流，即是在生、住、异、灭之中，不取生相、不取灭相，行于中道。</p>
+    <p>呼应“本乎数”：三易，对应生、藏、周流三态。三易成全体，乾坤为二元，阴阳循环。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：不住生灭，连山见生而不住生，归藏入静而不住静。应无所住而生其心，乾是生其心，坤是无所住，周易正是二者并行。</p>
+    <p>《道德经》：夫物芸芸，各复归其根，正是归藏的内核；连山则近于“生生不息”。归根复命是归藏，道生万物是连山，道德经统此二者，和周易格局相通。</p>
+    <p>《坛经》：动静一如，不偏于动，不溺于静，是统摄三易的本心。动静一如，不执动，不溺静，与周易乾坤互根的中道义契合。</p>
+    <p><b>（4）三易体系收束</b></p>
+    <p>连山，重在“始”，山山相连，前终后始，持续不断；</p>
+    <p>归藏，重在“藏”，万物归根，敛蓄涵容；</p>
+    <p>周易，重在“循环”，乾开辟，坤收纳，由生而藏，藏而复生，环转无休。</p>
+    <p>单讲连山，容易一往无前，不知停歇；单讲归藏，容易沉守静境，失去生机。周易把两端合为一体，所以说“三易详”。后世独传周易，也正是因为它的框架最完备，可以兼容前二易的教化作用。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》归根曰静，和归藏宗旨高度契合；持续生生，即是连山之旨。：《道德经》归根曰静，和归藏宗旨高度契合；持续生生，即是连山之旨。</p>
+    <p>· 《庄子》万物有乎出，有乎入，出入无见其形，是谓天门，贯通连山、归藏的生藏之机。：《庄子》万物有乎出，有乎入，出入无见其形，是谓天门，贯通连山、归藏的生藏之机。</p>
+    <p>· 串联前文：六经讲求，深入《易》学，溯源三易体系，拓展易道格局。六经体系之内，深入《易》学，完成三易源流的完整铺陈。</p>
+    <p>· 《道德经》：道生万物，归根曰静，一乾一坤，即是三易的总旨。</p>
+    <p>· 《庄子》：消息盈虚，终则有始，正是周易周流、统摄生藏的写照。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详</p>
+    <p>呼应“人不学，不知义”：知易道生、续、归、藏的动静之义；知乾坤互根、生藏循环之中道义；</p>
+    <p>呼应“玉不琢，不成器”：借三易之象，打磨自心动静的分寸；借周易周流之理，打磨自心动静的分寸；</p>
+    <p>呼应“教之道，贵以专”：专守中和本心，随机选用生藏之教，不猎奇迷秘。专守中和，进退动静两相平衡。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

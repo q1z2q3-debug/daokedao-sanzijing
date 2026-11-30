@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -368,41 +471,49 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>夏有禹，商有汤</h2>
   <div class="meta">夏有禹，商有汤 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>夏有禹：大禹，夏朝开国之君；商有汤：成汤，商朝开国之君。</p>
-  <p>全句释义：大禹开创夏，成汤建立商。禹以阳功定九州水土，功业极盛而天下转入家传；汤以阴肃革除夏桀之乱，重新安定天下，立纲纪秩序。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）阴阳结构推演</b></p>
-  <p>禹属阳：疏通洪水、划九州，是向外开拓、疏通阻滞。舜传禹，仍是揖逊之形，而禹不传贤、传其子启，公天下的通道自此闭合。阳德盛大，而附着了“功业属我”的取着，是阳极之变。</p>
-  <p>汤属阴：夏桀法度崩坏，天下散乱，汤起而革之。伐桀不是为一己私欲，是收拾崩坏，收敛乱象，重建稳定的中道秩序，是阴德肃敛之用。</p>
-  <p>尧舜的循环是“相让”；夏商开启的循环是“治乱、天命更替”。一治一乱，一盛一衰，阴阳往复。</p>
-  <p><b>（2）与全书体系互参</b></p>
-  <p>对照般若：生大功、立大业而不住功业之相；革旧乱立新法，亦不住新秩序之相。《金刚经》应无所住而生其心，正是在兴替之中不被兴衰牵动。</p>
-  <p>对照老庄：老子“物壮则老”，禹之阳极而转私，正是物壮之象；汤的革乱，便是在衰败之时，重新回调平衡。</p>
-  <p><b>（3）对照当下现代语境</b></p>
-  <p>一个团队、一个体系：有人攻坚克难打开局面（禹阳），局面稳定之后，容易形成利益固化；等到体系弊病累积、秩序涣散，便需要有人勘破沉疴、重整框架（汤阴）。开创之后难在不私，守制之后难在知弊。</p>
-  <p><b>（4）般若范式互参</b></p>
-  <p>禹、夏、汤、商，是指月之筏。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；开创、革乱、治乱交替，都是缘起层面阴阳生灭的显现。明白循环之理，而不被兴衰困住。</p>
-  <p>呼应“本乎数”：一阳一阴，一开一革，治乱循环。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》应无所住而生其心：禹汤兴作，行济世之事，不住圣王、王朝之相。</p>
-  <p>《道德经》物壮则老，谓之不道，不道早已：禹阳极而私生，正是壮极而衰的开端。</p>
-  <p>《坛经》本来无一物：王朝、功业、天命，皆是外缘流转，本心不受其缚。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》祸兮福之所倚，福兮祸之所伏：治乱循环，正是祸福倚伏的显现。</p>
-  <p>《庄子》一治一乱：直接点出三代之后，天下落入这个阴阳往复的大节律。</p>
-  <p>串联前文：长线考世系，三皇开基、二帝揖逊成公世；禹汤开启家天下，治乱更替的大轮自此运转。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → 自羲农，至黄帝 → 号三皇，居上世 → 唐有虞，号二帝 → 相揖逊，称盛世 → <b>夏有禹，商有汤</b></p>
-  <p>呼应“人不学，不知义”：知禹阳开功、汤阴革乱，家天下开启、治乱循环之义；</p>
-  <p>呼应“玉不琢，不成器”：以治乱往复打磨自心，建功而不执，见衰而不惊；</p>
-  <p>呼应“教之道，贵以专”：专守中正，循世系长线，体察王朝兴替的阴阳节律。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>夏有禹：大禹，夏朝开国之君；商有汤：成汤，商朝开国之君。</p>
+    <p>全句释义：大禹开创夏，成汤建立商。禹以阳功定九州水土，功业极盛而天下转入家传；汤以阴肃革除夏桀之乱，重新安定天下，立纲纪秩序。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）阴阳结构推演</b></p>
+    <p>禹属阳：疏通洪水、划九州，是向外开拓、疏通阻滞。舜传禹，仍是揖逊之形，而禹不传贤、传其子启，公天下的通道自此闭合。阳德盛大，而附着了“功业属我”的取着，是阳极之变。</p>
+    <p>汤属阴：夏桀法度崩坏，天下散乱，汤起而革之。伐桀不是为一己私欲，是收拾崩坏，收敛乱象，重建稳定的中道秩序，是阴德肃敛之用。</p>
+    <p>尧舜的循环是“相让”；夏商开启的循环是“治乱、天命更替”。一治一乱，一盛一衰，阴阳往复。</p>
+    <p><b>（2）与全书体系互参</b></p>
+    <p>对照般若：生大功、立大业而不住功业之相；革旧乱立新法，亦不住新秩序之相。《金刚经》应无所住而生其心，正是在兴替之中不被兴衰牵动。</p>
+    <p>对照老庄：老子“物壮则老”，禹之阳极而转私，正是物壮之象；汤的革乱，便是在衰败之时，重新回调平衡。</p>
+    <p><b>（3）对照当下现代语境</b></p>
+    <p>一个团队、一个体系：有人攻坚克难打开局面（禹阳），局面稳定之后，容易形成利益固化；等到体系弊病累积、秩序涣散，便需要有人勘破沉疴、重整框架（汤阴）。开创之后难在不私，守制之后难在知弊。</p>
+    <p><b>（4）般若范式互参</b></p>
+    <p>禹、夏、汤、商，是指月之筏。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；开创、革乱、治乱交替，都是缘起层面阴阳生灭的显现。明白循环之理，而不被兴衰困住。</p>
+    <p>呼应“本乎数”：一阳一阴，一开一革，治乱循环。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》应无所住而生其心：禹汤兴作，行济世之事，不住圣王、王朝之相。</p>
+    <p>《道德经》物壮则老，谓之不道，不道早已：禹阳极而私生，正是壮极而衰的开端。</p>
+    <p>《坛经》本来无一物：王朝、功业、天命，皆是外缘流转，本心不受其缚。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》祸兮福之所倚，福兮祸之所伏：治乱循环，正是祸福倚伏的显现。</p>
+    <p>《庄子》一治一乱：直接点出三代之后，天下落入这个阴阳往复的大节律。</p>
+    <p>串联前文：长线考世系，三皇开基、二帝揖逊成公世；禹汤开启家天下，治乱更替的大轮自此运转。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → 自羲农，至黄帝 → 号三皇，居上世 → 唐有虞，号二帝 → 相揖逊，称盛世 → <b>夏有禹，商有汤</b></p>
+    <p>呼应“人不学，不知义”：知禹阳开功、汤阴革乱，家天下开启、治乱循环之义；</p>
+    <p>呼应“玉不琢，不成器”：以治乱往复打磨自心，建功而不执，见衰而不惊；</p>
+    <p>呼应“教之道，贵以专”：专守中正，循世系长线，体察王朝兴替的阴阳节律。</p>
+    </div></section>
 
 
   <div class="folio" style="color:#B4A88F">— 199 —</div>

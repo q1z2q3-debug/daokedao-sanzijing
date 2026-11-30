@@ -149,9 +149,9 @@ def kid_page(d, folio):
 def adult_page(d, folio):
     secs = []
     for (num, paras) in d['adult']:
-        secs.append('  <span class="num">%s</span>\n' % num)
-        for p in paras:
-            secs.append('  <p>%s</p>\n' % p)
+        body = ''.join('    <p>%s</p>\n' % p for p in paras)
+        secs.append('  <section class="sect"><span class="num">%s</span>\n'
+                    '    <div class="secbody">\n%s    </div></section>\n' % (num, body))
     doubts = ''.join('    <p>%s</p>\n' % x for x in d['doubt'])
     doubt_block = ('  <div class="doubt">\n    <div class="t">存 疑 · 留 待 深 究</div>\n%s  </div>\n\n'
                    % doubts) if d['doubt'] else ''

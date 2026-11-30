@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -364,50 +467,60 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>作大学，乃曾子。自修齐，至平治</h2>
   <div class="meta">作大学，乃曾子。自修齐，至平治 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>曾子，曾参；大学，大人之学，成就明德、新民、止于至善的修学体系。</p>
-  <p>上句释义：《大学》这篇儒门实修纲目，传为曾子所作，承接孔门心法，建立格致诚正、修齐治平的完整修行阶梯，为四书收束。</p>
-  <p>修：修身，端正自身心念言行；齐：整齐家风，和睦家人；治：治国；平：平天下。</p>
-  <p>下句释义：《大学》的实修路径，以修身作为枢纽根基；由修身而齐家，由齐家而治国，由治国而平天下，仁德由近及远，逐步推扩。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）四书完整闭环</b></p>
-  <p>《论语》点仁，是火种；</p>
-  <p>《孟子》立性善、扩四端，是培火；</p>
-  <p>《中庸》明中和大本，是火源；</p>
-  <p>《大学》铺八条目，是持火、传火的完整操作。</p>
-  <p>四本合一：本体、义理、功夫、践行，全部齐备。中庸讲“是什么”，大学讲“怎么做”。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>今人修行容易两头落空：要么空谈本性，不肯在念头、小事上打磨；一头扎进繁杂事务，完全没有向内省察的功夫。</p>
-  <p>《大学》的价值，就是建立本末秩序：一切外务，都以正心诚意为根基；向内修心，也不能脱离人事孤坐。内外不二，事上炼心。</p>
-  <p>今天很多人的困局：总想改变家人、改变环境，消耗巨大却收效甚微，最后身心俱疲。</p>
-  <p>儒门给出的次序是反向的：先收回改造外界的力量，回头打磨自己。自身心性安定、言行有度之后，身边的关系场自然会受到熏染。不是放弃影响他人，而是换一个根基去影响。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>三纲领、八条目，是修行假名阶梯。</p>
-  <p>修齐治平是次第假名，是教化阶梯。</p>
-  <p>联动三才五蕴太极空杯模型：杯中空性即是明德至善的本体；格致诚正、修齐治平，是擦拭尘垢、显明虚空的过程。擦拭是功夫，虚空本来不曾增减。我们依次第用功，但不把擦拭、阶次当成虚空本身。明德自性是杯中空性；修身是擦拭尘垢；齐家治国平天下，是空性缘起的显化涟漪。涟漪有大有小、有成有散，虚空本身不增不减。我们循序尽责，但不把涟漪的形态、规模当成自性本身。</p>
-  <p>呼应“本乎数”：八条目有序递进，由内向外，层层相生，本末相贯。由一（身）向外层层相生，由近及远，同气相感。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：应无所住而生其心，生其心即是大学明德之心，不住于功业、不住于修证。度一切众生而无有众生可度，与修齐治平而不执治平之果，可以互参。</p>
-  <p>《道德经》：修之于身，其德乃真，与修身为本相通；老子偏归根，大学主推扩。修之于身，其德乃真；修之于家，其德乃余，和这一次第同源。</p>
-  <p>《坛经》：道由心悟，不在坐禅，与大学“诚意正心”同重当下心念觉察。即心即佛，重心悟；儒门于此，重悟后起行，在人伦家国之中持续炼心。</p>
-  <p><b>（4）四书体系闭环收束</b></p>
-  <p>论语点仁、孟子扩仁义、中庸立中和大本、大学立八阶功夫；到此一句，把内圣外王完整合拢。</p>
-  <p>格致诚正，向内固本；修齐治平，向外起用。中庸回答“本体是什么”，大学回答“功夫如何次第展开”，自修齐至平治，就是功夫向外落实的总纲。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：修之于家，其德乃余，和齐家之义相通。清静为天下正，正是修己而后天下自正。</p>
-  <p>· 《庄子》内圣外王之说，正是大学学问的另一重表达。：《庄子》内圣外王之说，正是大学学问的另一重表达。</p>
-  <p>· 串联前文：四书次第走到终篇，由小学训诂入门，依次论语、孟子、中庸，到曾子《大学》，体用双备，义理与功夫圆满合拢。四书研读次第，由小学训诂入门，一路升阶，论语、孟子、中庸、大学，内圣外王义理功夫至此圆满收束。</p>
-  <p>· 《庄子》外王，亦是内圣自然之余韵，不刻意造作功业。：《庄子》外王，亦是内圣自然之余韵，不刻意造作功业。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治</p>
-  <p>呼应“人不学，不知义”：学大学，知明德新民的践行次第；知外王推扩之义，本末不可倒置；</p>
-  <p>呼应“玉不琢，不成器”：以格致诚正，时时打磨心念习气；在人伦事务之中持续打磨修身；</p>
-  <p>呼应“教之道，贵以专”：专在诚意正心，依序炼心，本末不丢。专守修身为本，向外推扩而不追逐外缘成果。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>曾子，曾参；大学，大人之学，成就明德、新民、止于至善的修学体系。</p>
+    <p>上句释义：《大学》这篇儒门实修纲目，传为曾子所作，承接孔门心法，建立格致诚正、修齐治平的完整修行阶梯，为四书收束。</p>
+    <p>修：修身，端正自身心念言行；齐：整齐家风，和睦家人；治：治国；平：平天下。</p>
+    <p>下句释义：《大学》的实修路径，以修身作为枢纽根基；由修身而齐家，由齐家而治国，由治国而平天下，仁德由近及远，逐步推扩。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）四书完整闭环</b></p>
+    <p>《论语》点仁，是火种；</p>
+    <p>《孟子》立性善、扩四端，是培火；</p>
+    <p>《中庸》明中和大本，是火源；</p>
+    <p>《大学》铺八条目，是持火、传火的完整操作。</p>
+    <p>四本合一：本体、义理、功夫、践行，全部齐备。中庸讲“是什么”，大学讲“怎么做”。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>今人修行容易两头落空：要么空谈本性，不肯在念头、小事上打磨；一头扎进繁杂事务，完全没有向内省察的功夫。</p>
+    <p>《大学》的价值，就是建立本末秩序：一切外务，都以正心诚意为根基；向内修心，也不能脱离人事孤坐。内外不二，事上炼心。</p>
+    <p>今天很多人的困局：总想改变家人、改变环境，消耗巨大却收效甚微，最后身心俱疲。</p>
+    <p>儒门给出的次序是反向的：先收回改造外界的力量，回头打磨自己。自身心性安定、言行有度之后，身边的关系场自然会受到熏染。不是放弃影响他人，而是换一个根基去影响。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>三纲领、八条目，是修行假名阶梯。</p>
+    <p>修齐治平是次第假名，是教化阶梯。</p>
+    <p>联动三才五蕴太极空杯模型：杯中空性即是明德至善的本体；格致诚正、修齐治平，是擦拭尘垢、显明虚空的过程。擦拭是功夫，虚空本来不曾增减。我们依次第用功，但不把擦拭、阶次当成虚空本身。明德自性是杯中空性；修身是擦拭尘垢；齐家治国平天下，是空性缘起的显化涟漪。涟漪有大有小、有成有散，虚空本身不增不减。我们循序尽责，但不把涟漪的形态、规模当成自性本身。</p>
+    <p>呼应“本乎数”：八条目有序递进，由内向外，层层相生，本末相贯。由一（身）向外层层相生，由近及远，同气相感。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：应无所住而生其心，生其心即是大学明德之心，不住于功业、不住于修证。度一切众生而无有众生可度，与修齐治平而不执治平之果，可以互参。</p>
+    <p>《道德经》：修之于身，其德乃真，与修身为本相通；老子偏归根，大学主推扩。修之于身，其德乃真；修之于家，其德乃余，和这一次第同源。</p>
+    <p>《坛经》：道由心悟，不在坐禅，与大学“诚意正心”同重当下心念觉察。即心即佛，重心悟；儒门于此，重悟后起行，在人伦家国之中持续炼心。</p>
+    <p><b>（4）四书体系闭环收束</b></p>
+    <p>论语点仁、孟子扩仁义、中庸立中和大本、大学立八阶功夫；到此一句，把内圣外王完整合拢。</p>
+    <p>格致诚正，向内固本；修齐治平，向外起用。中庸回答“本体是什么”，大学回答“功夫如何次第展开”，自修齐至平治，就是功夫向外落实的总纲。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：修之于家，其德乃余，和齐家之义相通。清静为天下正，正是修己而后天下自正。</p>
+    <p>· 《庄子》内圣外王之说，正是大学学问的另一重表达。：《庄子》内圣外王之说，正是大学学问的另一重表达。</p>
+    <p>· 串联前文：四书次第走到终篇，由小学训诂入门，依次论语、孟子、中庸，到曾子《大学》，体用双备，义理与功夫圆满合拢。四书研读次第，由小学训诂入门，一路升阶，论语、孟子、中庸、大学，内圣外王义理功夫至此圆满收束。</p>
+    <p>· 《庄子》外王，亦是内圣自然之余韵，不刻意造作功业。：《庄子》外王，亦是内圣自然之余韵，不刻意造作功业。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治</p>
+    <p>呼应“人不学，不知义”：学大学，知明德新民的践行次第；知外王推扩之义，本末不可倒置；</p>
+    <p>呼应“玉不琢，不成器”：以格致诚正，时时打磨心念习气；在人伦事务之中持续打磨修身；</p>
+    <p>呼应“教之道，贵以专”：专在诚意正心，依序炼心，本末不丢。专守修身为本，向外推扩而不追逐外缘成果。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

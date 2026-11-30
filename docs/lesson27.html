@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -346,25 +449,33 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>曰春夏，曰秋冬</h2>
   <div class="meta">《说文》曰为谓之　｜　春生夏长秋收冬藏　｜　现代气象学　｜　禅偈与接纳当下</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>曰，谓之也。春生，夏长，秋收，冬藏。全句：一年之中，称作春、夏、秋、冬四时。</p>
-  <p>从人伦纲纪，复归于天道气化；三才、三光之后，再展开时序循环的大规律，天人次序连贯。</p>
-  <p>附禅偈参照：「春有百花秋有月，夏有凉风冬有雪。若无闲事挂心头，便是人间好时节。」此偈补足本句的一层心境：四时流转是客观天道，而能不能看见四时之美，在于内心是否安宁无滞。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p>勘误重点：不要只当成季节名词背诵。在阴阳气化体系中，四时是阴阳消长的完整周期：阳气由春升、夏极，继而秋降、冬伏。</p>
-  <p>这套模型不只是气候描述，更是东方的底层思维模型：一切事物都有生发、壮大、成熟、归藏四个阶段。</p>
-  <p>修心、做事、学问积累，都有这四段周期。一味求生发、求进展，不懂收敛藏养，容易耗散。</p>
-  <p>「春有百花秋有月」不是美化一切境遇，而是破除执念：不必执着某一种状态，每个阶段自有本然风光。</p>
-  <span class="num">三 · 中西对照</span>
-  <p><b>华夏象数</b>：四时是阴阳消长的循环，用以类比人事、心性的进退；禅偈则转向心性觉知，在时序之中安顿自心。</p>
-  <p><b>现代气象学</b>：四季是地轴倾斜带来的太阳辐射变化，是客观天文气候现象。</p>
-  <p><b>西方自然观</b>：侧重客观观测；中国传统思想一边观察时序规律，一边提炼「循环、张弛、安心当下」的生命智慧。</p>
-  <p><b>反向思辨</b>：接纳四时之美，容易滑向消极认命；安心当下不等于放弃精进，顺时序而不困于时序。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>次第链条继续延伸：……三纲者，君臣义 → 父子亲 → 夫妇顺 → 曰春夏，曰秋冬。</p>
-  <p>呼应第十三课「人不学，不知义」：义之中包含时序分寸，知何时进、何时止，安于当下时节。</p>
-  <p>呼应第十二课「玉不琢，不成器」：心性打磨同样有四季，精进是春夏，静思反省是秋冬，心无挂碍方能处处见风月。</p>
-  <p>呼应第四课「教之道，贵以专」：教化也需要长久周期，不可急于求成，在漫长时序里慢慢涵养本心。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>曰，谓之也。春生，夏长，秋收，冬藏。全句：一年之中，称作春、夏、秋、冬四时。</p>
+    <p>从人伦纲纪，复归于天道气化；三才、三光之后，再展开时序循环的大规律，天人次序连贯。</p>
+    <p>附禅偈参照：「春有百花秋有月，夏有凉风冬有雪。若无闲事挂心头，便是人间好时节。」此偈补足本句的一层心境：四时流转是客观天道，而能不能看见四时之美，在于内心是否安宁无滞。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p>勘误重点：不要只当成季节名词背诵。在阴阳气化体系中，四时是阴阳消长的完整周期：阳气由春升、夏极，继而秋降、冬伏。</p>
+    <p>这套模型不只是气候描述，更是东方的底层思维模型：一切事物都有生发、壮大、成熟、归藏四个阶段。</p>
+    <p>修心、做事、学问积累，都有这四段周期。一味求生发、求进展，不懂收敛藏养，容易耗散。</p>
+    <p>「春有百花秋有月」不是美化一切境遇，而是破除执念：不必执着某一种状态，每个阶段自有本然风光。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 中西对照</span>
+    <div class="secbody">
+    <p><b>华夏象数</b>：四时是阴阳消长的循环，用以类比人事、心性的进退；禅偈则转向心性觉知，在时序之中安顿自心。</p>
+    <p><b>现代气象学</b>：四季是地轴倾斜带来的太阳辐射变化，是客观天文气候现象。</p>
+    <p><b>西方自然观</b>：侧重客观观测；中国传统思想一边观察时序规律，一边提炼「循环、张弛、安心当下」的生命智慧。</p>
+    <p><b>反向思辨</b>：接纳四时之美，容易滑向消极认命；安心当下不等于放弃精进，顺时序而不困于时序。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>次第链条继续延伸：……三纲者，君臣义 → 父子亲 → 夫妇顺 → 曰春夏，曰秋冬。</p>
+    <p>呼应第十三课「人不学，不知义」：义之中包含时序分寸，知何时进、何时止，安于当下时节。</p>
+    <p>呼应第十二课「玉不琢，不成器」：心性打磨同样有四季，精进是春夏，静思反省是秋冬，心无挂碍方能处处见风月。</p>
+    <p>呼应第四课「教之道，贵以专」：教化也需要长久周期，不可急于求成，在漫长时序里慢慢涵养本心。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

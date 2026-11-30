@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -371,52 +474,62 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>诗书易，礼春秋。号六经，当讲求</h2>
   <div class="meta">诗书易，礼春秋。号六经，当讲求 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>诗：《诗经》；书：《尚书》；易：《周易》；礼：多指《礼记》、《仪礼》；春秋：鲁《春秋》。</p>
-  <p>上句释义：六经之中《乐经》失传，后世治学以《诗》《书》《易》《礼》《春秋》五经为核心典籍，各设教化维度，相辅而成完整的修学体系。</p>
-  <p>号：称名，合称；六经：诗、书、礼、易、春秋、乐；讲求：讲论辨析，推究义理，反求于心。</p>
-  <p>下句释义：此五篇加《乐经》，合称为六经；六经为恒常之道的载体，学者应当讲习辨析、推究义理，并且向内反求，在身心日用之中勘验印证。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）五经分工的体系价值</b></p>
-  <p>《诗》言志，主情。情若无疏导节制，便会泛滥或者压抑，诗教使人情归于温厚；</p>
-  <p>《书》载先王政事，主治。看古人如何安天下，明白治理根基在明德、安民；</p>
-  <p>《易》穷理尽性，主天人变化。一切世事没有固定不变的方案，唯有大本不变，随时调整；</p>
-  <p>《礼》定节文，主行。内心仁德，要在言行上有分寸，不放肆、不粗疏；</p>
-  <p>《春秋》别善恶，主断。世道是非容易混淆，需要有公心，知取舍，不随流俗颠倒善恶。</p>
-  <p>五者不可偏废：有情无礼则荡，有礼无情则枯；知变无是非则滑，有是非不知时变则固，能治而无性情仁德则苛。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>今人读书常常偏好单一路径：要么只喜欢谈玄论变（偏重易），要么死守规矩（偏重礼），或是习惯评判他人（类春秋苛察）。</p>
-  <p>五经并举，恰好是一套平衡方案：既要内心有情，又要有边界分寸；要明辨善恶，又要懂得时机权变；能做事，又不丢失温柔敦厚的底色。</p>
-  <p>今天很多读书两种极端：一类是考据派，一辈子埋在文献字句里，争论注释优劣，心性毫无长进；一类是“感悟派”，只读自己喜欢的句子，闭门自悟，把个人情绪、偏好当成圣道。</p>
-  <p>“号六经，当讲求”恰好双向纠偏：要有文本、义理的客观参照（讲），又必须落到身心上验证（求），二者不可偏废。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>五经为教化假名，五镜照一心。</p>
-  <p>讲习探求，是方便法门。</p>
-  <p>联动三才五蕴太极空杯模型：虚空自性是明德本体；诗、书、易、礼、春秋，如同五面不同角度的镜子，从情志、政事、时变、仪轨、善恶判断，映照同一个自性。镜子样式不同，能照的虚空没有分别。我们借镜观心，而不执着镜面纹路。自性虚空是常道本体；六经文字是标月之指；讲求，就是循着指头、互相校正，回头看见月亮。讲习、考据、讨论都是指头的辅助，不能把指头本身当成月亮。</p>
-  <p>呼应“本乎数”：五经配五常，仁义礼智信，一一呼应。六为六经，内外讲求，阴阳成对。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：离相无住，五经教人在情志、礼法、是非、世事变化之中练无住之心。无诤，讲习而不起诤心，正是讲求的底线。</p>
-  <p>《道德经》：知常曰明，近于《易》“不易”之常；老子偏于归静，五经动静并举。和光同尘，近乐教之和；老子偏静默，六经讲求主动静相济。</p>
-  <p>《坛经》：即心即佛，不立文字；五经是“借文字炼心”的阶梯，和禅法可以互为补助。论“如人饮水冷暖自知”，即是“求”的一层；但不废讲习印证，防自欺。</p>
-  <p><b>（4）六经体系的收束与用功法门</b></p>
-  <p>前面一句铺陈五经，此句收纳《乐经》，复原六经的完整名目，同时给出读经心法。</p>
-  <p>五经是分相：情、政、行、变、是非；乐是统相，是和。若无“和”的贯通，读经之人容易偏倚：重礼则拘、重易则滑、重春秋则刻。讲求，就是持续的校准机制：讲，破孤陋之蔽；求，破空谈之弊。</p>
-  <p>儒门的经学，从来不是纯书斋之学，讲求即是知行接口。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：礼者忠信之薄，是勘破礼的外在形式，非废弃礼之本的诚敬，和本句礼教互补。知者不言，勘破浮华口舌之讲，而不废真实向内之求。</p>
-  <p>· 《庄子》：诗以道志，书以道事，礼以道行，易以道阴阳，春秋以道名分，正是此句古注同源。</p>
-  <p>· 串联前文：治学次第，小学→孝经四书→六经，至此展开五经各自教化格局。蒙学治学阶梯，小学→孝经四书→六经篇目，至此点明六经研读的核心功夫。</p>
-  <p>· 《庄子》六经为陈迹，讲求是借迹会心，不滞于迹。：《庄子》六经为陈迹，讲求是借迹会心，不滞于迹。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求</p>
-  <p>呼应“人不学，不知义”：知五经分教，调和性情、通达时宜之义；知读经讲求、内外互勘之义；</p>
-  <p>呼应“玉不琢，不成器”：以五部经典，多方位打磨本心；以讲习、内求持续打磨心性；</p>
-  <p>呼应“教之道，贵以专”：专守仁义中和大本，分领五经教化而不迷。专守中和大本，讲求而不起诤、不滞文辞。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>诗：《诗经》；书：《尚书》；易：《周易》；礼：多指《礼记》、《仪礼》；春秋：鲁《春秋》。</p>
+    <p>上句释义：六经之中《乐经》失传，后世治学以《诗》《书》《易》《礼》《春秋》五经为核心典籍，各设教化维度，相辅而成完整的修学体系。</p>
+    <p>号：称名，合称；六经：诗、书、礼、易、春秋、乐；讲求：讲论辨析，推究义理，反求于心。</p>
+    <p>下句释义：此五篇加《乐经》，合称为六经；六经为恒常之道的载体，学者应当讲习辨析、推究义理，并且向内反求，在身心日用之中勘验印证。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）五经分工的体系价值</b></p>
+    <p>《诗》言志，主情。情若无疏导节制，便会泛滥或者压抑，诗教使人情归于温厚；</p>
+    <p>《书》载先王政事，主治。看古人如何安天下，明白治理根基在明德、安民；</p>
+    <p>《易》穷理尽性，主天人变化。一切世事没有固定不变的方案，唯有大本不变，随时调整；</p>
+    <p>《礼》定节文，主行。内心仁德，要在言行上有分寸，不放肆、不粗疏；</p>
+    <p>《春秋》别善恶，主断。世道是非容易混淆，需要有公心，知取舍，不随流俗颠倒善恶。</p>
+    <p>五者不可偏废：有情无礼则荡，有礼无情则枯；知变无是非则滑，有是非不知时变则固，能治而无性情仁德则苛。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>今人读书常常偏好单一路径：要么只喜欢谈玄论变（偏重易），要么死守规矩（偏重礼），或是习惯评判他人（类春秋苛察）。</p>
+    <p>五经并举，恰好是一套平衡方案：既要内心有情，又要有边界分寸；要明辨善恶，又要懂得时机权变；能做事，又不丢失温柔敦厚的底色。</p>
+    <p>今天很多读书两种极端：一类是考据派，一辈子埋在文献字句里，争论注释优劣，心性毫无长进；一类是“感悟派”，只读自己喜欢的句子，闭门自悟，把个人情绪、偏好当成圣道。</p>
+    <p>“号六经，当讲求”恰好双向纠偏：要有文本、义理的客观参照（讲），又必须落到身心上验证（求），二者不可偏废。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>五经为教化假名，五镜照一心。</p>
+    <p>讲习探求，是方便法门。</p>
+    <p>联动三才五蕴太极空杯模型：虚空自性是明德本体；诗、书、易、礼、春秋，如同五面不同角度的镜子，从情志、政事、时变、仪轨、善恶判断，映照同一个自性。镜子样式不同，能照的虚空没有分别。我们借镜观心，而不执着镜面纹路。自性虚空是常道本体；六经文字是标月之指；讲求，就是循着指头、互相校正，回头看见月亮。讲习、考据、讨论都是指头的辅助，不能把指头本身当成月亮。</p>
+    <p>呼应“本乎数”：五经配五常，仁义礼智信，一一呼应。六为六经，内外讲求，阴阳成对。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：离相无住，五经教人在情志、礼法、是非、世事变化之中练无住之心。无诤，讲习而不起诤心，正是讲求的底线。</p>
+    <p>《道德经》：知常曰明，近于《易》“不易”之常；老子偏于归静，五经动静并举。和光同尘，近乐教之和；老子偏静默，六经讲求主动静相济。</p>
+    <p>《坛经》：即心即佛，不立文字；五经是“借文字炼心”的阶梯，和禅法可以互为补助。论“如人饮水冷暖自知”，即是“求”的一层；但不废讲习印证，防自欺。</p>
+    <p><b>（4）六经体系的收束与用功法门</b></p>
+    <p>前面一句铺陈五经，此句收纳《乐经》，复原六经的完整名目，同时给出读经心法。</p>
+    <p>五经是分相：情、政、行、变、是非；乐是统相，是和。若无“和”的贯通，读经之人容易偏倚：重礼则拘、重易则滑、重春秋则刻。讲求，就是持续的校准机制：讲，破孤陋之蔽；求，破空谈之弊。</p>
+    <p>儒门的经学，从来不是纯书斋之学，讲求即是知行接口。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：礼者忠信之薄，是勘破礼的外在形式，非废弃礼之本的诚敬，和本句礼教互补。知者不言，勘破浮华口舌之讲，而不废真实向内之求。</p>
+    <p>· 《庄子》：诗以道志，书以道事，礼以道行，易以道阴阳，春秋以道名分，正是此句古注同源。</p>
+    <p>· 串联前文：治学次第，小学→孝经四书→六经，至此展开五经各自教化格局。蒙学治学阶梯，小学→孝经四书→六经篇目，至此点明六经研读的核心功夫。</p>
+    <p>· 《庄子》六经为陈迹，讲求是借迹会心，不滞于迹。：《庄子》六经为陈迹，讲求是借迹会心，不滞于迹。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求</p>
+    <p>呼应“人不学，不知义”：知五经分教，调和性情、通达时宜之义；知读经讲求、内外互勘之义；</p>
+    <p>呼应“玉不琢，不成器”：以五部经典，多方位打磨本心；以讲习、内求持续打磨心性；</p>
+    <p>呼应“教之道，贵以专”：专守仁义中和大本，分领五经教化而不迷。专守中和大本，讲求而不起诤、不滞文辞。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

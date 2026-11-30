@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,25 +445,33 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>此植物，遍水陆</h2>
   <div class="meta">遍字本训　｜　水陆阴阳　｜　边界与生机　｜　周遍之照</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>植，植根而立；物，有质有形之生命。遍，周匝无遗。</p>
-  <p>全句释义：草木一类生命，陆地、水泽之中，无处不生。由草木之体，扩展开生机周遍之象；承接坤德化生，彰显道体周流，不囿于一隅。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）水陆的象义。</b>陆，土也，坤之静载；水，流通滋养，坎之流动。一静一动，一固一流，阴阳和合。凡阴阳相济之处，便能化生。人划分的国土、省界，是后天假名；造化生机不依从这些假名边界。</p>
-  <p>这和「行省、三十五」形成对照：行省是人设立的区划，可以改、可以合并；生机的周遍，不属于人为划分的体系。</p>
-  <p><b>（二）对照当下现代语境。</b>生态学讲生态位、生境，不同植物适配不同的水土、光照条件。经文不取物种分类，取其「周遍」之象。我们习惯用各类标签、边界把世界切分开：地域、身份、圈层、学历。而这一句恰是提醒：边界是认知的切片，真实的生机、真实的缘起，本来流通无碍。</p>
-  <p><b>（三）般若范式互参。</b>水陆、植物，皆是缘起假名。联动空杯模型：虚空自性是本体，水陆是外缘境相，草木是缘起显现；境相有水陆之别，虚空不曾被分割成两块。</p>
-  <p>呼应「本乎数」：水、陆为阴阳两象，以二分法显周遍之理；二是分别之数，本体不二。</p>
-  <p><b>（四）延伸义理。</b>《金刚经·妙行无住分》以「东方虚空可思量不……四维上下虚空可思量不」设问，明虚空不可思量、福德亦不可思量。此句正是借眼前万物显「周遍」。山河水陆是相，如同五蕴；生机所依之本体，不在水上、不在陆上，却能于水陆之中随缘显发。修行之中的「遍照」，正是这一层：境有分限，觉照不分。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>：「大道泛兮，其可左右。」大道周流，如同生机遍水陆，无有边界。</p>
-  <p><b>《庄子·知北游》</b>：道在蝼蚁，在稊稗，在瓦甓，在屎溺。道不拣择处所，水陆草木之中，随处可见。</p>
-  <p>串联前文：前面人伦、国土都是分别建立的秩序；至此向外观物，见大道周遍，超越一切人为分界。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义在于透过水陆的分别之相，体会大道周遍无隔。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就是慢慢打破内心自我划定的重重边界。</p>
-  <p>呼应「教之道，贵以专」：见闻之学，从一物之生，通达周遍不息的造化之道。</p>
-  <p>次第链条继续延伸：…… → 地所生，有草木 → 本课</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>植，植根而立；物，有质有形之生命。遍，周匝无遗。</p>
+    <p>全句释义：草木一类生命，陆地、水泽之中，无处不生。由草木之体，扩展开生机周遍之象；承接坤德化生，彰显道体周流，不囿于一隅。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）水陆的象义。</b>陆，土也，坤之静载；水，流通滋养，坎之流动。一静一动，一固一流，阴阳和合。凡阴阳相济之处，便能化生。人划分的国土、省界，是后天假名；造化生机不依从这些假名边界。</p>
+    <p>这和「行省、三十五」形成对照：行省是人设立的区划，可以改、可以合并；生机的周遍，不属于人为划分的体系。</p>
+    <p><b>（二）对照当下现代语境。</b>生态学讲生态位、生境，不同植物适配不同的水土、光照条件。经文不取物种分类，取其「周遍」之象。我们习惯用各类标签、边界把世界切分开：地域、身份、圈层、学历。而这一句恰是提醒：边界是认知的切片，真实的生机、真实的缘起，本来流通无碍。</p>
+    <p><b>（三）般若范式互参。</b>水陆、植物，皆是缘起假名。联动空杯模型：虚空自性是本体，水陆是外缘境相，草木是缘起显现；境相有水陆之别，虚空不曾被分割成两块。</p>
+    <p>呼应「本乎数」：水、陆为阴阳两象，以二分法显周遍之理；二是分别之数，本体不二。</p>
+    <p><b>（四）延伸义理。</b>《金刚经·妙行无住分》以「东方虚空可思量不……四维上下虚空可思量不」设问，明虚空不可思量、福德亦不可思量。此句正是借眼前万物显「周遍」。山河水陆是相，如同五蕴；生机所依之本体，不在水上、不在陆上，却能于水陆之中随缘显发。修行之中的「遍照」，正是这一层：境有分限，觉照不分。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>：「大道泛兮，其可左右。」大道周流，如同生机遍水陆，无有边界。</p>
+    <p><b>《庄子·知北游》</b>：道在蝼蚁，在稊稗，在瓦甓，在屎溺。道不拣择处所，水陆草木之中，随处可见。</p>
+    <p>串联前文：前面人伦、国土都是分别建立的秩序；至此向外观物，见大道周遍，超越一切人为分界。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义在于透过水陆的分别之相，体会大道周遍无隔。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就是慢慢打破内心自我划定的重重边界。</p>
+    <p>呼应「教之道，贵以专」：见闻之学，从一物之生，通达周遍不息的造化之道。</p>
+    <p>次第链条继续延伸：…… → 地所生，有草木 → 本课</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -362,51 +465,61 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>三传者，有公羊。有左氏，有谷梁</h2>
   <div class="meta">三传者，有公羊。有左氏，有谷梁 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>三传：解释《春秋》的三部传书，公羊、谷梁、左氏；公羊：公羊高，《公羊传》的开创者，此传偏重阐发经文背后的义理法度、改制大义。</p>
-  <p>上句释义：疏通《春秋》经文，有三部传书，其一便是《公羊传》，专推明圣人微言大义、拨乱反正之旨。</p>
-  <p>左氏：左丘明，《左传》；谷梁：谷梁赤，《谷梁传》。三传分工：公羊明大义改制，左氏述事载史，谷梁审名分、裁断细微辞旨。</p>
-  <p>下句释义：《春秋》三传，除《公羊传》之外，又有《左传》、《谷梁传》，三家各持路径，一同疏通经文微言，供学人对照参究。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）经与传的关系</b></p>
-  <p>《春秋》经文极简，常常一句话，背后藏一代褒贬法度，初学者很难直读契入。若无传，很容易望文生义，随意附会。</p>
-  <p>公羊一路，和左传、谷梁有清晰分野：</p>
-  <p>《左传》偏重于补充史实，把事件的来龙去脉交代清楚；</p>
-  <p>《公羊传》不重在铺陈故事，重在提炼义法：大一统、尊王、夷夏之辨、经权、拨乱反正。它关心的不是“发生了什么”，而是这件事里，圣人要给后世立下什么法度。</p>
-  <p>这也是本课的重点：公羊是义理之传。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>我们学习经典，很容易两种偏失：一是盲从注解，人云亦云；二是轻视古注，完全自我发挥。</p>
-  <p>“三传者，有公羊”提示中道：注解是重要参考，降低误读风险；同时注解只是路标，最终要回归经文本身的义理，以本心的中正去印证。</p>
-  <p>很多人的思维容易单向化：要么执着宏大理念，不顾现实人情复杂；要么只看故事细节，失去根本原则；又或者拘泥细枝末节，格局狭隘。</p>
-  <p>三传并存，给出一个平衡模型：心中有根本宗旨，眼中有现实因缘，念中有细微分寸。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>传注言说，是标月之指。</p>
-  <p>诸家传注，是标月之指。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；公羊传、各家注解，都是指月的手指。看手指是为了看见月亮，不可把手指当成月亮本身。中正自性是空杯本具之体；公羊、左氏、谷梁三家言说，是三种不同指向的指月之手。手不同，指向的月亮是同一个，不可执一手为唯一。</p>
-  <p>呼应“本乎数”：经为一，传分三，一体多解。一经而三解，一体三用。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：依义不依语，正是读传的准则，借言说通达实义，不执着文字。依义不依语，三家都是语言方便，取其义而不困于言说。</p>
-  <p>《道德经》：道可道非常道，传中所有言说，都是权便开示。多言数穷，不如守中，三传互参，正是守中的读法。</p>
-  <p>《坛经》：经诵万部，不如明心见性，读传最终要回归自心印证。法门无数，归向一心，诸传异说，同以经义印证本心。</p>
-  <p><b>（4）三传格局完整对照</b></p>
-  <p>公羊：义理型。着眼大经大法、拨乱反正、大一统、权变之道，面向后世立法。</p>
-  <p>左氏：史事型。不以抽象义理为先，把经文短短一句背后的人际、邦国、战争、会盟完整铺展，让褒贬落在鲜活的世事之中。脱离实事空谈大义，容易流入空疏。</p>
-  <p>谷梁：审断型。介于二者之间，字句抠得细，重名位、秩序、边界，警惕越分、僭越，克制、严谨，防止大义在落实时失了分寸。</p>
-  <p>三者恰好构成一套闭环：立宗旨、见实事、审分寸。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：知人者智，自知者明，读公羊之大义，向外知法度，向内明自心取舍。大成若缺，三传各有长短，互参之后方近周全。</p>
-  <p>· 《庄子》：吾生也有涯，而知也无涯，提醒我们不要沉溺各家传注的辨析而迷失根本。物无非彼，物无非是，不执一家之是，方能见大道全貌。</p>
-  <p>· 串联前文：春秋立褒贬之经，三传开疏通之路，公羊首明大义。春秋经文立褒贬之纲，三传分途疏通，公羊、左氏、谷梁合而义备。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁</p>
-  <p>呼应“人不学，不知义”：知经传主次、借传通经之义；知多传互参、博观而有宗主之义；</p>
-  <p>呼应“玉不琢，不成器”：借公羊大义，打磨自心，明法度而不困于注解；借三家之论，打磨自心，宏大而察细，守义而通事；</p>
-  <p>呼应“教之道，贵以专”：专守中正，依义不依传注言说。专守中正，遍览诸解而不迷失本心。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>三传：解释《春秋》的三部传书，公羊、谷梁、左氏；公羊：公羊高，《公羊传》的开创者，此传偏重阐发经文背后的义理法度、改制大义。</p>
+    <p>上句释义：疏通《春秋》经文，有三部传书，其一便是《公羊传》，专推明圣人微言大义、拨乱反正之旨。</p>
+    <p>左氏：左丘明，《左传》；谷梁：谷梁赤，《谷梁传》。三传分工：公羊明大义改制，左氏述事载史，谷梁审名分、裁断细微辞旨。</p>
+    <p>下句释义：《春秋》三传，除《公羊传》之外，又有《左传》、《谷梁传》，三家各持路径，一同疏通经文微言，供学人对照参究。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）经与传的关系</b></p>
+    <p>《春秋》经文极简，常常一句话，背后藏一代褒贬法度，初学者很难直读契入。若无传，很容易望文生义，随意附会。</p>
+    <p>公羊一路，和左传、谷梁有清晰分野：</p>
+    <p>《左传》偏重于补充史实，把事件的来龙去脉交代清楚；</p>
+    <p>《公羊传》不重在铺陈故事，重在提炼义法：大一统、尊王、夷夏之辨、经权、拨乱反正。它关心的不是“发生了什么”，而是这件事里，圣人要给后世立下什么法度。</p>
+    <p>这也是本课的重点：公羊是义理之传。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>我们学习经典，很容易两种偏失：一是盲从注解，人云亦云；二是轻视古注，完全自我发挥。</p>
+    <p>“三传者，有公羊”提示中道：注解是重要参考，降低误读风险；同时注解只是路标，最终要回归经文本身的义理，以本心的中正去印证。</p>
+    <p>很多人的思维容易单向化：要么执着宏大理念，不顾现实人情复杂；要么只看故事细节，失去根本原则；又或者拘泥细枝末节，格局狭隘。</p>
+    <p>三传并存，给出一个平衡模型：心中有根本宗旨，眼中有现实因缘，念中有细微分寸。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>传注言说，是标月之指。</p>
+    <p>诸家传注，是标月之指。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；公羊传、各家注解，都是指月的手指。看手指是为了看见月亮，不可把手指当成月亮本身。中正自性是空杯本具之体；公羊、左氏、谷梁三家言说，是三种不同指向的指月之手。手不同，指向的月亮是同一个，不可执一手为唯一。</p>
+    <p>呼应“本乎数”：经为一，传分三，一体多解。一经而三解，一体三用。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：依义不依语，正是读传的准则，借言说通达实义，不执着文字。依义不依语，三家都是语言方便，取其义而不困于言说。</p>
+    <p>《道德经》：道可道非常道，传中所有言说，都是权便开示。多言数穷，不如守中，三传互参，正是守中的读法。</p>
+    <p>《坛经》：经诵万部，不如明心见性，读传最终要回归自心印证。法门无数，归向一心，诸传异说，同以经义印证本心。</p>
+    <p><b>（4）三传格局完整对照</b></p>
+    <p>公羊：义理型。着眼大经大法、拨乱反正、大一统、权变之道，面向后世立法。</p>
+    <p>左氏：史事型。不以抽象义理为先，把经文短短一句背后的人际、邦国、战争、会盟完整铺展，让褒贬落在鲜活的世事之中。脱离实事空谈大义，容易流入空疏。</p>
+    <p>谷梁：审断型。介于二者之间，字句抠得细，重名位、秩序、边界，警惕越分、僭越，克制、严谨，防止大义在落实时失了分寸。</p>
+    <p>三者恰好构成一套闭环：立宗旨、见实事、审分寸。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：知人者智，自知者明，读公羊之大义，向外知法度，向内明自心取舍。大成若缺，三传各有长短，互参之后方近周全。</p>
+    <p>· 《庄子》：吾生也有涯，而知也无涯，提醒我们不要沉溺各家传注的辨析而迷失根本。物无非彼，物无非是，不执一家之是，方能见大道全貌。</p>
+    <p>· 串联前文：春秋立褒贬之经，三传开疏通之路，公羊首明大义。春秋经文立褒贬之纲，三传分途疏通，公羊、左氏、谷梁合而义备。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁</p>
+    <p>呼应“人不学，不知义”：知经传主次、借传通经之义；知多传互参、博观而有宗主之义；</p>
+    <p>呼应“玉不琢，不成器”：借公羊大义，打磨自心，明法度而不困于注解；借三家之论，打磨自心，宏大而察细，守义而通事；</p>
+    <p>呼应“教之道，贵以专”：专守中正，依义不依传注言说。专守中正，遍览诸解而不迷失本心。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

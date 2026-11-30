@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -364,38 +467,46 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>元灭金，绝宋世</h2>
   <div class="meta">元灭金，绝宋世 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>元：元朝，蒙古所建大一统王朝。灭：攻灭。绝宋世：终结赵宋世代相传的帝统。</p>
-  <p>全句释义：元朝兴起，先攻灭金朝，再南下覆灭南宋，终结了宋朝的世系传承，四海归于一统。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>表层因缘</b></p>
-  <p>蒙古先西征、北讨，而后南下，联宋灭金；再经过长期襄樊之战，击溃南宋防御体系，崖山之后宋统终结。持续百年的宋、金、西夏多方对峙格局，随元朝的征服而落幕。</p>
-  <p><b>深层因缘</b></p>
-  <p>宋先天重文抑武，边防防御体系长期被动，财政与军备的结构性矛盾代代累积；金后期内耗严重，国力衰败。漠北游牧力量整合之后，形成强大的军事势能，打破东亚长久的力量平衡。武力促成版图的统一，但是元朝治理采用族群分等之制，农耕、游牧两套治理并行，没有形成一套深度融合、普惠万民的治道。</p>
-  <p><b>现代对照认知</b></p>
-  <p>依靠外部强力完成的整合，容易快速成型；但缺少内在共识的支撑，长久运行之中，隔阂与矛盾会持续发酵。</p>
-  <p><b>般若范式互参</b></p>
-  <p>兴亡更替、王朝正统、版图分合，皆是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：<b>文明薪火、兼容涵容是杯中之空（本体）</b>；<b>王朝国号、世系帝统、疆域边界是器相（流转之相）</b>。器相有生有灭，聚散无常；承载文明的空性，可以不断接纳、容纳不同族群的文化。</p>
-  <p>呼应「本乎数」：分久必合，数百年多元对峙的阳动之后，大势转入一统收敛之阴。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：凡有为相，皆属生灭，一王朝的断绝，只是因缘的变迁，非文明的断灭。</p>
-  <p>《道德经》：大者宜为下。版图虽大，若不能谦和涵容，难得长久安定。</p>
-  <p>《庄子》：物之生也，若骤若驰。朝代兴废，如同四时流转。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：大者宜为下。能下则能容，能容则合可久。</p>
-  <p>《庄子》：物之生也，若骤若驰，无动而不变。王朝兴废如四时流转。</p>
-  <p>串联前文：辽金并峙而帝号纷出，终以一股强力收束，天下复归一统。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>……辽与金，皆称帝 → 元灭金，绝宋世</p>
-  <p>呼应「曰仁义，礼智信」：征伐可以取得天下，仁义教化才是维系长久人心的根基；</p>
-  <p>呼应「教之道，贵以专」：元代儒教不绝，却未能以教化贯通各族，教化未能周遍；</p>
-  <p>呼应「玉不琢，不成器」：此段历史打磨知见——<b>版图之合易，人心之和难</b>。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>元：元朝，蒙古所建大一统王朝。灭：攻灭。绝宋世：终结赵宋世代相传的帝统。</p>
+    <p>全句释义：元朝兴起，先攻灭金朝，再南下覆灭南宋，终结了宋朝的世系传承，四海归于一统。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>表层因缘</b></p>
+    <p>蒙古先西征、北讨，而后南下，联宋灭金；再经过长期襄樊之战，击溃南宋防御体系，崖山之后宋统终结。持续百年的宋、金、西夏多方对峙格局，随元朝的征服而落幕。</p>
+    <p><b>深层因缘</b></p>
+    <p>宋先天重文抑武，边防防御体系长期被动，财政与军备的结构性矛盾代代累积；金后期内耗严重，国力衰败。漠北游牧力量整合之后，形成强大的军事势能，打破东亚长久的力量平衡。武力促成版图的统一，但是元朝治理采用族群分等之制，农耕、游牧两套治理并行，没有形成一套深度融合、普惠万民的治道。</p>
+    <p><b>现代对照认知</b></p>
+    <p>依靠外部强力完成的整合，容易快速成型；但缺少内在共识的支撑，长久运行之中，隔阂与矛盾会持续发酵。</p>
+    <p><b>般若范式互参</b></p>
+    <p>兴亡更替、王朝正统、版图分合，皆是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：<b>文明薪火、兼容涵容是杯中之空（本体）</b>；<b>王朝国号、世系帝统、疆域边界是器相（流转之相）</b>。器相有生有灭，聚散无常；承载文明的空性，可以不断接纳、容纳不同族群的文化。</p>
+    <p>呼应「本乎数」：分久必合，数百年多元对峙的阳动之后，大势转入一统收敛之阴。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：凡有为相，皆属生灭，一王朝的断绝，只是因缘的变迁，非文明的断灭。</p>
+    <p>《道德经》：大者宜为下。版图虽大，若不能谦和涵容，难得长久安定。</p>
+    <p>《庄子》：物之生也，若骤若驰。朝代兴废，如同四时流转。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：大者宜为下。能下则能容，能容则合可久。</p>
+    <p>《庄子》：物之生也，若骤若驰，无动而不变。王朝兴废如四时流转。</p>
+    <p>串联前文：辽金并峙而帝号纷出，终以一股强力收束，天下复归一统。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>……辽与金，皆称帝 → 元灭金，绝宋世</p>
+    <p>呼应「曰仁义，礼智信」：征伐可以取得天下，仁义教化才是维系长久人心的根基；</p>
+    <p>呼应「教之道，贵以专」：元代儒教不绝，却未能以教化贯通各族，教化未能周遍；</p>
+    <p>呼应「玉不琢，不成器」：此段历史打磨知见——<b>版图之合易，人心之和难</b>。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

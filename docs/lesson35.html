@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -340,23 +443,31 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>曰黄道，日所躔</h2>
   <div class="meta">《说文》躔为践历　｜　黄道与二十八宿　｜　ecliptic 对照　｜　假名与实相</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>躔，践历、循轨而行。全句：所说的黄道，就是太阳周年视运行所行经的轨道。</p>
-  <p>前面的象数体系（四时、四方、五行、干支）至此找到天象锚点，由人为符号回到天象实相。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p>勘误重点：不要把黄道讲成玄虚的“天中秘道”。华夏天文的黄道，是观测归纳出来的视运动轨迹；二十八宿分列黄道两侧，用来标定日、月、五星的位置。</p>
-  <p>“黄”的义理承全书脉络：土居中，黄道为天象之中道，对应前文“此四方，应乎中”的“中”。</p>
-  <p>般若范式互参：黄道也是一套观测假名，方便标记流转；模型依观测而立，不可把轨道当成一件实体之物。</p>
-  <p>同时联动“五行本乎数”：天象运行自带节律之数，干支、节气，都是对这套秩序的转译。</p>
-  <span class="num">三 · 中西对照</span>
-  <p>华夏古天文：黄道结合二十八宿、节气、干支，天象直接与人间时序、身心气化打通。</p>
-  <p>现代天文学：黄道（ecliptic）是同源概念，用于黄道坐标系与黄道十二宫，一般不与生命气化、心性修养相连。</p>
-  <p>反向思辨：天象有常，而人的解读可以多元；尊重天文实测，不附加无依据的吉凶感应。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>次第链条继续延伸：…… → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔</p>
-  <p>呼应“人不学，不知义”：时序之义，源于天行有常，依天象而立分寸。</p>
-  <p>呼应“玉不琢，不成器”：修心，就是建立一条稳定的心道，如同黄道，万相经过而主线不改。</p>
-  <p>呼应“教之道，贵以专”：华夏传统认知，先仰观天象，再立人文刻度，由天而入。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>躔，践历、循轨而行。全句：所说的黄道，就是太阳周年视运行所行经的轨道。</p>
+    <p>前面的象数体系（四时、四方、五行、干支）至此找到天象锚点，由人为符号回到天象实相。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p>勘误重点：不要把黄道讲成玄虚的“天中秘道”。华夏天文的黄道，是观测归纳出来的视运动轨迹；二十八宿分列黄道两侧，用来标定日、月、五星的位置。</p>
+    <p>“黄”的义理承全书脉络：土居中，黄道为天象之中道，对应前文“此四方，应乎中”的“中”。</p>
+    <p>般若范式互参：黄道也是一套观测假名，方便标记流转；模型依观测而立，不可把轨道当成一件实体之物。</p>
+    <p>同时联动“五行本乎数”：天象运行自带节律之数，干支、节气，都是对这套秩序的转译。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 中西对照</span>
+    <div class="secbody">
+    <p>华夏古天文：黄道结合二十八宿、节气、干支，天象直接与人间时序、身心气化打通。</p>
+    <p>现代天文学：黄道（ecliptic）是同源概念，用于黄道坐标系与黄道十二宫，一般不与生命气化、心性修养相连。</p>
+    <p>反向思辨：天象有常，而人的解读可以多元；尊重天文实测，不附加无依据的吉凶感应。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>次第链条继续延伸：…… → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔</p>
+    <p>呼应“人不学，不知义”：时序之义，源于天行有常，依天象而立分寸。</p>
+    <p>呼应“玉不琢，不成器”：修心，就是建立一条稳定的心道，如同黄道，万相经过而主线不改。</p>
+    <p>呼应“教之道，贵以专”：华夏传统认知，先仰观天象，再立人文刻度，由天而入。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,30 +445,38 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>称行省，三十五</h2>
   <div class="meta">行省源流　｜　旧本三十五之构成　｜　现行三十四　｜　深圳的建制定位　｜　假名与快照</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>行省，行中书省之省称，后世简称为省。全句：后世国土治理以行省为高层区划建制，旧本记其时总数为三十五；沿革至今，建制之名仍存，区划之数、疆界、名目、内部授权早已重新厘定。</p>
-  <p>承接上文改制，具象展示“制随时变，随宜设权”。</p>
-  <span class="num">二 · 命题考辨 · 区划详释</span>
-  <p>（一）旧本“三十五”到底是哪一套。晚清通行本记的是“二十二省”（内地十八省＋东北三省＋新疆）。三十五这个数，对应的是抗战胜利后设置东北九省之后的省级统计，其构成为：</p>
-  <p>内地十八省：直隶、江苏、安徽、浙江、江西、湖北、湖南、四川、福建、广东、广西、云南、贵州、山东、山西、河南、陕西、甘肃。</p>
-  <p>东北九省：辽宁、安东、辽北、吉林、松江、合江、黑龙江、嫩江、兴安。</p>
-  <p>另加：新疆、西康、台湾、热河、察哈尔、绥远、宁夏、青海。</p>
-  <p>十八加九，再加八，正好三十五。西藏、外蒙古在当时为“地方”，不计入省数；旧本把它们一并算进去，凑成整齐数字，本是为教学方便。这一层正是极好的例证：数字本身也是为教化整合出来的口径，不是国土天然自带的划分。校订</p>
-  <p>（二）现行省级行政区，共三十四个。二十三省：河北、山西、辽宁、吉林、黑龙江、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、海南、四川、贵州、云南、陕西、甘肃、青海、台湾。五个自治区：内蒙古、广西、西藏、宁夏、新疆。四个直辖市：北京、天津、上海、重庆。两个特别行政区：香港、澳门。</p>
-  <p>（三）深圳的建制定位。深圳市行政隶属广东省，不是独立的省级行政区。它同时具备两层身份：经济特区，是国家先行探索经济制度的试验区，在经济法规、市场政策上有特殊授权；计划单列市，财政直接与中央对接，不经省一级统筹，经济管理自主权很高。要点：高层划分的“省”是基础框架，框架之内仍可差异化授权、局部先行改制。</p>
-  <p>（四）一增一减之间。热河、察哈尔、绥远、西康这些当年计入的单元，已撤销并入邻省；重庆从四川析出设直辖市；海南从广东析出建省；港澳以特别行政区的新建制纳入；外蒙古已不在我国现行省级区划之内。校订</p>
-  <p>（五）般若范式互参。省界、省名、数目，全是相待假名。大地之上，本没有一条天然的线分隔河北与山东。界线、分类、总数、特区授权，都是人依治理、族群、地理、历史、经济试验建立的分别，属于治理与教化的方便。联动空杯模型：国土虚空为本体，山河为显现之相，行省区划、特区授权是叠加其上的分别名相；相可变，名可改，本体无分隔。</p>
-  <p>呼应“本乎数”：九（九州）、三十五（旧本）、三十四（现行），都是取数建立秩序；数是认知工具，工具可以更换，不可执数为道。旧本三十五是一张快照，今之三十四是另一张快照，深圳特区则是快照框架里的动态试验窗口——快照可用于学习与治理，快照不等于国土实相。</p>
-  <span class="num">三 · 中西对照</span>
-  <p>华夏这套认知：以自然山河为体，区划制度、数目、授权为用，体常而用变，并直接连通修心破执。旧本三十五、现行三十四、深圳特区，层层递进，是一套现成的教具。</p>
-  <p>现代行政学：研究区划的治理效率、人口与经济适配，也研究特区、计划单列这类试点制度，但一般不会引申名相、破执的心性义理。</p>
-  <p>域外古代王朝：疆域划分常有变更，也有城邦、特许自治区域，但很少把区划变迁与局部特许提炼成一套“常变、名实”的教化义理。</p>
-  <p>反向思辨：否定名相，不等于废除制度。区划、律法、名目、特区试点，是治理世间的必要方便；只是不可执着某一版快照、某一套权限，当成终极实相。稳定的区划框架是世间秩序所依，觉察它是假名、是权设，是修行的观照。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>次第链条继续延伸：…… → 古九州，今改制 → 称行省，三十五</p>
-  <p>呼应“人不学，不知义”：义在明辨名实，知制度为用、大道为体；省界的改易、特区的设立，共同把这个道理显明。</p>
-  <p>呼应“玉不琢，不成器”：打磨自心，即是放下对标签、数目、固定方案的执着，善用善巧而不被善巧束缚。</p>
-  <p>呼应“教之道，贵以专”：见闻之学，先分清何者为常、何者为变；明白框架之外还有权宜试点，方不被某一个时代的见闻快照困住。</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>行省，行中书省之省称，后世简称为省。全句：后世国土治理以行省为高层区划建制，旧本记其时总数为三十五；沿革至今，建制之名仍存，区划之数、疆界、名目、内部授权早已重新厘定。</p>
+    <p>承接上文改制，具象展示“制随时变，随宜设权”。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨 · 区划详释</span>
+    <div class="secbody">
+    <p>（一）旧本“三十五”到底是哪一套。晚清通行本记的是“二十二省”（内地十八省＋东北三省＋新疆）。三十五这个数，对应的是抗战胜利后设置东北九省之后的省级统计，其构成为：</p>
+    <p>内地十八省：直隶、江苏、安徽、浙江、江西、湖北、湖南、四川、福建、广东、广西、云南、贵州、山东、山西、河南、陕西、甘肃。</p>
+    <p>东北九省：辽宁、安东、辽北、吉林、松江、合江、黑龙江、嫩江、兴安。</p>
+    <p>另加：新疆、西康、台湾、热河、察哈尔、绥远、宁夏、青海。</p>
+    <p>十八加九，再加八，正好三十五。西藏、外蒙古在当时为“地方”，不计入省数；旧本把它们一并算进去，凑成整齐数字，本是为教学方便。这一层正是极好的例证：数字本身也是为教化整合出来的口径，不是国土天然自带的划分。校订</p>
+    <p>（二）现行省级行政区，共三十四个。二十三省：河北、山西、辽宁、吉林、黑龙江、江苏、浙江、安徽、福建、江西、山东、河南、湖北、湖南、广东、海南、四川、贵州、云南、陕西、甘肃、青海、台湾。五个自治区：内蒙古、广西、西藏、宁夏、新疆。四个直辖市：北京、天津、上海、重庆。两个特别行政区：香港、澳门。</p>
+    <p>（三）深圳的建制定位。深圳市行政隶属广东省，不是独立的省级行政区。它同时具备两层身份：经济特区，是国家先行探索经济制度的试验区，在经济法规、市场政策上有特殊授权；计划单列市，财政直接与中央对接，不经省一级统筹，经济管理自主权很高。要点：高层划分的“省”是基础框架，框架之内仍可差异化授权、局部先行改制。</p>
+    <p>（四）一增一减之间。热河、察哈尔、绥远、西康这些当年计入的单元，已撤销并入邻省；重庆从四川析出设直辖市；海南从广东析出建省；港澳以特别行政区的新建制纳入；外蒙古已不在我国现行省级区划之内。校订</p>
+    <p>（五）般若范式互参。省界、省名、数目，全是相待假名。大地之上，本没有一条天然的线分隔河北与山东。界线、分类、总数、特区授权，都是人依治理、族群、地理、历史、经济试验建立的分别，属于治理与教化的方便。联动空杯模型：国土虚空为本体，山河为显现之相，行省区划、特区授权是叠加其上的分别名相；相可变，名可改，本体无分隔。</p>
+    <p>呼应“本乎数”：九（九州）、三十五（旧本）、三十四（现行），都是取数建立秩序；数是认知工具，工具可以更换，不可执数为道。旧本三十五是一张快照，今之三十四是另一张快照，深圳特区则是快照框架里的动态试验窗口——快照可用于学习与治理，快照不等于国土实相。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 中西对照</span>
+    <div class="secbody">
+    <p>华夏这套认知：以自然山河为体，区划制度、数目、授权为用，体常而用变，并直接连通修心破执。旧本三十五、现行三十四、深圳特区，层层递进，是一套现成的教具。</p>
+    <p>现代行政学：研究区划的治理效率、人口与经济适配，也研究特区、计划单列这类试点制度，但一般不会引申名相、破执的心性义理。</p>
+    <p>域外古代王朝：疆域划分常有变更，也有城邦、特许自治区域，但很少把区划变迁与局部特许提炼成一套“常变、名实”的教化义理。</p>
+    <p>反向思辨：否定名相，不等于废除制度。区划、律法、名目、特区试点，是治理世间的必要方便；只是不可执着某一版快照、某一套权限，当成终极实相。稳定的区划框架是世间秩序所依，觉察它是假名、是权设，是修行的观照。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>次第链条继续延伸：…… → 古九州，今改制 → 称行省，三十五</p>
+    <p>呼应“人不学，不知义”：义在明辨名实，知制度为用、大道为体；省界的改易、特区的设立，共同把这个道理显明。</p>
+    <p>呼应“玉不琢，不成器”：打磨自心，即是放下对标签、数目、固定方案的执着，善用善巧而不被善巧束缚。</p>
+    <p>呼应“教之道，贵以专”：见闻之学，先分清何者为常、何者为变；明白框架之外还有权宜试点，方不被某一个时代的见闻快照困住。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

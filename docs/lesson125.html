@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -362,40 +465,48 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>唐高祖，起义师</h2>
   <div class="meta">唐高祖，起义师 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>唐高祖：李渊，唐朝开国之君。起：起兵。义师：号为仁义之师。师：军队。</p>
-  <p>全句释义：唐高祖李渊起兵于太原，号仁义之师，入长安，受隋恭帝禅而建唐。起兵在六一七年，称帝在六一八年。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p>（1）唐初立国的三层凭借</p>
-  <p>其一是时机：隋炀帝远在江都，中原群雄相攻，关中空虚；李渊自太原南下，先取霍邑、渡河入关，据形胜之地。</p>
-  <p>其二是名义：尊隋为号、拥代王为帝，行禅让之礼，使起兵不落「叛逆」之名，而收士族之心。</p>
-  <p>其三是制度：入长安即约法十二条、除隋苛禁；即位后承隋之三省六部、均田租调、府兵之制而损益之，宽其征役。</p>
-  <p>形胜、名义、制度三者相合，唐遂立。</p>
-  <p>（2）名与实之辨</p>
-  <p>「义师」之号，起兵之际已立；仁义之实则须以政事渐次证成。武德年间亦有猜忌、诛戮与玄武门之变，可见名与实并非一时俱足。</p>
-  <p>名可以号召，实须渐积。以名掩实则虚，以实副名则久。</p>
-  <p>（3）般若范式互参</p>
-  <p>唐、义师、禅让，皆是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：安民定乱是杯中空；旗号、禅仪、官制、甲兵是器相。器相可聚众，不能自安；安在宽政与用人。</p>
-  <p>呼应「本乎数」：乱极则思定，隋末之乱十年，人心思安，正是合之数将转之处。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：法尚应舍，何况非法。旗号亦是法，用毕即舍，不可执名。</p>
-  <p>《道德经》：以正治国，以奇用兵。唐初以正治国，宽简为本，是得之。</p>
-  <p>《坛经》：佛法在世间，不离世间觉。义师之实，须在人间政事上见。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：兵者不祥之器，不得已而用之。起义师者，当以「不得已」自省，不以兵为常。</p>
-  <p>《庄子》：名者，实之宾也。名是宾，实是主；宾不可僭主。</p>
-  <p>串联前文：隋以急政失统绪；群雄竞起；唐以名义与宽政收之，乱局始定。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>……不再传，失统绪 → <b>唐高祖，起义师</b></p>
-  <p>呼应「曰仁义，礼智信」：唐初约法轻赋，仁义始见于政；然亦须以纳谏与宽简久守之；</p>
-  <p>呼应「教之道，贵以专」：唐定五经正义、广设学校，专意于教化之途，为三百年文治立基；</p>
-  <p>呼应「玉不琢，不成器」：唐初之政是一面铜镜，照见「名以聚众，实以久立」。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>唐高祖：李渊，唐朝开国之君。起：起兵。义师：号为仁义之师。师：军队。</p>
+    <p>全句释义：唐高祖李渊起兵于太原，号仁义之师，入长安，受隋恭帝禅而建唐。起兵在六一七年，称帝在六一八年。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p>（1）唐初立国的三层凭借</p>
+    <p>其一是时机：隋炀帝远在江都，中原群雄相攻，关中空虚；李渊自太原南下，先取霍邑、渡河入关，据形胜之地。</p>
+    <p>其二是名义：尊隋为号、拥代王为帝，行禅让之礼，使起兵不落「叛逆」之名，而收士族之心。</p>
+    <p>其三是制度：入长安即约法十二条、除隋苛禁；即位后承隋之三省六部、均田租调、府兵之制而损益之，宽其征役。</p>
+    <p>形胜、名义、制度三者相合，唐遂立。</p>
+    <p>（2）名与实之辨</p>
+    <p>「义师」之号，起兵之际已立；仁义之实则须以政事渐次证成。武德年间亦有猜忌、诛戮与玄武门之变，可见名与实并非一时俱足。</p>
+    <p>名可以号召，实须渐积。以名掩实则虚，以实副名则久。</p>
+    <p>（3）般若范式互参</p>
+    <p>唐、义师、禅让，皆是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：安民定乱是杯中空；旗号、禅仪、官制、甲兵是器相。器相可聚众，不能自安；安在宽政与用人。</p>
+    <p>呼应「本乎数」：乱极则思定，隋末之乱十年，人心思安，正是合之数将转之处。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：法尚应舍，何况非法。旗号亦是法，用毕即舍，不可执名。</p>
+    <p>《道德经》：以正治国，以奇用兵。唐初以正治国，宽简为本，是得之。</p>
+    <p>《坛经》：佛法在世间，不离世间觉。义师之实，须在人间政事上见。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：兵者不祥之器，不得已而用之。起义师者，当以「不得已」自省，不以兵为常。</p>
+    <p>《庄子》：名者，实之宾也。名是宾，实是主；宾不可僭主。</p>
+    <p>串联前文：隋以急政失统绪；群雄竞起；唐以名义与宽政收之，乱局始定。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>……不再传，失统绪 → <b>唐高祖，起义师</b></p>
+    <p>呼应「曰仁义，礼智信」：唐初约法轻赋，仁义始见于政；然亦须以纳谏与宽简久守之；</p>
+    <p>呼应「教之道，贵以专」：唐定五经正义、广设学校，专意于教化之途，为三百年文治立基；</p>
+    <p>呼应「玉不琢，不成器」：唐初之政是一面铜镜，照见「名以聚众，实以久立」。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

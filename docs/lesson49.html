@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,26 +445,34 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>此五常，不容紊</h2>
   <div class="meta">紊字本训　｜　两层次序　｜　颠倒之病　｜　工具与本体</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>紊，《说文》：乱也。全句释义：仁义礼智信这五重德用，有根干枝叶的内在相生秩序，本末不可颠倒混杂。承接上句列述五常，划定修德的核心准则，是承接「国之良」的向内修持规范。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）辨析两层「次序」。</b>表层次序：文字诵读顺序仁、义、礼、智、信，这只是传习的方便排序，不是硬性铁律。深层次序（不容紊的真义）：仁是恻隐之本，是德的源头；由仁生义，建立取舍边界；仁义发而为礼，显为待人的分寸恭敬；以仁义礼为标尺，生出明辨之智；最后以信落实，言行一如。</p>
-  <p>须说明：五德相生的次第，是先儒未尽言、后世注家亦不一致的一层，本稿取其义理次序，不等于经文本有一条钦定的排序。</p>
-  <p>颠倒之病，举几类典型：有礼无仁，繁文客套、内心冷漠，是虚礼；有信无义，坏人之约也死守，是愚信；有智无仁，聪明机变用来谋私算计，是奸智。这就是经文所说的「紊」。</p>
-  <p><b>（二）对照当下现代语境。</b>现代伦理同样面临本末颠倒：契约、规则、礼仪、逻辑（礼、信、智）很容易被当成最高准则，而共情、人道底线（仁、义）被后置。此句的警示在今天尤为重要：规则、契约、理性是工具，工具是末；仁与道义是本体。工具服务本心，不是本心服从工具。</p>
-  <p>依旧沿用全书范式：五常是一套心性模型快照，快照的名目可以重新诠释，但本末相生的秩序，不可打乱。</p>
-  <p><b>（三）般若范式互参。</b>五常名目是相待假名，是对心性起用的归类。自性本体不分仁义礼智信，但随缘起用，自有天然次第。联动空杯模型：虚空本体本无次第，虚空遇缘显现德相，根、干、枝、果自有次序，不可颠倒。</p>
-  <p>呼应「本乎数」：五为五行之数，五行相生，对应五常相生；数用来模拟秩序，不可执数字序列为实。</p>
-  <p><b>（四）延伸义理。</b>对照般若：布施、持戒、忍辱、精进、禅定、般若六度，同样有次第，而不住次第之相。此处「不容紊」不是执着次第相，而是修持时防止自己落入本末倒置的伪德；明白次序，又不被次序束缚，才是中道。只知不乱而固守形式，也是一种执着。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>：「大道废，有仁义。」老子提醒仁义已是次生之德，但并不否定德的次第。</p>
-  <p><b>《金刚经》</b>：「菩萨应离一切相，发阿耨多罗三藐三菩提心。」修五常而不执着「我在修五常」，不执着次序相。</p>
-  <p>串联前文：国土区划、四民职业，皆可变相；五常德轨，是调心常道，常道之中，亦不可执相。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义，即是明辨本末先后，不被德行的外表迷惑。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就是时时检点，有没有把巧饰、客套、契约放在仁心道义之前。</p>
-  <p>呼应「教之道，贵以专」：见闻之学，既要知五常之名，更要守住本末次序，不流于伪德。</p>
-  <p>次第链条继续延伸：…… → 曰仁义，礼智信 → 本课</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>紊，《说文》：乱也。全句释义：仁义礼智信这五重德用，有根干枝叶的内在相生秩序，本末不可颠倒混杂。承接上句列述五常，划定修德的核心准则，是承接「国之良」的向内修持规范。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）辨析两层「次序」。</b>表层次序：文字诵读顺序仁、义、礼、智、信，这只是传习的方便排序，不是硬性铁律。深层次序（不容紊的真义）：仁是恻隐之本，是德的源头；由仁生义，建立取舍边界；仁义发而为礼，显为待人的分寸恭敬；以仁义礼为标尺，生出明辨之智；最后以信落实，言行一如。</p>
+    <p>须说明：五德相生的次第，是先儒未尽言、后世注家亦不一致的一层，本稿取其义理次序，不等于经文本有一条钦定的排序。</p>
+    <p>颠倒之病，举几类典型：有礼无仁，繁文客套、内心冷漠，是虚礼；有信无义，坏人之约也死守，是愚信；有智无仁，聪明机变用来谋私算计，是奸智。这就是经文所说的「紊」。</p>
+    <p><b>（二）对照当下现代语境。</b>现代伦理同样面临本末颠倒：契约、规则、礼仪、逻辑（礼、信、智）很容易被当成最高准则，而共情、人道底线（仁、义）被后置。此句的警示在今天尤为重要：规则、契约、理性是工具，工具是末；仁与道义是本体。工具服务本心，不是本心服从工具。</p>
+    <p>依旧沿用全书范式：五常是一套心性模型快照，快照的名目可以重新诠释，但本末相生的秩序，不可打乱。</p>
+    <p><b>（三）般若范式互参。</b>五常名目是相待假名，是对心性起用的归类。自性本体不分仁义礼智信，但随缘起用，自有天然次第。联动空杯模型：虚空本体本无次第，虚空遇缘显现德相，根、干、枝、果自有次序，不可颠倒。</p>
+    <p>呼应「本乎数」：五为五行之数，五行相生，对应五常相生；数用来模拟秩序，不可执数字序列为实。</p>
+    <p><b>（四）延伸义理。</b>对照般若：布施、持戒、忍辱、精进、禅定、般若六度，同样有次第，而不住次第之相。此处「不容紊」不是执着次第相，而是修持时防止自己落入本末倒置的伪德；明白次序，又不被次序束缚，才是中道。只知不乱而固守形式，也是一种执着。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>：「大道废，有仁义。」老子提醒仁义已是次生之德，但并不否定德的次第。</p>
+    <p><b>《金刚经》</b>：「菩萨应离一切相，发阿耨多罗三藐三菩提心。」修五常而不执着「我在修五常」，不执着次序相。</p>
+    <p>串联前文：国土区划、四民职业，皆可变相；五常德轨，是调心常道，常道之中，亦不可执相。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义，即是明辨本末先后，不被德行的外表迷惑。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就是时时检点，有没有把巧饰、客套、契约放在仁心道义之前。</p>
+    <p>呼应「教之道，贵以专」：见闻之学，既要知五常之名，更要守住本末次序，不流于伪德。</p>
+    <p>次第链条继续延伸：…… → 曰仁义，礼智信 → 本课</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

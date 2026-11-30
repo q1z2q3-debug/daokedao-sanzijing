@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -365,37 +468,45 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>头悬梁，锥刺股</h2>
   <div class="meta">头悬梁，锥刺股 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>悬梁：以绳系发，悬于屋梁。锥刺股：以锥刺大腿。股，大腿。二事分指孙敬、苏秦。</p>
-  <p>全句释义：孙敬悬发系梁以防瞌睡，苏秦以锥刺股以驱倦意，皆极言苦读自厉。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>表层因缘</b></p>
-  <p>此句是勤学段中最「烈」的一笔。蒙学取之，不在教人自伤，而在立一个「不肯放过自己」的极值，让后文「彼不教，自勤苦」有可承之势。</p>
-  <p><b>深层因缘</b></p>
-  <p>以痛驱倦，本质是以外力接管身体。此法有效有界：短期可提神，长期必伤身，且养成「靠刺激驱动」的依赖。古人之行，是特定条件下的极端手段，非普遍之法。</p>
-  <p><b>现代对照认知</b></p>
-  <p>今日的「悬梁刺股」，多表现为熬夜、咖啡过量、以焦虑驱动。其效速而其耗深。真正可持续的自律，靠的是节律与目标感，而非痛感。</p>
-  <p><b>般若范式互参</b></p>
-  <p>悬梁、刺股、苦、勤，皆是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：向学之志是杯中之空，志在则法可择；悬刺之法是器相，器随境立。执器则伤身，择器则成事。</p>
-  <p>呼应「本乎数」：一夜之熬，其数在一时；一夜之损，其数在数日。数有往来，不可只算眼前。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：若以色见我，以音声求我，是人行邪道。执苦相为道，亦是邪道。</p>
-  <p>《道德经》：自见者不明，自是者不彰。以自苦自证，亦是自见。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：飘风不终朝，骤雨不终日。强合之势，必不能久。</p>
-  <p>《庄子》：形劳而不休则弊，精用而不已则劳。形精俱劳，非养道之法。</p>
-  <p>串联前文：上三课言「无书而学」，此课言「无时而学」，俱是逆境之例。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>……彼无书，且知勉 → 头悬梁，锥刺股</p>
-  <p>呼应「曰仁义，礼智信」：自苦而不伤人，是「义」的分寸；</p>
-  <p>呼应「教之道，贵以专」：专到极处易伤，故须有节；</p>
-  <p>呼应「玉不琢，不成器」：琢有度——<b>过琢则器裂</b>。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>悬梁：以绳系发，悬于屋梁。锥刺股：以锥刺大腿。股，大腿。二事分指孙敬、苏秦。</p>
+    <p>全句释义：孙敬悬发系梁以防瞌睡，苏秦以锥刺股以驱倦意，皆极言苦读自厉。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>表层因缘</b></p>
+    <p>此句是勤学段中最「烈」的一笔。蒙学取之，不在教人自伤，而在立一个「不肯放过自己」的极值，让后文「彼不教，自勤苦」有可承之势。</p>
+    <p><b>深层因缘</b></p>
+    <p>以痛驱倦，本质是以外力接管身体。此法有效有界：短期可提神，长期必伤身，且养成「靠刺激驱动」的依赖。古人之行，是特定条件下的极端手段，非普遍之法。</p>
+    <p><b>现代对照认知</b></p>
+    <p>今日的「悬梁刺股」，多表现为熬夜、咖啡过量、以焦虑驱动。其效速而其耗深。真正可持续的自律，靠的是节律与目标感，而非痛感。</p>
+    <p><b>般若范式互参</b></p>
+    <p>悬梁、刺股、苦、勤，皆是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：向学之志是杯中之空，志在则法可择；悬刺之法是器相，器随境立。执器则伤身，择器则成事。</p>
+    <p>呼应「本乎数」：一夜之熬，其数在一时；一夜之损，其数在数日。数有往来，不可只算眼前。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：若以色见我，以音声求我，是人行邪道。执苦相为道，亦是邪道。</p>
+    <p>《道德经》：自见者不明，自是者不彰。以自苦自证，亦是自见。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：飘风不终朝，骤雨不终日。强合之势，必不能久。</p>
+    <p>《庄子》：形劳而不休则弊，精用而不已则劳。形精俱劳，非养道之法。</p>
+    <p>串联前文：上三课言「无书而学」，此课言「无时而学」，俱是逆境之例。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>……彼无书，且知勉 → 头悬梁，锥刺股</p>
+    <p>呼应「曰仁义，礼智信」：自苦而不伤人，是「义」的分寸；</p>
+    <p>呼应「教之道，贵以专」：专到极处易伤，故须有节；</p>
+    <p>呼应「玉不琢，不成器」：琢有度——<b>过琢则器裂</b>。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

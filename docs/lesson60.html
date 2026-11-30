@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -373,33 +476,41 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>青赤黄，及黑白。此五色，目所识</h2>
   <div class="meta">青赤黄，及黑白。此五色，目所识 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>青赤黄黑白：古之五正色，配木火土金水。及：以及。目所识：眼所辨认。</p>
-  <p>全句释义：青、赤、黄与黑、白，这五种正色，是眼睛所能辨认的。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>五色与五行</b></p>
-  <p>五色配五行，是古人把观察到的色与气机相连：青主生发（春木），赤主炎上（夏火），黄主中和（长夏土），白主肃降（秋金），黑主闭藏（冬水）。这套配属不是物理学的光谱，是一套「以类相从」的观察法。绿、紫、橙等「间色」，古不入五正色之列。</p>
-  <p><b>现代对照</b></p>
-  <p>今日色彩学讲色相、明度、饱和度，与五行无关，却同样承认颜色影响情绪与判断。两套语言可以并存：一套讲气机，一套讲视知觉，不必互相取代。</p>
-  <p><b>般若范式互参</b></p>
-  <p>色无自性。同一定义下的「红」，在日光、烛光、屏幕光下是三副面孔；在汉地与藏地，红色又各有吉凶之别。见其缘起，则不与人争「真色」。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：不应住色生心。色可看，不可住。</p>
-  <p>《道德经》：五色令人目盲。不是叫人闭眼，是叫人别被色牵着走。</p>
-  <p>《心经》：色即是空，空即是色。色之实相，正在其无定。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《庄子》：目彻为明。明不在多看了多少色，在看得穿。</p>
-  <p>《坛经》：不是风动，不是幡动，仁者心动。颜色动人之心，心亦可不动。</p>
-  <p>串联前文：七情既立，六根次第开出；五色是眼见的第一境。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：……曰喜怒，曰哀惧 → 爱恶欲，七情具 → 青赤黄，及黑白 → 此五色，目所识 → 酸苦甘，及辛咸。</p>
-  <p>呼应「此五行，本乎数」：五色之所以是五，正因为五行是五；数定了，观察的格子也定了。</p>
-  <p>呼应「曰水火，木金土」：色与行相配，是把抽象的行落到可见处。</p>
-  <p>呼应「教之道，贵以专」：辨色要专，专在「怎么变」上，不在「叫什么」上。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>青赤黄黑白：古之五正色，配木火土金水。及：以及。目所识：眼所辨认。</p>
+    <p>全句释义：青、赤、黄与黑、白，这五种正色，是眼睛所能辨认的。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>五色与五行</b></p>
+    <p>五色配五行，是古人把观察到的色与气机相连：青主生发（春木），赤主炎上（夏火），黄主中和（长夏土），白主肃降（秋金），黑主闭藏（冬水）。这套配属不是物理学的光谱，是一套「以类相从」的观察法。绿、紫、橙等「间色」，古不入五正色之列。</p>
+    <p><b>现代对照</b></p>
+    <p>今日色彩学讲色相、明度、饱和度，与五行无关，却同样承认颜色影响情绪与判断。两套语言可以并存：一套讲气机，一套讲视知觉，不必互相取代。</p>
+    <p><b>般若范式互参</b></p>
+    <p>色无自性。同一定义下的「红」，在日光、烛光、屏幕光下是三副面孔；在汉地与藏地，红色又各有吉凶之别。见其缘起，则不与人争「真色」。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：不应住色生心。色可看，不可住。</p>
+    <p>《道德经》：五色令人目盲。不是叫人闭眼，是叫人别被色牵着走。</p>
+    <p>《心经》：色即是空，空即是色。色之实相，正在其无定。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《庄子》：目彻为明。明不在多看了多少色，在看得穿。</p>
+    <p>《坛经》：不是风动，不是幡动，仁者心动。颜色动人之心，心亦可不动。</p>
+    <p>串联前文：七情既立，六根次第开出；五色是眼见的第一境。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：……曰喜怒，曰哀惧 → 爱恶欲，七情具 → 青赤黄，及黑白 → 此五色，目所识 → 酸苦甘，及辛咸。</p>
+    <p>呼应「此五行，本乎数」：五色之所以是五，正因为五行是五；数定了，观察的格子也定了。</p>
+    <p>呼应「曰水火，木金土」：色与行相配，是把抽象的行落到可见处。</p>
+    <p>呼应「教之道，贵以专」：辨色要专，专在「怎么变」上，不在「叫什么」上。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

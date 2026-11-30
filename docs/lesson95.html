@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -373,42 +476,50 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>自羲农，至黄帝</h2>
   <div class="meta">自羲农，至黄帝 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>羲：伏羲氏；农：神农氏；黄帝：轩辕氏。此句开启上古世系，叙文明肇始三段：伏羲【阳】开象显道，神农广施厚生，黄帝【阴】收敛建制。</p>
-  <p>全句释义：上古世系，从伏羲、神农，一直到黄帝。沿着这条脉络，体察华夏文明“阳开、阴敛”的生发次第。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）阴阳订正：伏羲阳，黄帝阴</b></p>
-  <p>伏羲，主<b>开、出、显、发起</b>。寂然之中，主动仰观俯察，把潜藏的阴阳之理，化作八卦符号，从无形之中显发出来，是阳德；</p>
-  <p>神农承接阳德，向外播撒、养育，属于阳的延伸、发用；</p>
-  <p>黄帝，主<b>收、入、藏、规整</b>。万象散开、生机勃发之后，人群容易散乱纷争，故以礼法、官制、礼乐收拢群生，把已经显发的道理，凝定成可传承、可持守的稳定架构，是阴德。</p>
-  <p>次序：阳先开，而后阴能收；若无伏羲向外开显大道，黄帝无物可收。一开一阖，阴阳成对。</p>
-  <p><b>（2）和我们整套三参体系的呼应</b></p>
-  <p>伏羲对应易学源头（阳，变易发起）；神农偏于道家厚生、摄养（阳之用）；黄帝建制，对应儒门礼序教化（阴，收敛持守）。</p>
-  <p>易、道、儒，在文明源头本是一体，一阳一阴开合而成，后世才分流展开。这也印证全书“易-道-佛三参、和合之辨”的底层格局。</p>
-  <p><b>（3）对照当下现代语境</b></p>
-  <p>做学问、做体系、自我建设，同样遵循这个次序：先向外观察、探索，提炼底层规律（伏羲阳开）；再向外实践、滋养根基（神农布化）；最后沉淀、收敛，搭建稳定流程、规则架构（黄帝阴敛）。跳过向外开显的阶段直接谈收敛规制，极易压抑生机、僵化死板。</p>
-  <p><b>（4）般若范式互参</b></p>
-  <p>古史圣王记载，是指月之筏。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；伏羲阳开、黄帝阴敛，是缘起生灭的开合相。知其为缘起之迹，不执着古制为唯一范式。</p>
-  <p>呼应“本乎数”：伏羲（阳，出、显），黄帝（阴，入、藏），一阳一阴，开合生化。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》应无所住而生其心：三圣都是应时而施教，随时代因缘开合治法，法无定法。</p>
-  <p>《道德经》道生之，德畜之，物形之，势成之：伏羲“道生之”（阳开），神农“德畜之”，黄帝敛而成形（阴藏）。</p>
-  <p>《坛经》佛法在世间：大道不离生民日用，开显、滋养、收敛，全部在当下世间落实。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》万物并作，吾以观复：“并作”即是伏羲、神农阳开；“观复”即是黄帝阴敛归藏。</p>
-  <p>《庄子》古之人，在混茫之中：混茫是未开；伏羲开而显，黄帝收而固。</p>
-  <p>串联前文：以经子为衡鉴，长线考世系，自文明源头开启古史研读，守“阳开阴敛”的太极节律。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → <b>自羲农，至黄帝</b></p>
-  <p>呼应“人不学，不知义”：知文明肇始、阳开阴敛、先显后藏的开合之义；</p>
-  <p>呼应“玉不琢，不成器”：以开合阴阳打磨自心，能开能收，不偏于放纵、不偏于枯守；</p>
-  <p>呼应“教之道，贵以专”：专守中正，顺着世系长线，体察阴阳开合的本源节律。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>羲：伏羲氏；农：神农氏；黄帝：轩辕氏。此句开启上古世系，叙文明肇始三段：伏羲【阳】开象显道，神农广施厚生，黄帝【阴】收敛建制。</p>
+    <p>全句释义：上古世系，从伏羲、神农，一直到黄帝。沿着这条脉络，体察华夏文明“阳开、阴敛”的生发次第。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）阴阳订正：伏羲阳，黄帝阴</b></p>
+    <p>伏羲，主<b>开、出、显、发起</b>。寂然之中，主动仰观俯察，把潜藏的阴阳之理，化作八卦符号，从无形之中显发出来，是阳德；</p>
+    <p>神农承接阳德，向外播撒、养育，属于阳的延伸、发用；</p>
+    <p>黄帝，主<b>收、入、藏、规整</b>。万象散开、生机勃发之后，人群容易散乱纷争，故以礼法、官制、礼乐收拢群生，把已经显发的道理，凝定成可传承、可持守的稳定架构，是阴德。</p>
+    <p>次序：阳先开，而后阴能收；若无伏羲向外开显大道，黄帝无物可收。一开一阖，阴阳成对。</p>
+    <p><b>（2）和我们整套三参体系的呼应</b></p>
+    <p>伏羲对应易学源头（阳，变易发起）；神农偏于道家厚生、摄养（阳之用）；黄帝建制，对应儒门礼序教化（阴，收敛持守）。</p>
+    <p>易、道、儒，在文明源头本是一体，一阳一阴开合而成，后世才分流展开。这也印证全书“易-道-佛三参、和合之辨”的底层格局。</p>
+    <p><b>（3）对照当下现代语境</b></p>
+    <p>做学问、做体系、自我建设，同样遵循这个次序：先向外观察、探索，提炼底层规律（伏羲阳开）；再向外实践、滋养根基（神农布化）；最后沉淀、收敛，搭建稳定流程、规则架构（黄帝阴敛）。跳过向外开显的阶段直接谈收敛规制，极易压抑生机、僵化死板。</p>
+    <p><b>（4）般若范式互参</b></p>
+    <p>古史圣王记载，是指月之筏。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；伏羲阳开、黄帝阴敛，是缘起生灭的开合相。知其为缘起之迹，不执着古制为唯一范式。</p>
+    <p>呼应“本乎数”：伏羲（阳，出、显），黄帝（阴，入、藏），一阳一阴，开合生化。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》应无所住而生其心：三圣都是应时而施教，随时代因缘开合治法，法无定法。</p>
+    <p>《道德经》道生之，德畜之，物形之，势成之：伏羲“道生之”（阳开），神农“德畜之”，黄帝敛而成形（阴藏）。</p>
+    <p>《坛经》佛法在世间：大道不离生民日用，开显、滋养、收敛，全部在当下世间落实。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》万物并作，吾以观复：“并作”即是伏羲、神农阳开；“观复”即是黄帝阴敛归藏。</p>
+    <p>《庄子》古之人，在混茫之中：混茫是未开；伏羲开而显，黄帝收而固。</p>
+    <p>串联前文：以经子为衡鉴，长线考世系，自文明源头开启古史研读，守“阳开阴敛”的太极节律。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>首孝悌 → 次见闻 → 知某数，识某文 → 一而十，十而百 → 百而千，千而万 → 三才者，天地人 → 三光者，日月星 → 曰春夏，曰秋冬 → 此四时，运不穷 → 曰南北，曰西东 → 此四方，应乎中 → 曰水火，木金土 → 此五行，本乎数 → 十干者，甲至癸 → 十二支，子至亥 → 曰黄道，日所躔 → 曰赤道，当中权 → 赤道下，温暖极 → 我中华，在东北 → 曰江河，曰淮济 → 此四渎，水之纪 → 曰岱华，嵩恒衡 → 此五岳，山之名 → 古九州，今改制 → 称行省，三十五 → 曰仁义，礼智信 → 此五常，不容紊 → 地所生，有草木 → 此植物，遍水陆 → 有虫鱼，有鸟兽 → 此动物，能飞走 → 稻粱菽，麦黍稷 → 此六谷，人所食 → 马牛羊，鸡犬豕 → 此六畜，人所饲 → 曰喜怒，曰哀惧 → 爱恶欲，七情具 → 匏土革，木石金。丝与竹，乃八音 → 高曾祖，父而身 → 身而子，子而孙 → 自子孙，至玄曾 → 乃九族，人之伦 → 父子恩，夫妇从 → 兄则友，弟则恭 → 长幼序，友与朋 → 君则敬，臣则忠 → 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读 → 为学者，必有初 → 小学终，至四书 → 论语者，二十篇 → 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义 → 作中庸，子思笔 → 中不偏，庸不易 → 作大学，乃曾子 → 自修齐，至平治 → 孝经通，四书熟 → 如六经，始可读 → 诗书易，礼春秋 → 号六经，当讲求 → 有连山，有归藏 → 有周易，三易详 → 典谟训，诰誓命 → 号周书，七十篇 → 有国风，有雅颂 → 号四诗，当讽咏 → 诗既亡，春秋作 → 寓褒贬，别善恶 → 三传者，有公羊 → 有左氏，有谷梁 → 经既明，方读子 → 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄 → 经子通，读诸史 → 考世系，知终始 → <b>自羲农，至黄帝</b></p>
+    <p>呼应“人不学，不知义”：知文明肇始、阳开阴敛、先显后藏的开合之义；</p>
+    <p>呼应“玉不琢，不成器”：以开合阴阳打磨自心，能开能收，不偏于放纵、不偏于枯守；</p>
+    <p>呼应“教之道，贵以专”：专守中正，顺着世系长线，体察阴阳开合的本源节律。</p>
+    </div></section>
 
 
   <div class="folio" style="color:#B4A88F">— 191 —</div>

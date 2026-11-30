@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -362,53 +465,63 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>凡训蒙，须讲究。详训诂，明句读</h2>
   <div class="meta">凡训蒙，须讲究。详训诂，明句读 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>训，训导启沃；蒙，《易经》蒙卦，蒙昧未明、本心为尘所覆。讲究：讲则疏通文义，究则穷究根源，辨析是非、勘破俗解。</p>
-  <p>上句释义：但凡启蒙教化，必要讲明文义、深究义理本源，分清本末表里，不可囫囵吞枣、盲从俗传。</p>
-  <p>训诂：训者顺也，顺其文意；诂者故也，求古人之本言。句读，句为语意完结之处，读为语气停顿之处。</p>
-  <p>下句释义：启蒙治学，要详究文字古训本义，理清文句的停顿与分界，扫清文字层面的障碍，而后义理可明。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）十义之后，转入教化方法论</b></p>
-  <p>前文证“人心同，本有良知”，此处一转：既然本有，为何还要学习训导？</p>
-  <p>答案就是“蒙”——无明习气覆盖，虽有而不显。</p>
-  <p>整个润泽说的体系在这里可以呼应：自性本自具足，不是不需要修学；修学、讲究，是去蔽，不是增益。和《坛经》“何其自性本自清净”一脉贯通。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>当下教育两种极端：一端是唯知识论，堆砌信息、背诵考点；一端是放任自流，认为本性自足不必学习。</p>
-  <p>“凡训蒙，须讲究”守持中道：承认本心本具，同时承认习气覆蔽的现实，以讲究为手段，层层剥离遮蔽。</p>
-  <p>讲究不是玄谈，包含扎实的名相、史料、义理考证，先把概念勘正，再往心性上归。</p>
-  <p>当代读古籍，两类通病：</p>
-  <p>一类是现代快餐式阅读，不看注释、不校版本，凭主观感受随意解读经典；</p>
-  <p>一类是学院式考据，穷尽异文、罗列众说，一辈子停留在文献层面，不见心性之旨。</p>
-  <p>“详训诂，明句读”的中道：该详则详，该明则明，目的是通达义理，不是积累考据见闻。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>教化、训蒙、讲说，都是因缘层面建立的善巧方便。</p>
-  <p>文字、字义、断句，全部属于缘起假名，是载道之筏。</p>
-  <p>联动三才五蕴太极空杯模型：虚空自性为本，习气尘垢为外缘遮蔽；讲究、讲说如同擦拭，擦拭动作是假名，虚空本体不曾增减。虚空自性为本，文字为外缘载体。借文字、句读疏通路径，令义理显发，载体本身不是虚空。</p>
-  <p>呼应“本乎数”：蒙为始，讲究为开启之功，由暗向明，一阴一阳。字有定训，文有起止，是秩序之象；由秩序而入无住，是治学的阴阳转换。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：无有法可说，不是废弃言说教化，是言说用来破执，说完即舍，不执言说为实。讲究正是这个道理。所言“知我说法，如筏喻者”，正合于此。训诂句读即是筏，渡河之后，不必背负木筏而行。</p>
-  <p>《道德经》：涤除玄览。讲究，就是涤除的教学版本，扫除尘翳，令玄鉴自明。道可道，非常道。文字能描述道，但是文字本身不是道。</p>
-  <p>《坛经》：迷时师度，悟了自度。训蒙讲究，即是师度；目标不是依附师长讲说，是唤醒自度的觉性。经文字句，只是接引；若识自性，不执经文。</p>
-  <p><b>（4）治学次第：由粗入细，由器向道</b></p>
-  <p>凡训蒙须讲究，是总纲领；详训诂、明句读，是第一层下手功夫。</p>
-  <p>这套次第，刚好对应两种根器的施教分寸：</p>
-  <p>利根，闻一知十，训诂句读点到为止，不耗过多心力，直趋义理；</p>
-  <p>钝根初学，必须字字考究、句句厘清，防止错解生根，变成难以拔除的知见障碍。</p>
-  <p>不是考据本身有错，是要知其为阶梯，而非殿堂。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》：为学日益，为道日损。训蒙讲究，为学与为道并举；考究文义是日益，扫执去蔽是日损。少则得，多则惑。训诂详而不滥，便是守少，过多异说反生迷惑。</p>
-  <p>· 《庄子》：吾生也有涯，而知也无涯，以有涯随无涯，殆已。讲究贵在知本，不向外追逐无穷文辞考据。得意而忘言。训诂句读，为了得意；得意之后，可忘言。</p>
-  <p>· 串联前文：自天地四时、五行万物、七情八音、九族、五伦十义，完成“人伦本心本同”的立论，继而转向：如何破除蒙蔽，显发本心？便是讲究、训蒙的教化路径。自天地万物、七情八音、九族五伦十义，确立人伦本心；转入教化讲究，再落地为文字训诂、句读的基础功夫，搭建一条由文字通往心性的实修路径。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读</p>
-  <p>呼应“人不学，不知义”：不学则蒙，讲究正是学的正途，考究义理，不困表层；学的起点，先读懂文字，不令文义扭曲；</p>
-  <p>呼应“玉不琢，不成器”：讲究就是琢磨，磨去习气尘蒙，本心光明方显；训诂句读，就是打磨文字这层外壳，里面义理方能显露；</p>
-  <p>呼应“教之道，贵以专”：讲究不是散乱泛览，专一穷究本源，是教的核心准则。专一在本义文脉上用功，不泛滥追逐旁支异说。</p>
-  <span class="num">五</span>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>训，训导启沃；蒙，《易经》蒙卦，蒙昧未明、本心为尘所覆。讲究：讲则疏通文义，究则穷究根源，辨析是非、勘破俗解。</p>
+    <p>上句释义：但凡启蒙教化，必要讲明文义、深究义理本源，分清本末表里，不可囫囵吞枣、盲从俗传。</p>
+    <p>训诂：训者顺也，顺其文意；诂者故也，求古人之本言。句读，句为语意完结之处，读为语气停顿之处。</p>
+    <p>下句释义：启蒙治学，要详究文字古训本义，理清文句的停顿与分界，扫清文字层面的障碍，而后义理可明。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）十义之后，转入教化方法论</b></p>
+    <p>前文证“人心同，本有良知”，此处一转：既然本有，为何还要学习训导？</p>
+    <p>答案就是“蒙”——无明习气覆盖，虽有而不显。</p>
+    <p>整个润泽说的体系在这里可以呼应：自性本自具足，不是不需要修学；修学、讲究，是去蔽，不是增益。和《坛经》“何其自性本自清净”一脉贯通。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>当下教育两种极端：一端是唯知识论，堆砌信息、背诵考点；一端是放任自流，认为本性自足不必学习。</p>
+    <p>“凡训蒙，须讲究”守持中道：承认本心本具，同时承认习气覆蔽的现实，以讲究为手段，层层剥离遮蔽。</p>
+    <p>讲究不是玄谈，包含扎实的名相、史料、义理考证，先把概念勘正，再往心性上归。</p>
+    <p>当代读古籍，两类通病：</p>
+    <p>一类是现代快餐式阅读，不看注释、不校版本，凭主观感受随意解读经典；</p>
+    <p>一类是学院式考据，穷尽异文、罗列众说，一辈子停留在文献层面，不见心性之旨。</p>
+    <p>“详训诂，明句读”的中道：该详则详，该明则明，目的是通达义理，不是积累考据见闻。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>教化、训蒙、讲说，都是因缘层面建立的善巧方便。</p>
+    <p>文字、字义、断句，全部属于缘起假名，是载道之筏。</p>
+    <p>联动三才五蕴太极空杯模型：虚空自性为本，习气尘垢为外缘遮蔽；讲究、讲说如同擦拭，擦拭动作是假名，虚空本体不曾增减。虚空自性为本，文字为外缘载体。借文字、句读疏通路径，令义理显发，载体本身不是虚空。</p>
+    <p>呼应“本乎数”：蒙为始，讲究为开启之功，由暗向明，一阴一阳。字有定训，文有起止，是秩序之象；由秩序而入无住，是治学的阴阳转换。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：无有法可说，不是废弃言说教化，是言说用来破执，说完即舍，不执言说为实。讲究正是这个道理。所言“知我说法，如筏喻者”，正合于此。训诂句读即是筏，渡河之后，不必背负木筏而行。</p>
+    <p>《道德经》：涤除玄览。讲究，就是涤除的教学版本，扫除尘翳，令玄鉴自明。道可道，非常道。文字能描述道，但是文字本身不是道。</p>
+    <p>《坛经》：迷时师度，悟了自度。训蒙讲究，即是师度；目标不是依附师长讲说，是唤醒自度的觉性。经文字句，只是接引；若识自性，不执经文。</p>
+    <p><b>（4）治学次第：由粗入细，由器向道</b></p>
+    <p>凡训蒙须讲究，是总纲领；详训诂、明句读，是第一层下手功夫。</p>
+    <p>这套次第，刚好对应两种根器的施教分寸：</p>
+    <p>利根，闻一知十，训诂句读点到为止，不耗过多心力，直趋义理；</p>
+    <p>钝根初学，必须字字考究、句句厘清，防止错解生根，变成难以拔除的知见障碍。</p>
+    <p>不是考据本身有错，是要知其为阶梯，而非殿堂。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》：为学日益，为道日损。训蒙讲究，为学与为道并举；考究文义是日益，扫执去蔽是日损。少则得，多则惑。训诂详而不滥，便是守少，过多异说反生迷惑。</p>
+    <p>· 《庄子》：吾生也有涯，而知也无涯，以有涯随无涯，殆已。讲究贵在知本，不向外追逐无穷文辞考据。得意而忘言。训诂句读，为了得意；得意之后，可忘言。</p>
+    <p>· 串联前文：自天地四时、五行万物、七情八音、九族、五伦十义，完成“人伦本心本同”的立论，继而转向：如何破除蒙蔽，显发本心？便是讲究、训蒙的教化路径。自天地万物、七情八音、九族五伦十义，确立人伦本心；转入教化讲究，再落地为文字训诂、句读的基础功夫，搭建一条由文字通往心性的实修路径。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 此十义，人所同 → 凡训蒙，须讲究 → 详训诂，明句读</p>
+    <p>呼应“人不学，不知义”：不学则蒙，讲究正是学的正途，考究义理，不困表层；学的起点，先读懂文字，不令文义扭曲；</p>
+    <p>呼应“玉不琢，不成器”：讲究就是琢磨，磨去习气尘蒙，本心光明方显；训诂句读，就是打磨文字这层外壳，里面义理方能显露；</p>
+    <p>呼应“教之道，贵以专”：讲究不是散乱泛览，专一穷究本源，是教的核心准则。专一在本义文脉上用功，不泛滥追逐旁支异说。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

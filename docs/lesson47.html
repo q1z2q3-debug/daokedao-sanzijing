@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -342,25 +445,33 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>此四民，国之良</h2>
   <div class="meta">良字本训　｜　两层误区　｜　业与心的分层　｜　良的当世之相</div>
 
-  <span class="num">一 · 字义与句读</span>
-  <p>良，《说文》：善也。不是显贵，是守正、尽职、厚道。</p>
-  <p>全句释义：士农工商四类分工，本是社会相生之结构；身处其中，安业守诚、尽其本分，皆为国之良善根基。承接上文分工之说，确立价值判断的内核标准。</p>
-  <span class="num">二 · 命题考辨</span>
-  <p><b>（一）勘破两层误区。</b>第一，误区：四民之中，士最高，唯士可称良。经文没有这个排序；这句话的逻辑是，社会由这四类功能支撑，每一类里面，都有尽责守善之人，共同构成国家根基。后世重士抑商，是后世外加的价值倾斜，不是本句经文本义。</p>
-  <p>第二，误区：只要从业就是良。「四民」是行业框架，「良」是附加的心行门槛。行业本身中性，良取决于存心、操守、行事底线。奸商、懒吏、怠工、荒农，虽身在四民之内，不得谓之良。</p>
-  <p><b>（二）对照当下社会。</b>四民框架只是一个古老概括，但「良」的准则完全可以平移：公职、教育科研、医护对应古之士；现代农业、生态种植对应农；工程师、制造、技术人员对应工；流通、市场、服务业对应商；还有大量新生业态，同样适用此标尺。业是假名，良是心行。哪怕是跨行业、自由职业、数字从业者，只要正业、守信、尽责，便是当世之良。这和「行省是快照」同构：快照会过时，快照背后的观照原则可以长久沿用。</p>
-  <p><b>（三）般若范式互参。</b>士农工商，是相待假名；「良」不是附着在名相上的属性，是在事相之中显现的心性状态。联动空杯模型：自性本体无良莠，起用行事之时，才有良、不善的分别；分别是世间教化的方便，本体不被这个分别束缚。</p>
-  <p>呼应「本乎数」：四是归类之数，良是价值之衡；数用于归类，衡用于校准心念，不可混淆二者层级。</p>
-  <p><b>（四）延伸义理。</b>修行里常有一类执念：只有静坐、读经、闭关才是修行，世间做事不算。此章对治此执：一切正当事业，只要存心守正、尽分而不执取事业之相，皆是修行道场。应无所住而生其心，即在日用本分之中。</p>
-  <span class="num">三 · 跨典互参</span>
-  <p><b>《道德经》</b>第五十四章：「修之于国，其德乃丰」（帛书本作「邦」）。德不在名位，在日用行持。</p>
-  <p><b>《金刚经》</b>：「如来所说一切法，皆是佛法。」不是只有特定形式的行持才是善法。</p>
-  <p>和前面国土区划的义理串联：疆界是分别，职业是分别；分别为世间秩序而立，而善恶良莠，只在起心动念、取舍之间。</p>
-  <span class="num">四 · 与前后课的张力</span>
-  <p>呼应「人不学，不知义」：义在于区分分类名相和心性德行，不以行业标签定人。</p>
-  <p>呼应「玉不琢，不成器」：打磨自心，就是在日常事业之中守住诚敬本分。</p>
-  <p>呼应「教之道，贵以专」：见闻之学，既要认知社会分工，又要建立向内的价值标尺，不随世俗尊卑之见流转。</p>
-  <p>次第链条继续延伸：…… → 称行省，三十五 → 曰士农，曰工商 → 本课</p>
+  <section class="sect"><span class="num">一 · 字义与句读</span>
+    <div class="secbody">
+    <p>良，《说文》：善也。不是显贵，是守正、尽职、厚道。</p>
+    <p>全句释义：士农工商四类分工，本是社会相生之结构；身处其中，安业守诚、尽其本分，皆为国之良善根基。承接上文分工之说，确立价值判断的内核标准。</p>
+    </div></section>
+  <section class="sect"><span class="num">二 · 命题考辨</span>
+    <div class="secbody">
+    <p><b>（一）勘破两层误区。</b>第一，误区：四民之中，士最高，唯士可称良。经文没有这个排序；这句话的逻辑是，社会由这四类功能支撑，每一类里面，都有尽责守善之人，共同构成国家根基。后世重士抑商，是后世外加的价值倾斜，不是本句经文本义。</p>
+    <p>第二，误区：只要从业就是良。「四民」是行业框架，「良」是附加的心行门槛。行业本身中性，良取决于存心、操守、行事底线。奸商、懒吏、怠工、荒农，虽身在四民之内，不得谓之良。</p>
+    <p><b>（二）对照当下社会。</b>四民框架只是一个古老概括，但「良」的准则完全可以平移：公职、教育科研、医护对应古之士；现代农业、生态种植对应农；工程师、制造、技术人员对应工；流通、市场、服务业对应商；还有大量新生业态，同样适用此标尺。业是假名，良是心行。哪怕是跨行业、自由职业、数字从业者，只要正业、守信、尽责，便是当世之良。这和「行省是快照」同构：快照会过时，快照背后的观照原则可以长久沿用。</p>
+    <p><b>（三）般若范式互参。</b>士农工商，是相待假名；「良」不是附着在名相上的属性，是在事相之中显现的心性状态。联动空杯模型：自性本体无良莠，起用行事之时，才有良、不善的分别；分别是世间教化的方便，本体不被这个分别束缚。</p>
+    <p>呼应「本乎数」：四是归类之数，良是价值之衡；数用于归类，衡用于校准心念，不可混淆二者层级。</p>
+    <p><b>（四）延伸义理。</b>修行里常有一类执念：只有静坐、读经、闭关才是修行，世间做事不算。此章对治此执：一切正当事业，只要存心守正、尽分而不执取事业之相，皆是修行道场。应无所住而生其心，即在日用本分之中。</p>
+    </div></section>
+  <section class="sect"><span class="num">三 · 跨典互参</span>
+    <div class="secbody">
+    <p><b>《道德经》</b>第五十四章：「修之于国，其德乃丰」（帛书本作「邦」）。德不在名位，在日用行持。</p>
+    <p><b>《金刚经》</b>：「如来所说一切法，皆是佛法。」不是只有特定形式的行持才是善法。</p>
+    <p>和前面国土区划的义理串联：疆界是分别，职业是分别；分别为世间秩序而立，而善恶良莠，只在起心动念、取舍之间。</p>
+    </div></section>
+  <section class="sect"><span class="num">四 · 与前后课的张力</span>
+    <div class="secbody">
+    <p>呼应「人不学，不知义」：义在于区分分类名相和心性德行，不以行业标签定人。</p>
+    <p>呼应「玉不琢，不成器」：打磨自心，就是在日常事业之中守住诚敬本分。</p>
+    <p>呼应「教之道，贵以专」：见闻之学，既要认知社会分工，又要建立向内的价值标尺，不随世俗尊卑之见流转。</p>
+    <p>次第链条继续延伸：…… → 称行省，三十五 → 曰士农，曰工商 → 本课</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

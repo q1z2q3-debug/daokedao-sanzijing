@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -364,38 +467,46 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>号洪武，都金陵</h2>
   <div class="meta">号洪武，都金陵 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>号：年号。洪武：朱元璋的年号。都：定都。金陵：古地名，即今南京。</p>
-  <p>全句释义：明太祖朱元璋，年号洪武，开国之时将国都定于金陵。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>表层因缘</b></p>
-  <p>金陵本是朱元璋创业的根据地，根基稳固，粮草、人才储备充足；长江天险，利于防守。在平定群雄之后，以此为都，号令天下。洪武，取宏大武定之意，纪念以武力勘定乱世、扫灭割据。</p>
-  <p><b>深层因缘</b></p>
-  <p>选择江南金陵为都，是承接元末江南经济、文教繁盛的现实；明代的治理根基，高度依托江南的财赋与士人群体。但金陵地处东南，对北方边镇管控遥远，边防调度不便。这也是后来永乐决意迁都北平的深层缘由，地理格局本身自带利弊，没有完美的都城。</p>
-  <p><b>现代对照认知</b></p>
-  <p>一个组织的核心枢纽选址，依托当下的资源优势，同时会天然带有结构性短板；环境、格局一变，原有优势就可能转化为拖累。</p>
-  <p><b>般若范式互参</b></p>
-  <p>年号、都城、名号、疆界，皆是因缘假名。</p>
-  <p>联动三才五蕴太极空杯模型：<b>教化流布、安养万民是杯中之空（本体）</b>；<b>年号、都城、宫城建制是器相（流转之相）</b>。空性无固定方位，天下随处可传教化；器相有方位、有边界，利弊相伴，随因缘转换。</p>
-  <p>呼应「本乎数」：乱定而立中心，收敛之后，制度向外铺展，由静转向动。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：一切名号、疆界、都邑，都是分别心建立之相，没有绝对的天选之都。</p>
-  <p>《道德经》：大国者下流。都城为天下汇聚之处，贵在能涵容，而非单凭地势险固。</p>
-  <p>《庄子》：丘山积卑而为高，江河合水而为大。都城只是汇聚之地，天下之本，在于万民。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>《道德经》：大国者下流。都会贵在能容，不在地势之险。</p>
-  <p>《庄子》：丘山积卑而为高。城以聚人成其大，非以墙池成其固。</p>
-  <p>串联前文：立国之后，首定名号与都邑，是秩序落地的第一步。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条继续延伸：</p>
-  <p>……太祖兴，国大明 → 号洪武，都金陵</p>
-  <p>呼应「曰仁义，礼智信」：都城是推行仁义教化的枢纽，枢纽再好，若法度严苛，仁义难行；</p>
-  <p>呼应「教之道，贵以专」：自都城起，统一理学教化，自上而下，教化趋向专一；</p>
-  <p>呼应「玉不琢，不成器」：此段打磨知见——<b>地势有优劣，名号无恒常</b>。</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>号：年号。洪武：朱元璋的年号。都：定都。金陵：古地名，即今南京。</p>
+    <p>全句释义：明太祖朱元璋，年号洪武，开国之时将国都定于金陵。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>表层因缘</b></p>
+    <p>金陵本是朱元璋创业的根据地，根基稳固，粮草、人才储备充足；长江天险，利于防守。在平定群雄之后，以此为都，号令天下。洪武，取宏大武定之意，纪念以武力勘定乱世、扫灭割据。</p>
+    <p><b>深层因缘</b></p>
+    <p>选择江南金陵为都，是承接元末江南经济、文教繁盛的现实；明代的治理根基，高度依托江南的财赋与士人群体。但金陵地处东南，对北方边镇管控遥远，边防调度不便。这也是后来永乐决意迁都北平的深层缘由，地理格局本身自带利弊，没有完美的都城。</p>
+    <p><b>现代对照认知</b></p>
+    <p>一个组织的核心枢纽选址，依托当下的资源优势，同时会天然带有结构性短板；环境、格局一变，原有优势就可能转化为拖累。</p>
+    <p><b>般若范式互参</b></p>
+    <p>年号、都城、名号、疆界，皆是因缘假名。</p>
+    <p>联动三才五蕴太极空杯模型：<b>教化流布、安养万民是杯中之空（本体）</b>；<b>年号、都城、宫城建制是器相（流转之相）</b>。空性无固定方位，天下随处可传教化；器相有方位、有边界，利弊相伴，随因缘转换。</p>
+    <p>呼应「本乎数」：乱定而立中心，收敛之后，制度向外铺展，由静转向动。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：一切名号、疆界、都邑，都是分别心建立之相，没有绝对的天选之都。</p>
+    <p>《道德经》：大国者下流。都城为天下汇聚之处，贵在能涵容，而非单凭地势险固。</p>
+    <p>《庄子》：丘山积卑而为高，江河合水而为大。都城只是汇聚之地，天下之本，在于万民。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>《道德经》：大国者下流。都会贵在能容，不在地势之险。</p>
+    <p>《庄子》：丘山积卑而为高。城以聚人成其大，非以墙池成其固。</p>
+    <p>串联前文：立国之后，首定名号与都邑，是秩序落地的第一步。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条继续延伸：</p>
+    <p>……太祖兴，国大明 → 号洪武，都金陵</p>
+    <p>呼应「曰仁义，礼智信」：都城是推行仁义教化的枢纽，枢纽再好，若法度严苛，仁义难行；</p>
+    <p>呼应「教之道，贵以专」：自都城起，统一理学教化，自上而下，教化趋向专一；</p>
+    <p>呼应「玉不琢，不成器」：此段打磨知见——<b>地势有优劣，名号无恒常</b>。</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>

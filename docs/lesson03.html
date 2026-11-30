@@ -230,6 +230,111 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 .tight .grid .ch{font-size:44px}
 .tight .colhead{margin-bottom:0}
 .tight + .readnote{margin-top:12px}
+
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
+@media(max-width:760px){ body > .page, body > .adult{max-width:100%} }
 </style>
 </head>
 <body>
@@ -331,23 +436,23 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>苟不教，性乃迁</h2>
   <div class="meta">假设句的反证 · 弈秋与一暴十寒皆出《告子上》 · 端与成 · 教的双向</div>
 
-  <span class="num">一 · 字义与句读</span>
+  <section class="sect"><span class="num">一 · 字义与句读</span><div class="secbody">
   <p>“苟”作“若、假使”解，句首假设连词，无实义。“教”，《说文》训“上所施，下所效也”——上施下效，故“教”天然含“示范”一义，非仅言说。“迁”，《说文·辵部》训“登也”，本义为移而上；段玉裁谓引申为移易。此处承“善”而言，方向实为下移，是字义的反用。全句可转写为：</p>
   <div class="quote">倘若不加教化，那起初相近的善端，便会移易下坠。</div>
   <p>句法是<b>反证</b></p>：不直说“当教”，先说“不教则如何”，把结论留给听者自己得出。同书“子不学，非所宜”“幼不学，老何为”，皆同此式。</p>
 
-  <span class="num">二 · 出处与语境</span>
+  </div></section><section class="sect"><span class="num">二 · 出处与语境</span><div class="secbody">
   <p>“弈秋”与“一暴十寒”两喻，俱出<b>《孟子·告子上》</b>。原文语境并非论教化，而是论<b>专心</b>与<b>熟仁</b>：“一日暴之，十日寒之，未有能生者也”之后紧接“吾见亦罕矣，吾退而寒之者至矣”——孟子说的是自己与君王相见日少、被小人“寒之”日多的处境。三字经取此二喻论文教，是<b>借用而非原义</b>，须点明。</p>
   <p>同篇尚有“五谷者，种之美者也；苟为不熟，不如荑稗。夫仁亦在乎熟之而已矣”——此句才是本课真正的理论支点：<b>善端如种，熟则成谷，不熟则不如稗草。</b></p>
 
-  <span class="num">三 · 中西对照</span>
+  </div></section><section class="sect"><span class="num">三 · 中西对照</span><div class="secbody">
   <p><b>洛克《教育漫话》</b>：心如白纸，教化书写其上；德性与习惯靠反复练习养成，非天生自带。与“苟不教”同向。</p>
   <p><b>康德</b>：人是唯一需要教育的动物。教育把人从“自然人”引向“道德人”；不教，则只有驯顺与野性，无自由的人格。</p>
   <p><b>维果茨基</b>：最近发展区与脚手架。教不是灌，是在孩子够得着的地方托一把；无托则够不着，有托则向上。</p>
   <p><b>卢梭（反向）</b>：过早、过密的教化会扭曲自然。若采此说，“苟不教”之“教”须限定为<b>顺性之教</b>，否则教本身即是“迁”的另一个原因。</p>
   <p><b>反例：伤仲永（王安石）</b>：五岁能诗，父挈之环谒于邑人，不使学；十二三岁，诗已不能称前时之闻；又七年，泯然众人。这是“天资不教则迁”的极端案例，与“性相近”构成强度上的对照：相近的性，也可被不教拉到极远处。</p>
 
-  <span class="num">四 · 与前两课的张力</span>
+  </div></section><section class="sect"><span class="num">四 · 与前两课的张力</span><div class="secbody">
   <p>第一课言性本善，第三课言不教则迁。若性本善，何须教？这是全课最要紧的一问，须正面作答：</p>
   <div class="quote">善是端，不是成。</div>
   <p>孟子自己说得很清楚：“人皆可以为尧舜”，又说“五谷不熟，不如荑稗”。端在，只是“可以为”；成不成，看熟不熟。故“性本善”是<b>起点判断</b>，“苟不教，性乃迁”是<b>过程判断</b>，二者不矛盾，反倒是同一件事的两半：正因为端可成可萎，教化才有意义。</p>
@@ -361,7 +466,7 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
     <p>三、若善端需养方能成，“性善”究竟是事实描述，还是价值召唤？孟子把它说成事实，康德把它说成应然。这一分歧，可能是全课最难合的一处。</p>
   </div>
 
-  <div class="folio" style="color:#B4A88F">— 7 —</div>
+  </div></section><div class="folio" style="color:#B4A88F">— 7 —</div>
 </div>
 <div class="page" id="k4">
   <div class="runhead"><span>润泽少儿启蒙国学 · 三字经</span><span class="c">第 四 课</span></div>

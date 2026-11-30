@@ -644,7 +644,9 @@ def assemble(lessons, css):
 
 def main():
     lessons = load_lessons()
-    css = B.read_css() + CV_CSS + PH_CSS + TOC_CSS + NAV_CSS
+    v11 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'lesson-v1.1.css'), encoding='utf-8').read()
+    css = B.read_css() + CV_CSS + PH_CSS + TOC_CSS + NAV_CSS + '\n/* ==== SPEC v1.1 ==== */\n' + v11
     html = assemble(lessons, css)
     n = len(lessons)
     total = n + 6

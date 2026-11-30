@@ -253,6 +253,109 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
 
 .page.land{outline:2px solid rgba(162,80,59,.45);outline-offset:1px}
 
+/* ==== SPEC v1.1 ==== */
+/* 三字经少儿读本 · 版式基准 SPEC v1.1
+   用法：附在每课 <style> 末尾（覆盖通用样式；样式表末尾优先级最高）
+   注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
+
+/* 纸与版心 */
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
+  background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
+  padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
+  margin:0 0 34px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
+  border:1px solid rgba(162,80,59,.18);pointer-events:none}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
+  border:1px solid rgba(162,80,59,.07);pointer-events:none}
+
+/* 书眉 */
+.runhead{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+  align-items:baseline;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.26em;color:#94866F;border-bottom:1px solid rgba(162,80,59,.18);
+  padding-bottom:12px;margin-bottom:38px}
+.runhead .c{color:var(--ochre)}
+
+/* 章节首 */
+.kick{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ochre);margin-bottom:16px}
+h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
+.metaline{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
+
+/* 节 */
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+  background:rgba(162,80,59,.45)}
+.sect:first-of-type::before{display:none}
+.num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
+  color:var(--ochre);display:block;margin:0 0 18px}
+
+/* 正文 */
+.adult h2{font-size:22px;line-height:1.45;letter-spacing:.10em;margin:0 0 12px}
+.adult h3{font-size:16.5px;letter-spacing:.06em;margin:0 0 10px}
+.adult p{font-size:16px;line-height:2.05;margin:0 0 16px;text-indent:2em;
+  text-align:justify;color:#332C25}
+.adult p b{font-weight:600;color:#2C2620}
+.quote{margin:22px 0 26px;padding:6px 0 6px 18px;
+  border-left:2px solid rgba(162,80,59,.30);font-size:15px;line-height:2.00;color:#4A4239}
+
+/* 高亮 */
+mark{background:linear-gradient(180deg,transparent 58%,rgba(201,134,107,.26) 58%,
+  rgba(201,134,107,.26) 94%,transparent 94%);color:inherit;padding:0 1px;font-weight:inherit}
+
+/* 卡片（存疑 / 成长启示 / 对照卡） */
+.doubt,.takeaway,.card{margin:44px 0 0;padding:24px 26px;background:#FFFCF4;
+  border:1px solid #E6D9BB;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 12px 26px rgba(60,45,30,.07)}
+.doubt .t,.takeaway .t{font-family:"Noto Sans SC",sans-serif;font-size:10px;
+  letter-spacing:.26em;color:var(--ochre);margin-bottom:14px}
+.doubt p{font-size:13px;line-height:1.95;margin:0 0 10px;text-indent:0}
+.takeaway li{font-size:16px;line-height:1.95;margin-bottom:8px}
+.card .ch2{color:var(--ochre)}
+.card p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.95;text-indent:0}
+
+/* 家长栏（绿，仅此一处用青） */
+.parent-tip{margin:44px 0 0;padding:20px 24px;background:rgba(111,138,134,.05);
+  border-left:3px solid rgba(111,138,134,.45)}
+.parent-tip .t{color:#4E6C68}
+.parent-tip p{font-size:13px;line-height:1.95;text-indent:0}
+
+/* 少儿正文 */
+.kid p{font-size:18px;line-height:2.00;margin:0 0 16px}
+.kid .lead{font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.kid p:first-of-type::first-letter{font-size:30px;line-height:1;color:var(--ochre);font-weight:600}
+
+/* 图版 */
+figure{margin:34px 0}
+figure img{width:86%;margin:0 auto;border:1px solid #E4D8C1;
+  box-shadow:0 1px 2px rgba(60,45,30,.05),0 14px 30px rgba(60,45,30,.10)}
+figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
+  margin-top:12px;letter-spacing:.06em}
+
+/* 田字格与节条 */
+.grid{box-shadow:inset 0 0 0 1px rgba(162,80,59,.12),0 2px 6px rgba(60,45,30,.06)}
+.band{margin:52px 0 26px}
+.band .tag{box-shadow:0 1px 2px rgba(162,80,59,.18)}
+
+/* 页码 */
+.folio{position:static;margin:64px 0 0;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
+.folio::before{content:"";display:block;width:36px;height:1px;
+  background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
+
 .grid-cols.tight{gap:34px}
 .tight .grid{width:74px;height:74px}
 .tight .grid .ch{font-size:44px}
@@ -369,55 +472,65 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
   <h2>五子者，有荀扬。文中子，及老庄</h2>
   <div class="meta">五子者，有荀扬。文中子，及老庄 ｜ 少儿页＋成人页</div>
 
-  <span class="num">一</span>
-  <p><b class="sec">字义与句读</b></p>
-  <p>五子：荀卿、扬雄、文中子、老子、庄子；本课先讲荀、扬。荀，荀况荀子；扬，扬雄。荀子主隆礼劝学、礼义之治；扬雄作《太玄》《法言》，融合儒道，以玄理贯通世间伦常。</p>
-  <p>上句释义：初学读子，标杆有五子，首先是荀子、扬雄二子，作为样本，练习“撮其要，记其事”的读子心法。</p>
-  <p>五子：荀卿、扬雄、文中子、老子、庄子，至此五子齐全。文中子，王通；老、庄即老子、庄子。文中子明王道，续六经；老子言无为归根；庄子倡齐物逍遥。</p>
-  <p>下句释义：五子的代表，还有文中子，以及老子、庄子。以此三家，和荀扬相配，作为读子的标杆范例，练习撮要、记事、简择取舍。</p>
-  <span class="num">二</span>
-  <p><b class="sec">命题考辨</b></p>
-  <p><b>（1）荀、扬对照的深意</b></p>
-  <p>荀子身处战国末世，战乱不休，人性逐利相争，百家蜂起而秩序崩坏。他不取空谈性天之妙，转而建立一套可落地的教化体系：礼。礼不是单纯束缚，是安顿群体、疏导性情的轨道，所以劝学、隆礼，重外王事功。</p>
-  <p>扬雄处在西汉末年，经学繁琐支离，儒道分流。他不想舍儒谈仙、弃人事而独往山林，于是借《易》的框架作《太玄》，把玄作为本体，统摄世间礼法、日用、吉凶，打通出世玄思与入世纲常。</p>
-  <p>荀子解决的是“群体如何有序”；扬雄解决的是“秩序背后，那个更深的本源是什么”。一面向经世，一面向上穷源，刚好构成一组体用对照。</p>
-  <p><b>（2）对照当下现代语境</b></p>
-  <p>今人常两极：一类只讲制度、规则、管控，缺少内在精神安顿；一类空谈灵性、玄虚，回避现实秩序、责任边界。</p>
-  <p>荀扬这一组，刚好矫正两边：规矩秩序（荀）要有，同时，所有秩序的设立，最终要回归那个清净本源（扬之玄），不能把规则本身当成终极。</p>
-  <p>现代人的常见困境两端：</p>
-  <p>一端是强进取、内卷追逐，不停建立、规划、争夺，没有归根歇脚的功夫；</p>
-  <p>一端是向往松弛、躺平、避世，不愿承担责任，把逍遥当成逃避。</p>
-  <p>五子这套框架刚好调和：可以积极行道、建立秩序（荀、文中子），懂得适时归根静养（老子），同时不被成败、名声、自我价值感牢牢捆缚（庄子）。</p>
-  <p><b>（3）般若范式互参</b></p>
-  <p>二子言说，是标月之指。</p>
-  <p>诸家言说，都是指月之指。</p>
-  <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；荀之礼法、扬之玄论，都是调心、应世的工具。用工具，而不把工具当成本心。中正自性是空杯本具之体；王道、归根、逍遥，都是调心的工具。用工具，而不把工具当成本心。</p>
-  <p>呼应“本乎数”：荀为阳、扬为阴，体用一对。荀扬为一对，文中子、老庄一组，体用、入世出世互成。</p>
-  <p>延伸义理：</p>
-  <p>《金刚经》：应无所住而生其心，依礼而行，而不执礼相；观玄悟道，而不滞空玄。应无所住而生其心：文中子是生其心，老庄是无所住。生心而不住，恰好合于此句。</p>
-  <p>《道德经》：知常曰明，扬雄之玄即是求“常”，荀子之礼是守常之用。知常曰明，老子之学，即是知常；文中子以常道治世。</p>
-  <p>《坛经》：佛法在世间，不离世间觉，荀入世立礼，扬于世间探玄，不离当下。入世修行，不离世间觉，正是文中子与老庄合参的宗旨。</p>
-  <p><b>（4）五子整体格局收束</b></p>
-  <p>前面一课荀扬，搭建“礼序—玄理”；本课三家，补足三层维度：</p>
-  <p>文中子是六经王道在后世的延续。春秋之后王道衰微，王通的志向，就是重新把大中至正的政教推行于世，用中道调和各方，安顿生民。他不是空谈道理，而是面向乱世做教化建设。</p>
-  <p>老子，是从纷繁事务中收回来的法门。万物芸芸，各复归其根，教人放下向外无休止的攀缘，看见那个不变的常道。这是一切入世事业的根基，若无归根之静，所有作为都会变成向外消耗。</p>
-  <p>庄子，是最后一重解脱：即便行善、行王道、守静，依然容易生出“我在行道、我在守道”的执念。齐物、逍遥，就是连这一层能修、能证的相也要放下。</p>
-  <p>五家放在一起：荀子（建制）、扬雄（玄统）、文中子（行道）、老子（归根）、庄子（离执），由外到内，层层递进，圆成内圣外王。</p>
-  <span class="num">三</span>
-  <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
-  <p>· 《道德经》朴散则为器：扬雄探“朴”之玄，荀子立“器”之礼，一脉相承。</p>
-  <p>· 《庄子》礼有常辞，道有常体，正是荀扬格局，礼为用，玄道为体。：《庄子》礼有常辞，道有常体，正是荀扬格局，礼为用，玄道为体。</p>
-  <p>· 串联前文：读子以撮要记事为法，以五子为范例，首观荀扬体用对照。五子范例全部齐备，经明而后读子，撮要记事，以此五家为样板。</p>
-  <p>· 《道德经》道常无为而无不为：文中子行王道，是无不为；老子守静，是无为。</p>
-  <p>· 《庄子》至人无己：逍遥的内核，即是破我执，和般若离相相通。</p>
-  <span class="num">四</span>
-  <p><b class="sec">和前面课程的张力</b></p>
-  <p>次第链条：……→ 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄</p>
-  <p>呼应“人不学，不知义”：知礼玄体用、经世探源之义；知经世、归根、离执一体之义；</p>
-  <p>呼应“玉不琢，不成器”：以荀扬之学打磨自心，守礼而不拘，观玄而不空；以五子之学打磨自心，有为而不执，归静而不废；</p>
-  <p>呼应“教之道，贵以专”：专守中正，借二子为样本，练习读子简择之功。专守六经之中正，博览五子，善择方便。</p>
-  <span class="num">五</span>
-  <p>五子范例讲毕，子学样板收束，下一段转入读史，读史的次第、心法如何承接“撮其要，记其事”？</p>
+  <section class="sect"><span class="num">一</span>
+    <div class="secbody">
+    <p><b class="sec">字义与句读</b></p>
+    <p>五子：荀卿、扬雄、文中子、老子、庄子；本课先讲荀、扬。荀，荀况荀子；扬，扬雄。荀子主隆礼劝学、礼义之治；扬雄作《太玄》《法言》，融合儒道，以玄理贯通世间伦常。</p>
+    <p>上句释义：初学读子，标杆有五子，首先是荀子、扬雄二子，作为样本，练习“撮其要，记其事”的读子心法。</p>
+    <p>五子：荀卿、扬雄、文中子、老子、庄子，至此五子齐全。文中子，王通；老、庄即老子、庄子。文中子明王道，续六经；老子言无为归根；庄子倡齐物逍遥。</p>
+    <p>下句释义：五子的代表，还有文中子，以及老子、庄子。以此三家，和荀扬相配，作为读子的标杆范例，练习撮要、记事、简择取舍。</p>
+    </div></section>
+  <section class="sect"><span class="num">二</span>
+    <div class="secbody">
+    <p><b class="sec">命题考辨</b></p>
+    <p><b>（1）荀、扬对照的深意</b></p>
+    <p>荀子身处战国末世，战乱不休，人性逐利相争，百家蜂起而秩序崩坏。他不取空谈性天之妙，转而建立一套可落地的教化体系：礼。礼不是单纯束缚，是安顿群体、疏导性情的轨道，所以劝学、隆礼，重外王事功。</p>
+    <p>扬雄处在西汉末年，经学繁琐支离，儒道分流。他不想舍儒谈仙、弃人事而独往山林，于是借《易》的框架作《太玄》，把玄作为本体，统摄世间礼法、日用、吉凶，打通出世玄思与入世纲常。</p>
+    <p>荀子解决的是“群体如何有序”；扬雄解决的是“秩序背后，那个更深的本源是什么”。一面向经世，一面向上穷源，刚好构成一组体用对照。</p>
+    <p><b>（2）对照当下现代语境</b></p>
+    <p>今人常两极：一类只讲制度、规则、管控，缺少内在精神安顿；一类空谈灵性、玄虚，回避现实秩序、责任边界。</p>
+    <p>荀扬这一组，刚好矫正两边：规矩秩序（荀）要有，同时，所有秩序的设立，最终要回归那个清净本源（扬之玄），不能把规则本身当成终极。</p>
+    <p>现代人的常见困境两端：</p>
+    <p>一端是强进取、内卷追逐，不停建立、规划、争夺，没有归根歇脚的功夫；</p>
+    <p>一端是向往松弛、躺平、避世，不愿承担责任，把逍遥当成逃避。</p>
+    <p>五子这套框架刚好调和：可以积极行道、建立秩序（荀、文中子），懂得适时归根静养（老子），同时不被成败、名声、自我价值感牢牢捆缚（庄子）。</p>
+    <p><b>（3）般若范式互参</b></p>
+    <p>二子言说，是标月之指。</p>
+    <p>诸家言说，都是指月之指。</p>
+    <p>联动三才五蕴太极空杯模型：中正自性是空杯本具之体；荀之礼法、扬之玄论，都是调心、应世的工具。用工具，而不把工具当成本心。中正自性是空杯本具之体；王道、归根、逍遥，都是调心的工具。用工具，而不把工具当成本心。</p>
+    <p>呼应“本乎数”：荀为阳、扬为阴，体用一对。荀扬为一对，文中子、老庄一组，体用、入世出世互成。</p>
+    <p>延伸义理：</p>
+    <p>《金刚经》：应无所住而生其心，依礼而行，而不执礼相；观玄悟道，而不滞空玄。应无所住而生其心：文中子是生其心，老庄是无所住。生心而不住，恰好合于此句。</p>
+    <p>《道德经》：知常曰明，扬雄之玄即是求“常”，荀子之礼是守常之用。知常曰明，老子之学，即是知常；文中子以常道治世。</p>
+    <p>《坛经》：佛法在世间，不离世间觉，荀入世立礼，扬于世间探玄，不离当下。入世修行，不离世间觉，正是文中子与老庄合参的宗旨。</p>
+    <p><b>（4）五子整体格局收束</b></p>
+    <p>前面一课荀扬，搭建“礼序—玄理”；本课三家，补足三层维度：</p>
+    <p>文中子是六经王道在后世的延续。春秋之后王道衰微，王通的志向，就是重新把大中至正的政教推行于世，用中道调和各方，安顿生民。他不是空谈道理，而是面向乱世做教化建设。</p>
+    <p>老子，是从纷繁事务中收回来的法门。万物芸芸，各复归其根，教人放下向外无休止的攀缘，看见那个不变的常道。这是一切入世事业的根基，若无归根之静，所有作为都会变成向外消耗。</p>
+    <p>庄子，是最后一重解脱：即便行善、行王道、守静，依然容易生出“我在行道、我在守道”的执念。齐物、逍遥，就是连这一层能修、能证的相也要放下。</p>
+    <p>五家放在一起：荀子（建制）、扬雄（玄统）、文中子（行道）、老子（归根）、庄子（离执），由外到内，层层递进，圆成内圣外王。</p>
+    </div></section>
+  <section class="sect"><span class="num">三</span>
+    <div class="secbody">
+    <p><b class="sec">跨典互参（老庄、般若对照）</b></p>
+    <p>· 《道德经》朴散则为器：扬雄探“朴”之玄，荀子立“器”之礼，一脉相承。</p>
+    <p>· 《庄子》礼有常辞，道有常体，正是荀扬格局，礼为用，玄道为体。：《庄子》礼有常辞，道有常体，正是荀扬格局，礼为用，玄道为体。</p>
+    <p>· 串联前文：读子以撮要记事为法，以五子为范例，首观荀扬体用对照。五子范例全部齐备，经明而后读子，撮要记事，以此五家为样板。</p>
+    <p>· 《道德经》道常无为而无不为：文中子行王道，是无不为；老子守静，是无为。</p>
+    <p>· 《庄子》至人无己：逍遥的内核，即是破我执，和般若离相相通。</p>
+    </div></section>
+  <section class="sect"><span class="num">四</span>
+    <div class="secbody">
+    <p><b class="sec">和前面课程的张力</b></p>
+    <p>次第链条：……→ 撮其要，记其事 → 五子者，有荀扬 → 文中子，及老庄</p>
+    <p>呼应“人不学，不知义”：知礼玄体用、经世探源之义；知经世、归根、离执一体之义；</p>
+    <p>呼应“玉不琢，不成器”：以荀扬之学打磨自心，守礼而不拘，观玄而不空；以五子之学打磨自心，有为而不执，归静而不废；</p>
+    <p>呼应“教之道，贵以专”：专守中正，借二子为样本，练习读子简择之功。专守六经之中正，博览五子，善择方便。</p>
+    </div></section>
+  <section class="sect"><span class="num">五</span>
+    <div class="secbody">
+    <p>五子范例讲毕，子学样板收束，下一段转入读史，读史的次第、心法如何承接“撮其要，记其事”？</p>
+    </div></section>
 
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>
