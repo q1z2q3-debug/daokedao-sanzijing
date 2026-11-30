@@ -56,7 +56,7 @@ body.tools-on #tools{opacity:1;pointer-events:auto;transform:none}
   background:rgba(252,248,239,.94);color:#8A6A56;font-size:15px;font-family:"Noto Serif SC",Georgia,serif;
   cursor:pointer;box-shadow:0 2px 8px rgba(60,45,30,.10);
 }
-body.tools-on #toolsToggle{background:#A2503B;color:#FBF6EA;border-color:#A2503B}
+body.tools-on #toolsToggle{background:#A2503B;color:#FBF6EA;border-color:#A2503B;bottom:calc(334px + env(safe-area-inset-bottom,0px))}
 html.theme-night #toolsToggle{background:rgba(34,29,23,.94);color:#D8CCB4;border-color:#3A332A}
 #tools button{
   width:44px;height:44px;border-radius:50%;border:1px solid #E0D5BF;
@@ -142,6 +142,8 @@ html.theme-night #bar2{background:rgba(26,22,17,.96);border-top-color:#302A22}
 html.theme-night #bar2 button{color:#D8CCB4}
 html.theme-night #pgn{color:#8E8371}
 html.theme-night .page{filter:invert(.93) hue-rotate(180deg)}
+/* 图在夜读里被父层反色，再反一次回正，只压亮度——插图不该变底片 */
+html.theme-night .page img{filter:invert(1) hue-rotate(180deg) brightness(.82) saturate(.92)}
 html.theme-night #tools button{background:rgba(34,29,23,.94);color:#D8CCB4;border-color:#3A332A}
 html.theme-night .sheet{background:#241F19;border-top-color:#332C24}
 html.theme-night .sh-head b{color:#E7DCC4}
