@@ -169,6 +169,7 @@ def kid_page(d, folio):
 
 
 def adult_page(d, folio):
+    import body_v33
     secs = []
     for (num, paras) in d['adult']:
         body = ''.join('    <p>%s</p>\n' % p for p in paras)
@@ -177,7 +178,7 @@ def adult_page(d, folio):
     doubts = ''.join('    <p>%s</p>\n' % x for x in d['doubt'])
     doubt_block = ('  <div class="doubt">\n    <div class="t">存 疑 · 留 待 深 究</div>\n%s  </div>\n\n'
                    % doubts) if d['doubt'] else ''
-    return f"""<div class="adult">
+    return body_v33.apply(f"""<div class="adult">
   <div class="runhead" style="border-bottom-color:#DCD0B4"><span>成人研学 · 古今汇观</span><span class="c">{d['no_short']} · 深度页</span></div>
   <h2>{d['h2']}</h2>
   <div class="meta">{d['meta']}</div>
@@ -186,7 +187,7 @@ def adult_page(d, folio):
 {doubt_block}
   <div class="folio" style="color:#B4A88F">— {folio} —</div>
 </div>
-"""
+""")
 
 
 COVER = """<div class="page cover">
