@@ -11,7 +11,7 @@ INK = (47, 42, 36)
 OCHRE = (162, 80, 59)
 PAPER = (251, 247, 236)
 
-VER_SUB = '安卓离线阅读版 · v4.2'
+VER_SUB = '安卓离线阅读版 · v4.3'
 SERIF = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
 SANS = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 

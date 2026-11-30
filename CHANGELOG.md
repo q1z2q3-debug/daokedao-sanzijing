@@ -1,5 +1,12 @@
 # 变更记录
 
+## 安装包 v4.3 — 2026-12-01（随版式 v4.3 节名统一重出）
+
+- `app/assets/app.html` 由 `docs/book.html`（v4.3 节名状态：中西对照 201 课、体例注 158 课）重出，402 图 900px WebP 内嵌，宋体子集 3102 字。
+- 包 25,072,993 字节（23.9 MB），`versionCode 4003`、`versionName 4.3`，runze-release 签名（证书 SHA256 `ab46bead…` 不变，可覆盖升级），无任何 `<uses-permission>`。
+- 验收：`aapt2 dump badging` versionCode 4003／无权限；`apksigner verify` 通过；`zipalign -c` 通过；包内 `app.html` 一扫：中西对照 202 处（含目录）、跨典互参 0、体例注 158、非内嵌资源 0。
+- 发布：`docs/dl/sanzijing-4.3.apk`、`apk/versions/三字经-4.3-中西对照-阅读适配.apk`（只增不删），SHA256SUMS 追加 `28f7b878…`，`apk.html` 与 `dl/index.html` 同版更新。
+
 ## 版式 v4.3 — 2026-12-01（节名统一「中西对照」＋节标题体例归正）
 
 - 作者裁定「中西为主」：成人页第三节节名全书统一作「中西对照」，201 课同一名。原「跨典互参（老庄、般若对照）」一律并入，不再单立。
