@@ -3,15 +3,15 @@
    注意：本节块与高亮需结构配合（.sec 包裹、<mark> 标关键词），见 SPEC 第七、六节 */
 
 /* 纸与版心 */
-.book{max-width:820px;padding:30px 20px 64px}
-.page,.adult{
+.book{max-width:860px;padding:30px 20px 64px}
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
   background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
   padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
   box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
   margin:0 0 34px}
-.page::after,.adult::after{content:"";position:absolute;inset:36px;
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
   border:1px solid rgba(162,80,59,.18);pointer-events:none}
-.page::before,.adult::before{content:"";position:absolute;inset:46px;
+.page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
   border:1px solid rgba(162,80,59,.07);pointer-events:none}
 
 /* 书眉 */
@@ -29,11 +29,11 @@ h1{font-size:34px;line-height:1.30;letter-spacing:.14em;margin:0 0 14px}
   color:#8E806A;padding-bottom:18px;border-bottom:1px solid rgba(162,80,59,.14)}
 
 /* 节 */
-.sec{position:relative;padding:44px 0 4px}
-.sec:first-of-type{padding-top:0}
-.sec::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
+.sect{position:relative;padding:44px 0 4px}
+.sect:first-of-type{padding-top:0}
+.sect::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;
   background:rgba(162,80,59,.45)}
-.sec:first-of-type::before{display:none}
+.sect:first-of-type::before{display:none}
 .num{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.24em;
   color:var(--ochre);display:block;margin:0 0 18px}
 
@@ -89,3 +89,13 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.28em;color:#A8997F}
 .folio::before{content:"";display:block;width:36px;height:1px;
   background:rgba(162,80,59,.22);margin:0 auto 10px}
+
+/* 移动端：版心收边，框线同步内收 */
+@media(max-width:760px){
+  .book{padding:16px 8px 48px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{padding:44px 24px 56px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{inset:16px}
+  .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{inset:22px}
+  h1{font-size:26px;letter-spacing:.08em}
+  .sect{padding-top:34px}
+}
