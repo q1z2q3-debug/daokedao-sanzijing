@@ -10,6 +10,7 @@
   python3 tools/build_book.py --check    只在生成结果与现有 book.html 不一致时报错退出
 """
 import base64
+import copy
 import glob
 import hashlib
 import importlib
@@ -209,7 +210,8 @@ def load_lessons():
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'tools', 'lessons_*.py'))):
         name = os.path.splitext(os.path.basename(path))[0]
-        out.extend(importlib.import_module(name).LESSONS)
+        # 深拷贝：patch_201 会就地改课次，同一进程第二次加载会整体错位
+        out.extend(copy.deepcopy(importlib.import_module(name).LESSONS))
     import polish_71_86 as PL
     out = [PL.polish(d) if 71 <= int(d['n']) <= 86 else d for d in out]
     # v3.2 校勘重排：删 27/28/135、并入 26、替 26/80/136、补 18 课 → 全书 201 课
