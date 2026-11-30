@@ -1,5 +1,14 @@
 # 变更记录
 
+## 安装包 v4.2 — 2026-12-01
+
+- 安装包整包重出：`app/assets/app.html` 由 `docs/book.html`（201 课、401 处一处亮、版式 SPEC v1.1）重新生成，402 幅插图 900px WebP 内嵌，正文与网页版同源。
+- 阅读适配：手机端书页边距 30／58、框线内收 12／18，不再贴字；工具条收成一颗 `Aa`，点开为五个钮、滚动自动收起；左右滑翻上一课／下一课；字号五档 80/90/100/112/125（WebView textZoom）；顶栏下 2px 本课阅读进度条随滚动生长。
+- 内嵌宋体：按全书 3101 个实际用字裁 Noto Serif CJK 子集（Regular/Bold，各 0.57 MB，`assets/fonts/*.woff2`）。Android 不自带中文宋体，不内嵌即掉成黑体。
+- 包体 25,060,705 字节（23.9 MB），`versionCode 4002`、`versionName 4.2`，runze-release 签名（证书 SHA-256 `ab46bead…`），无任何 `<uses-permission>`，minSdk 21 / targetSdk 34。
+- 验收：`aapt2 dump badging` 清单齐；`apksigner verify` v1/v2/v3 全 true；`zipalign -c` 通过；包内内部断链 0；401 处标记、0 嵌套；字体两档 `loaded`；Chromium 390×844 实渲染无横向溢出、无 console 报错，滑动手势与进度条实测通过。
+- 发布：`docs/dl/sanzijing-4.2.apk`、`apk/versions/三字经-4.2-一处亮-阅读适配.apk`（只增不删），SHA256SUMS、下载页、扫码牌（`qr-apk.png`／`qr-card.png`）同版更新。
+
 ## 版式 v4.1 · 2026-11-30（版式基准 SPEC v1.1 全册套用）
 
 - 定稿 `tools/SPEC-v1.1-版式参数.md`：单张纸继续排、不翻页；纸 820、版心 612（74.6%）、天头 116／地脚 132／左右各 104；字阶六档 34/22/16.5/16/15.5/13/11；间距七档 8/14/18/26/34/44/64。

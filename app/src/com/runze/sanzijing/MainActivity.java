@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public int versionCode() { return 32; }
+        public int versionCode() { return 4002; }
     }
 
     @Override
