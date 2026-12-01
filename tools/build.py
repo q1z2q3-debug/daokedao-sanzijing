@@ -16,6 +16,7 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import marks_v11 as MK  # 一处亮：浅赭底 mark 标注表
 import kid_plain  # 少儿页白话化（v3.13）
+import style_v328  # 成书体例统一（v3.28）
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -191,10 +192,11 @@ def adult_page(d, folio):
   <div class="folio" style="color:#B4A88F">— {folio} —</div>
 </div>
 """
-    import chain_trim, echo_near
+    import chain_trim, echo_near, chain_head
     html = chain_trim.apply(html)
+    html = chain_head.apply(html, d['n'])
     html = echo_near.apply(html, d["n"])
-    return west_v33.apply(body_v33.apply(html), d["n"])
+    return style_v328.tidy(west_v33.apply(body_v33.apply(html), d["n"]))
 
 
 COVER = """<div class="page cover">
