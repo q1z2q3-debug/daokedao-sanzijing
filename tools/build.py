@@ -169,10 +169,10 @@ def kid_page(d, folio):
 
 
 def adult_page(d, folio):
-    import body_v33, west_v33
+    import body_v33, west_v33, hygiene
     secs = []
     for (num, paras) in d['adult']:
-        body = ''.join('    <p>%s</p>\n' % p for p in paras)
+        body = ''.join('    <p>%s</p>\n' % p for p in hygiene.clean_list(paras))
         secs.append('  <section class="sect"><span class="num">%s</span>\n'
                     '    <div class="secbody">\n%s    </div></section>\n' % (num, body))
     doubts = ''.join('    <p>%s</p>\n' % x for x in d['doubt'])
