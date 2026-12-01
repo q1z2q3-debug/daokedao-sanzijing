@@ -177,7 +177,8 @@ def adult_page(d, folio):
         body = ''.join('    <p>%s</p>\n' % p for p in hygiene.clean_list(paras))
         secs.append('  <section class="sect"><span class="num">%s</span>\n'
                     '    <div class="secbody">\n%s    </div></section>\n' % (num, body))
-    doubts = ''.join('    <p>%s</p>\n' % x for x in d['doubt'])
+    _doubts = __import__('doubt_v318').apply(d['n'], d['doubt'])
+    doubts = ''.join('    <p>%s</p>\n' % x for x in _doubts)
     doubt_block = ('  <div class="doubt">\n    <div class="t">存 疑 · 留 待 深 究</div>\n%s  </div>\n\n'
                    % doubts) if d['doubt'] else ''
     html = f"""<div class="adult">
