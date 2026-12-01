@@ -18,15 +18,21 @@ def chunks():
     marks = [m.start() for m in re.finditer(r'<div class="lesson-no">', h)]
     out = []
     for i in range(min(5, len(marks))):
-        a = marks[i]
+        a = h.rfind('<div class="page', 0, marks[i])
         b = marks[i + 1] if i + 1 < len(marks) else h.rindex('</body>')
-        out.append(h[a:b].rstrip())
+        nxt = h.rfind('<div class="page', 0, b) if i + 1 < len(marks) else b
+        out.append(h[a:nxt].rstrip())
     return h, out
 
 
 def standalone(book_html, block, no, name):
     head = book_html[:book_html.index('<body')]
     head = re.sub(r'<title>.*?</title>', '<title>三字经·第%s课 %s（201 制）</title>' % (no, name), head, count=1)
+    # 单页壳：只把纸宽收回到 820（正文、田字格、读序、框线参数一概不动）
+    shell = ('<style>/* first5 单页壳：纸宽 820（SPEC v1.1 §一） */\n'
+             '.book{max-width:820px;padding:0;margin:0 auto}\n'
+             '.page{box-sizing:border-box;margin:0 auto 34px}\n</style>\n')
+    head = head.replace('</head>', shell + '</head>', 1)
     body = '<body>\n<div class="book">\n' + block + '\n</div>\n</body>\n</html>\n'
     return head + body
 
