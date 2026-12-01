@@ -15,6 +15,7 @@ import re
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import marks_v11 as MK  # 一处亮：浅赭底 mark 标注表
+import kid_plain  # 少儿页白话化（v3.13）
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -169,7 +170,7 @@ def kid_page(d, folio):
 
 
 def adult_page(d, folio):
-    import body_v33, west_v33, hygiene
+    import body_v33, kid_plain, west_v33, hygiene
     secs = []
     for (num, paras) in d['adult']:
         body = ''.join('    <p>%s</p>\n' % p for p in hygiene.clean_list(paras))
@@ -206,7 +207,7 @@ def main(lessons):
     new_pages = []
     for i, d in enumerate(lessons):
         folio = 2 * (int(d['n']) )  # 少儿页
-        kid = mark_page(kid_page(d, folio), d, 'kid')
+        kid = mark_page(kid_plain.apply(kid_page(d, folio)), d, 'kid')
         adult = mark_page(adult_page(d, folio + 1), d, 'adult')
         new_pages.append(kid + adult)
 
