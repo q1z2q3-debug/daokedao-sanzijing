@@ -51,17 +51,14 @@ def _norm(s):
     return re.sub(r'[，。、；：\s]', '', s or '')
 
 
-def apply(html, n):
-    n = int(n)
-    vm = _vmap()
-    near = {}
-    for k in (n, n - 1, n - 2, n - 3):
-        v = vm.get(k)
-        if v:
-            near[_norm(v)] = n - k
-    ms = list(_P_ECHO.finditer(html))
+_SEC = re.compile(r'(<section class="sect">.*?</section>)', re.S)
+_YY = re.compile(r'<p>余义：.*?</p>', re.S)
+
+
+def _one(seg, near):
+    ms = list(_P_ECHO.finditer(seg))
     if not ms:
-        return html
+        return seg
     keep, best = None, None
     for m in ms:
         dist = near.get(_norm(m.group(1)))
@@ -79,15 +76,41 @@ def apply(html, n):
     pieces, pos = [], 0
     for m in ms:
         if m is keep:
-            pieces.append(html[pos:m.end()])
+            pieces.append(seg[pos:m.end()])
             pos = m.end()
             continue
-        pieces.append(html[pos:m.start()])
+        pieces.append(seg[pos:m.start()])
         if m is first_merge and merged:
             pieces.append('<p>余义：' + '；'.join(merged) + '。</p>')
         pos = m.end()
-    pieces.append(html[pos:])
+    pieces.append(seg[pos:])
     return ''.join(pieces)
+
+
+def apply(html, n):
+    n = int(n)
+    vm = _vmap()
+    near = {}
+    for k in (n, n - 1, n - 2, n - 3):
+        v = vm.get(k)
+        if v:
+            near[_norm(v)] = n - k
+    if not _P_ECHO.search(html):
+        return html
+    parts = _SEC.split(html)
+    out = []
+    seen = set()
+    for part in parts:
+        if part.startswith('<section class="sect">'):
+            part = _one(part, near)
+            for m in _YY.finditer(part):
+                key = _norm(re.sub('<[^>]+>', '', m.group(0)))
+                if key in seen:
+                    part = part[:m.start()] + part[m.end():]
+                else:
+                    seen.add(key)
+        out.append(part)
+    return ''.join(out)
 
 
 def audit(html):
