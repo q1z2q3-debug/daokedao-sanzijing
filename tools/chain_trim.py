@@ -22,11 +22,13 @@ def _trim(m):
     if len(parts) < 7:
         return m.group(0)
     tail = ' → '.join(parts[-4:])
-    new = ('接前文次第（只续最近四句，全链见第 1 课总表）：' + tail)
-    lead = '次第链条继续延伸：'
-    new = new if lead not in body else new
+    new = '次第只续最近四句（全链见第 1 课总表）：' + tail
     return '<p>' + new + '</p>'
 
 
+LEAD = re.compile(r'<p\b[^>]*>\s*次第链条继续延伸[:：]?\s*</p>', re.S)
+
+
 def apply(html):
+    html = LEAD.sub('', html)
     return _P.sub(_trim, html)
