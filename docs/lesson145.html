@@ -259,12 +259,16 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
    注意：本节块与高亮需结构配合（.sec 包裹、mark 包关键词），见 SPEC 第七、六节 */
 
 /* 纸与版心 */
-.book{max-width:860px;padding:30px 20px 64px}
+.book{max-width:820px;padding:30px 0 64px;margin:0 auto}
+/* 前式（封面、目录、导读）宽度仍为 780，居中后左右留白与旧版一致 */
+.book>.page.cover,.book>.page.toc,.book>.page.toc2,.book>.page.frontis,.book>.page.guide{
+  width:780px;max-width:100%;margin-left:auto;margin-right:auto}
+/* 正文页（第 1 课至末课）一律纸宽 820、横向居中，桌面宽屏不再拉伸 */
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
   background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
   padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
   box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
-  margin:0 0 34px}
+  max-width:820px;margin:0 auto 34px}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
   border:1px solid rgba(162,80,59,.18);pointer-events:none}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
@@ -488,7 +492,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <section class="sect"><span class="num">二</span>
     <div class="secbody">
     <p><b class="sec">命题考辨</b></p>
-    <p>四朝一百三十四年（1662—1796，若计至嘉庆末则更久），人口自不足一亿增至三亿余，疆域极于四至，是为「盛世」。然其代价亦显著：文字狱自康熙至乾隆百餘案，士人噤声；闭关之策限于广州一口，与外部世界渐隔；吏治之腐自乾隆中后期而炽，和珅一案即其显证。</p>
+    <p>四朝一百三十四年（1662—1796，若计至嘉庆末则更久），人口自不足一亿增至三亿余，疆域极于四至，是为「盛世」。然其代价亦显著：文字狱自康熙至乾隆百余案，各家统计不一，士人噤声；闭关之策限于广州一口，与外部世界渐隔；吏治之腐自乾隆中后期而炽，和珅一案即其显证。</p>
     <p>「治绩夸」三字，本书作者下笔有分寸：不曰「至治」，曰「夸」，已留余地。读者不可略过此字。</p>
     <p><b>般若范式互参</b></p>
     <p>盛世是因缘假名：人口、气候、白银流入、美洲作物传入，皆其缘。缘具则盛，缘散则衰；执盛世为「治道之极」，则不知缘。</p>

@@ -258,12 +258,16 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
    注意：本节块与高亮需结构配合（.sec 包裹、mark 包关键词），见 SPEC 第七、六节 */
 
 /* 纸与版心 */
-.book{max-width:860px;padding:30px 20px 64px}
+.book{max-width:820px;padding:30px 0 64px;margin:0 auto}
+/* 前式（封面、目录、导读）宽度仍为 780，居中后左右留白与旧版一致 */
+.book>.page.cover,.book>.page.toc,.book>.page.toc2,.book>.page.frontis,.book>.page.guide{
+  width:780px;max-width:100%;margin-left:auto;margin-right:auto}
+/* 正文页（第 1 课至末课）一律纸宽 820、横向居中，桌面宽屏不再拉伸 */
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
   background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
   padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
   box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
-  margin:0 0 34px}
+  max-width:820px;margin:0 auto 34px}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
   border:1px solid rgba(162,80,59,.18);pointer-events:none}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
@@ -380,7 +384,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   </div>
   <div class="cv-sub">一句一故事　一图一世界</div>
   <div class="cv-rule"></div>
-  <div class="cv-base"><span class="kv"><b>底本</b>　通行增补本</span><span class="kv"><b>体例</b>　二百零一课，一课两页</span><span class="kv"><b>读者</b>　亲子共读 4–9 岁</span><span class="kv">v4.23　·　二〇二六年十二月</span></div>
+  <div class="cv-base"><span class="kv"><b>底本</b>　通行增补本</span><span class="kv"><b>体例</b>　二百零一课，一课两页</span><span class="kv"><b>读者</b>　亲子共读 4–9 岁</span><span class="kv">v4.24　·　二〇二六年十二月</span></div>
 </div>
 <div class="page frontis" id="frontis">
   <div class="fr-series">润 泽 说 　道 可 道 · 少 儿 启 蒙 国 学</div>
@@ -388,7 +392,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <div class="fr-sub">一句一故事　一图一世界</div>
   <div class="fr-rule"></div>
   <div class="fr-author">润 泽　著</div>
-  <div class="fr-meta"><span><b>底本</b>　通行增补本，补十八、复三、并二、删一，<br class="mb">成二百零一课</span><span><b>体例</b>　一课两页：少儿读本（田字格 · 共读）／<br class="mb">成人研学（考辨 · 存疑）</span><span><b>参证</b>　三才五蕴太极空杯模型 · 金刚般若范式 ·<br class="mb">老庄与历代注疏</span><span><b>版本</b>　v4.23　·　二〇二六年十二月</span></div>
+  <div class="fr-meta"><span><b>底本</b>　通行增补本，补十八、复三、并二、删一，<br class="mb">成二百零一课</span><span><b>体例</b>　一课两页：少儿读本（田字格 · 共读）／<br class="mb">成人研学（考辨 · 存疑）</span><span><b>参证</b>　三才五蕴太极空杯模型 · 金刚般若范式 ·<br class="mb">老庄与历代注疏</span><span><b>版本</b>　v4.24　·　二〇二六年十二月</span></div>
   <div class="fr-seal">蒙</div>
 </div>
 <div class="page toc" id="toc">
@@ -835,11 +839,11 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <div class="quote">故“人之初，性本善”不是“婴儿天生会行善”，而是：<mark>唯有人，天生带着长出自觉利他之善的禀赋</mark>。</div>
 
   </div></section><section class="sect"><span class="num">二 · 四大天赋：这句经文的现代读法</span><div class="secbody">
-  <p>若把这句经文拆成人心可验证的四重能力，恰好对应四种天赋，且它们有明确的发育次序——这正是“潜能”二字最实在的证据。</p>
+  <p>“良知者，本心道德感应之通称；四端各就一端说。”若把这句经文拆成人心可验证的四重能力，恰好对应四种天赋，且它们有明确的发育次序——这正是“潜能”二字最实在的证据。</p>
   <table>
     <thead><tr><th style="width:16%">天赋</th><th style="width:26%">经典对应</th><th style="width:30%">发育节点</th><th style="width:28%">在句中的位置</th></tr></thead>
     <tbody>
-      <tr><td class="k" data-sub="良知">良知</td><td>孟子四端之恻隐；舍勒“先于判断的道德感”</td><td>新生儿即可观察原始情绪共情；先于语言与推理</td><td>善之“端”，本句的主词</td></tr>
+      <tr><td class="k" data-sub="良知">良知</td><td>孟子四端之恻隐；舍勒“先于判断的道德感”。此处就恻隐一端说。</td><td>新生儿即可观察原始情绪共情；先于语言与推理</td><td>善之“端”，本句的主词</td></tr>
       <tr><td class="k" data-sub="自我意识">自我意识</td><td>孟子“人禽之辨”；黑格尔自我意识需他者承认</td><td>镜像自我约 2–3 岁成型</td><td>划出“我／他”的边界，善才成为可选择的事</td></tr>
       <tr><td class="k" data-sub="想象力">想象力</td><td>孟子“推恩”；现象学“共情需想象代入”</td><td>心理理论 3–5 岁逐步成熟</td><td>把“他的疼”搬进“我的心里”，善由此及远</td></tr>
       <tr><td class="k" data-sub="独立意志">独立意志</td><td>康德：意志可自律于道德法则；儒家“为仁由己”</td><td>与前三者协同后逐步成立</td><td>善从“会发生”变为“我选择”，责任在此</td></tr>
@@ -2392,7 +2396,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <div class="secbody">
     <p><b class="sec">中西对照</b></p>
 
-    <p><b>孟子</b>：「是非之心，智之端也。」是非本有，需学思护持显发，与「不学不知义」同内核。</p>
+    <p><b>孟子</b>：「是非之心，智之端也。」是非本有，需学思护持显发，与「不学不知义」同内核。此处就是非一端说。</p>
     <p><b>亚里士多德</b>：德性非天生，在持续实践与省察中养成；德性即习惯的稳定化。</p>
     <p><b>认知心理学</b>：直觉判断易受偏见裹挟；学习反思，是建立二阶觉察，校正本能好恶。</p>
         <p>柏拉图《理想国》卷七：教育非注水入器，是转目向光。此说与「不知义」互为表里。</p>
@@ -6774,7 +6778,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <div class="secbody">
     <p><b class="sec">字义与句读</b></p>
 
-    <p>良，《说文》：善也。不是显贵，是守正、尽职、厚道。</p>
+    <p>良，本义善也（《说文》：善也）；良知之良，取本然义，参第一课。不是显贵，是守正、尽职、厚道。</p>
     <p>全句释义：士农工商四类分工，本是社会相生之结构；身处其中，安业守诚、尽其本分，皆为国之良善根基。承接上文分工之说，确立价值判断的内核标准。</p>
     </div></section>
   <section class="sect"><span class="num">二</span>
@@ -11725,7 +11729,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p>《庄子》同样好辩，而意在泯是非；孟子之辩，意在立仁义之大本。</p>
     <p>串联前文：自天地人伦立本心；建立治学次第；入四书，先读《论语》应机善言；继而转入《孟子》七篇，系统推明性善仁义，把孔门心法由提点转为体系阐发。蒙学治学次第，由识字训诂、立初学次序，升阶四书；从《论语》应机善言，到《孟子》性善辩说，至此总括宗旨——全部研读，最终都是为了明道德、行仁义。</p>
     <p>《庄子》：仁义，先王之蘧庐也，止可以一宿而不可久处。是勘破仁义名相，回归大道。</p>    <p>卢梭《论人类不平等的起源》：人性本善，社会使之坏。这是西方最接近「性善」的一次主张，但善在自然状态，不在本体。</p>
-    <p>洛克《教育漫话》「白板」说：人心初如白纸，善恶皆由经验写入。与孟子正相反，可为反证。</p>
+    <p>洛克《人类理解论》「白板」说：人心初如白纸，善恶皆由经验写入。与孟子正相反，可为反证。</p>
     <p>信广来（Kwong-loi Shun）《孟子与早期中国思想》：以分析哲学重构孟子的人性论，说明「性善」是可辩护的道德心理学主张。</p>
 
     </div></section>
@@ -11733,9 +11737,10 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <div class="secbody">
     <p><b class="sec">与前后课的张力</b></p>
     <p>次第链条：……→ 群弟子，记善言 → 孟子者，七篇止 → 讲道德，说仁义</p>
-    <p>余义：《孟子》把仁义内在、性善之义铺展开来；学四书，就是明道德仁义之义；借七篇义理，雕琢习气，扩充善端；以道德仁义打磨心念习气；专一在性善本心，不在言辞辩论上向外求胜。专一在本心仁义，不向外追逐文辞辩说。</p>
+    <p>余义：《孟子》把仁义内在、性善之义铺展开来；学四书，就是明道德仁义之义；借七篇义理，雕琢习气，扩充善端；以道德仁义打磨心念习气；专一在性善本心，不在言辞辩论上向外求胜。</p>
     
     
+    <p>另有一义，呼应“教之道，贵以专”：专一在本心仁义，不向外追逐文辞辩说。</p>
     </div></section>
   <section class="sect"><span class="num">五</span>
     <div class="secbody">
@@ -12609,7 +12614,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <div class="t">存 疑 · 留 待 深 究</div>
     <p>一、郑玄《易赞》《易论》云「夏曰连山，殷曰归藏」，而《汉书·艺文志》不载其书，可查《隋书·经籍志》与《玉函山房辑佚书》所辑。</p>
     <p>二、王家台秦简《归藏》（1993 年出土）与传世辑本对勘，能否决「归藏出后人伪作」之疑？参王明钦《王家台秦墓竹简概述》。</p>
-    <p>三、「乾坤并建」由王夫之《周易外传》首发，与《易传》「乾元统天」如何并置，可查其书卷一与《周易内传》。</p>
+    <p>三、「乾坤并建」之义，王夫之《周易外传》系统发挥，与《易传》「乾元统天」如何并置，可查其书卷一与《周易内传》。</p>
   </div>
 
 
@@ -16913,7 +16918,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <div class="secbody">
     <p><b class="sec">字义与句读</b></p>
     <p>至：传到。孝平：汉平帝刘衎，谥孝平。王莽：元城人，王氏外戚，后建新朝。篡：贱取贵、下取上，夺取君位。</p>
-    <p>全句释义：汉家传至孝平帝时，皇权旁落，王莽夺取刘氏天下，西汉由此终结；事在公元八年。</p>
+    <p>全句释义：汉家传至孝平帝时，皇权旁落，王莽夺取刘氏天下，西汉由此终结；事在公元八年（汉初始元年）。</p>
     </div></section>
   <section class="sect"><span class="num">二</span>
     <div class="secbody">
@@ -20203,7 +20208,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p>《庄子》：天地无隅。心量之广，非舆图所能量。</p>
     <p>串联前文：一统初成，随即以版图之广见称，是阳势最盛之时。</p>    <p>吉本《罗马帝国衰亡史》：疆域之广，须以「可治理」为限，过广则边费吞税。</p>
     <p>芬纳《政府史》：帝国之广，靠驿站、驻军、行省三件维持，缺一则广即成虚。</p>
-    <p>艾森斯塔特《帝国的政治体系》：面积与寿命常成反比，除非行政技术同步升级。元之广，行政未及，故九十而废。</p>
+    <p>艾森斯塔特《帝国的政治体系》：面积与寿命常成反比，除非行政技术同步升级。元之广，行政未及，故九十而废（元自至元八年至洪武元年，九十举其成数）。</p>
 
     </div></section>
   <section class="sect"><span class="num">四</span>
@@ -21747,7 +21752,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <section class="sect"><span class="num">二</span>
     <div class="secbody">
     <p><b class="sec">命题考辨</b></p>
-    <p>四朝一百三十四年（1662—1796，若计至嘉庆末则更久），人口自不足一亿增至三亿余，疆域极于四至，是为「盛世」。然其代价亦显著：文字狱自康熙至乾隆百餘案，士人噤声；闭关之策限于广州一口，与外部世界渐隔；吏治之腐自乾隆中后期而炽，和珅一案即其显证。</p>
+    <p>四朝一百三十四年（1662—1796，若计至嘉庆末则更久），人口自不足一亿增至三亿余，疆域极于四至，是为「盛世」。然其代价亦显著：文字狱自康熙至乾隆百余案，各家统计不一，士人噤声；闭关之策限于广州一口，与外部世界渐隔；吏治之腐自乾隆中后期而炽，和珅一案即其显证。</p>
     <p>「治绩夸」三字，本书作者下笔有分寸：不曰「至治」，曰「夸」，已留余地。读者不可略过此字。</p>
     <p><b>般若范式互参</b></p>
     <p>盛世是因缘假名：人口、气候、白银流入、美洲作物传入，皆其缘。缘具则盛，缘散则衰；执盛世为「治道之极」，则不知缘。</p>
@@ -23536,7 +23541,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
 
   <div class="kid">
     <p class="lead">昔仲尼，师项橐：承接上一课「朝于斯，夕于斯」，功夫之法说完，转入实例。</p>
-    <p>昔，从前；仲尼，孔子字；师，以之为师；项橐，鲁国七岁童子，相传以童慧难倒孔子，孔子从而问学。</p>
+    <p>昔，从前；仲尼，孔子字；师，以之为师；项橐，七岁童子，相传以童慧难倒孔子，孔子从而问学。</p>
     <p>至圣尚且向七岁小儿请教，可见学无长幼、能者为师。</p>
     <p>孔子虚己下问为阴，童子一语破的为阳；一虚一明，教学互成。</p>
     <p>对比：朝于斯，夕于斯 / 昔仲尼，师项橐</p>
@@ -23617,7 +23622,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <section class="sect"><span class="num">一</span>
     <div class="secbody">
     <p><b class="sec">字义与句读</b></p>
-    <p>昔：从前。仲尼：孔子，字仲尼。师：动词，以之为师。项橐：鲁国童子，传说七岁而慧，曾难孔子。</p>
+    <p>昔：从前。仲尼：孔子，字仲尼。师：动词，以之为师。项橐：童子，传说七岁而慧，曾难孔子。</p>
     <p>全句释义：从前孔子曾以七岁童子项橐为师，向他问学。</p>
     </div></section>
   <section class="sect"><span class="num">二</span>
@@ -26115,7 +26120,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <section class="sect"><span class="num">一</span>
     <div class="secbody">
     <p><b class="sec">字义与句读</b></p>
-    <p>若：比如、譬如。梁灏：相传宋人，八十二岁登第；旧说多以为传闻，或附会其子、孙之事。八十二：言其年高。</p>
+    <p>若：比如、譬如。梁灏：相传宋人，八十二岁登第；旧说多以为传闻，或附会其子、孙之事。八十二：言其年高。八十二岁登第，出笔记传说，《容斋四笔》已辨其妄；《宋史》本传卒年四十二。</p>
     <p>全句释义：像梁灏那样，八十二岁才登第。</p>
     </div></section>
   <section class="sect"><span class="num">二</span>
@@ -26124,7 +26129,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p><b>表层因缘</b></p>
     <p>此句与「苏老泉，二十七」成对：一壮一老，一晚一更晚，构成「迟学」的两极，托住「尔小生，宜早思」的劝告。</p>
     <p><b>深层因缘</b></p>
-    <p>梁灏事在宋人笔记中屡见，然《宋史》无徵，学界多疑其为传说。蒙学取之，本不在考史，而在立「极值」：以最极端之年岁，破「来不及」之执。此即「寓言」之用。</p>
+    <p>梁灏事在宋人笔记中屡见，而《宋史》本传不载八十二岁登第之事，学界多疑其为传说。蒙学取之，本不在考史，而在立「极值」：以最极端之年岁，破「来不及」之执。此即「寓言」之用。</p>
     <p><b>现代对照认知</b></p>
     <p>把传说当史实，会误导；把传说全弃，亦失其用。正确的用法是「标注性质」：说清这是故事，再说它想说什么。孩子由此学到两层：一层志气，一层辨伪。</p>
     <p><b>般若范式互参</b></p>
@@ -26472,7 +26477,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <div class="doubt">
     <div class="t">存 疑 · 留 待 深 究</div>
     <p>一、梁灏年高登第而众称异之说，仅存《遁斋闲览》笔记传说，正史无徵，可核《宋史》本传。</p>
-    <p>二、史传记年少见称之例，可对校《史记·樗里子甘茂列传》附甘罗十二岁称奇事。</p>
+    <p>二、史传平行例：年少见称可对校《史记·樗里子甘茂列传》附甘罗十二岁事；「称奇」为本稿概括，非列传原文用词。</p>
     <p>三、新进士朝谢拜甲、榜下称状元之仪，可查《宋史·选举志》选举二。</p>
   </div>
 
@@ -26611,7 +26616,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p>《道德经》：知止不殆。立志亦须知止：知何者不为，志乃清。</p>
     <p>《庄子》：鹏之徙于南冥也，水击三千里。志大者，其举亦大。</p>
     <p>串联前文：由「思」到「立」，由「想」到「定」；两劝相续，少年之学有骨。</p>    <p>塞内加《致卢基里乌斯书信》：先定「要成为什么」，再定「今天做什么」。</p>
-    <p>Locke 与 Latham〈目标设定与任务激励理论〉（2002，《American Psychologist》）：目标须具体、可测、有期限，否则只是愿望。</p>
+    <p>洛克与莱瑟姆〈目标设定与任务激励理论〉（2002，《American Psychologist》）：目标须具体、可测、有期限，否则只是愿望。</p>
     <p>德韦克《思维模式》：立志之要，不在高，在「可持续」。高而不可续者，三月即弃。</p>
 
     </div></section>
@@ -29416,7 +29421,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p>联动三才五蕴太极空杯模型：能行之心是杯中之空，空则能受用；年岁与职分是器相，器有早晚。器早而空未备，则溢；空备而器未至，则隐。</p>
     <p>余义：一日之学，其数一；十年之学，其数千；数积而后能行。</p>
     <p>延伸义理：</p>
-    <p>《金刚经》：如人入暗，则无所见。<mark>学而不行，如持灯不入暗处</mark>。</p>
+    <p>《金刚经》：如人入暗，则无所见（原说住法布施）。借以言学：<mark>学而不行，如持灯不入暗处</mark>。</p>
     <p>《道德经》：为学日益，为道日损。学是益，行是损；益损相成。</p>
     </div></section>
   <section class="sect"><span class="num">三</span>
@@ -30302,7 +30307,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     </div>
     <div class="card">
       <div class="ch2">正 解<span>其 三</span></div>
-      <p>节制的玩能复力，废玩的学难持久</p>
+      <p>节制的玩能恢复精力，废玩的学难持久</p>
     </div>
   </div>
 
@@ -30344,7 +30349,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p><b>深层因缘</b></p>
     <p>「功」与「益」二字，皆是「增」义：功是向外之增，益是向内之增。故「勤有功」非以时间计，以「有无所增」计；「戏无益」非禁嬉游，是戒「嬉而无增」。</p>
     <p><b>现代对照认知</b></p>
-    <p>今日的「戏」形态更多：短视频、游戏、刷屏。其害不在「玩」，在「无增而耗」，且耗去复力之时。此句今日读来，比古时更切。</p>
+    <p>今日的「戏」形态更多：短视频、游戏、刷屏。其害不在「玩」，在「无增而耗」，且耗去复元之力（即恢复之力）之时。此句今日读来，比古时更切。</p>
     <p><b>般若范式互参</b></p>
     <p>勤、戏、功、益，皆是因缘假名。</p>
     <p>联动三才五蕴太极空杯模型：专注之心是杯中之空，空则能受；勤与戏是器相，器有久暂。器久而空散，则勤无功。</p>

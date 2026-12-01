@@ -259,12 +259,16 @@ figure.ph .phbox .f{font-family:"Noto Serif SC",serif;font-size:15px;color:#8C7F
    注意：本节块与高亮需结构配合（.sec 包裹、mark 包关键词），见 SPEC 第七、六节 */
 
 /* 纸与版心 */
-.book{max-width:860px;padding:30px 20px 64px}
+.book{max-width:820px;padding:30px 0 64px;margin:0 auto}
+/* 前式（封面、目录、导读）宽度仍为 780，居中后左右留白与旧版一致 */
+.book>.page.cover,.book>.page.toc,.book>.page.toc2,.book>.page.frontis,.book>.page.guide{
+  width:780px;max-width:100%;margin-left:auto;margin-right:auto}
+/* 正文页（第 1 课至末课）一律纸宽 820、横向居中，桌面宽屏不再拉伸 */
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide),.adult{
   background:linear-gradient(180deg,#FCF8EF 0%,#FAF6EC 42%,#F7F1E4 100%);
   padding:116px 104px 132px;border:1px solid #E2D6BD;position:relative;
   box-shadow:0 1px 2px rgba(60,45,30,.05),0 20px 52px rgba(60,45,30,.10);
-  margin:0 0 34px}
+  max-width:820px;margin:0 auto 34px}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::after,.adult::after{content:"";position:absolute;inset:36px;
   border:1px solid rgba(162,80,59,.18);pointer-events:none}
 .page:not(.cover):not(.toc):not(.toc2):not(.frontis):not(.guide)::before,.adult::before{content:"";position:absolute;inset:46px;
@@ -474,7 +478,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
   <section class="sect"><span class="num">一</span>
     <div class="secbody">
     <p><b class="sec">字义与句读</b></p>
-    <p>若：比如、譬如。梁灏：相传宋人，八十二岁登第；旧说多以为传闻，或附会其子、孙之事。八十二：言其年高。</p>
+    <p>若：比如、譬如。梁灏：相传宋人，八十二岁登第；旧说多以为传闻，或附会其子、孙之事。八十二：言其年高。八十二岁登第，出笔记传说，《容斋四笔》已辨其妄；《宋史》本传卒年四十二。</p>
     <p>全句释义：像梁灏那样，八十二岁才登第。</p>
     </div></section>
   <section class="sect"><span class="num">二</span>
@@ -483,7 +487,7 @@ figcaption{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#8E806A;
     <p><b>表层因缘</b></p>
     <p>此句与「苏老泉，二十七」成对：一壮一老，一晚一更晚，构成「迟学」的两极，托住「尔小生，宜早思」的劝告。</p>
     <p><b>深层因缘</b></p>
-    <p>梁灏事在宋人笔记中屡见，然《宋史》无徵，学界多疑其为传说。蒙学取之，本不在考史，而在立「极值」：以最极端之年岁，破「来不及」之执。此即「寓言」之用。</p>
+    <p>梁灏事在宋人笔记中屡见，而《宋史》本传不载八十二岁登第之事，学界多疑其为传说。蒙学取之，本不在考史，而在立「极值」：以最极端之年岁，破「来不及」之执。此即「寓言」之用。</p>
     <p><b>现代对照认知</b></p>
     <p>把传说当史实，会误导；把传说全弃，亦失其用。正确的用法是「标注性质」：说清这是故事，再说它想说什么。孩子由此学到两层：一层志气，一层辨伪。</p>
     <p><b>般若范式互参</b></p>
