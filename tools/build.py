@@ -189,7 +189,8 @@ def adult_page(d, folio):
   <div class="folio" style="color:#B4A88F">— {folio} —</div>
 </div>
 """
-    return west_v33.apply(body_v33.apply(html), d["n"])
+    import chain_trim
+    return west_v33.apply(body_v33.apply(chain_trim.apply(html)), d["n"])
 
 
 COVER = """<div class="page cover">
