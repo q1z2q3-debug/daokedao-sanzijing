@@ -112,8 +112,9 @@ def kid_page(d, folio):
         '    <div class="card">\n      <div class="ch2">%s<span>%s</span></div>\n      <p>%s</p>\n    </div>\n'
         % (c[0], c[1], c[2]) for c in d['cards'])
     takes = ''.join('      <li>%s</li>\n' % t for t in d['takeaways'])
+    _tips = __import__('tips_trim').apply_tips(d['tips'])
     tips = ''.join('    <p%s>%s</p>\n' % (' style="margin-top:%s"' % s if s else '', t)
-                   for (s, t) in d['tips'])
+                   for (s, t) in _tips)
     note2 = ''
     if d.get('note2'):
         note2 = ('\n    <div class="note" style="font-size:12.5px;color:#6B6157">%s</div>'
