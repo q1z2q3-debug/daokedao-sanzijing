@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
 import toc_plan as T
+import style_v328
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
@@ -620,7 +621,7 @@ def render_pages(lessons):
     pages = {}
     for d in lessons:
         folio = 2 * int(d['n'])
-        pages[d['n']] = (B.mark_page(B.kid_plain.apply(B.kid_page(d, folio)), d, 'kid')
+        pages[d['n']] = (B.mark_page(style_v328.tidy(B.kid_plain.apply(B.kid_page(d, folio))), d, 'kid')
                          + B.mark_page(B.adult_page(d, folio + 1), d, 'adult'))
     return pages
 
@@ -691,7 +692,7 @@ def main():
             p = os.path.join(DOCS, 'lesson%02d.html' % int(d['n']))
             title, seo = seo_lesson(d)
             page = (B.head(title, d['fav'], css)
-                    + B.mark_page(B.kid_plain.apply(B.kid_page(d, 2 * int(d['n']))), d, 'kid') + '\n'
+                    + B.mark_page(style_v328.tidy(B.kid_plain.apply(B.kid_page(d, 2 * int(d['n'])))), d, 'kid') + '\n'
                     + B.mark_page(B.adult_page(d, 2 * int(d['n']) + 1), d, 'adult') + B.TAIL)
             page = apply_seo(page, title, seo)
             page = page.replace(B.TAIL, '\n</div>\n\n' + nav_lesson(lessons, lessons.index(d), n + 5)
