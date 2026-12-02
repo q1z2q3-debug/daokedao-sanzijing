@@ -14,9 +14,12 @@ import copy
 import glob
 import hashlib
 import importlib
+import io
 import os
 import re
 import sys
+
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
@@ -590,9 +593,10 @@ ASSET_DIR = os.path.join(DOCS, 'assets')
 
 
 def externalize(html, prefix='assets/'):
-    """把 base64 图落成 docs/assets/ 的共用 jpg，正文改相对路径。
+    """把 base64 图落成 docs/assets/ 的共用 WebP，正文改相对路径。
 
-    文件名取内容哈希，同一张图在不同课页、合册、单课页只存一份。
+    文件名取内容哈希，同一张图在不同课页、合册、单课页只存一份；
+    保持原像素尺寸，quality=82、method=6。
     """
     os.makedirs(ASSET_DIR, exist_ok=True)
     used = set()
@@ -603,11 +607,11 @@ def externalize(html, prefix='assets/'):
     def rep(m):
         data = m.group(1)
         raw = base64.b64decode(data)
-        name = 'p%s.jpg' % hashlib.md5(raw).hexdigest()[:12]
+        name = 'p%s.webp' % hashlib.md5(raw).hexdigest()[:12]
         path = os.path.join(ASSET_DIR, name)
         if not os.path.exists(path):
-            with open(path, 'wb') as f:
-                f.write(raw)
+            im = Image.open(io.BytesIO(raw)).convert('RGB')
+            im.save(path, 'WEBP', quality=82, method=6)
         used.add(name)
         return 'src="%s%s"' % (prefix, name)
 
@@ -617,7 +621,7 @@ def externalize(html, prefix='assets/'):
 
 def prune_assets(used):
     for name in os.listdir(ASSET_DIR):
-        if name.endswith('.jpg') and name not in used:
+        if name.endswith('.webp') and name not in used:
             os.remove(os.path.join(ASSET_DIR, name))
 
 

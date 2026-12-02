@@ -49,7 +49,7 @@ def main():
     os.makedirs(OUTDIR, exist_ok=True)
     s, css, _ = load_book()
 
-    # ---- 图片：assets/p*.jpg → 900px WebP data URI（同一图复用缓存）
+    # ---- 图片：assets/p*.webp → 900px WebP data URI（同一图复用缓存）
     cache = {}
 
     def repl(m):
@@ -70,7 +70,7 @@ def main():
         pg = page_of(s, 'k%d' % n)
         if not pg:
             raise SystemExit('缺页 k%d' % n)
-        pg = re.sub(r'src="(assets/p[0-9a-f]+\.jpg)"', repl, pg)
+        pg = re.sub(r'src="(assets/p[0-9a-f]+\.webp)"', repl, pg)
         no = re.search(r'<div class="lesson-no">([^<]*)</div>', pg)
         h1 = re.search(r'<h1>[\s\S]*?</h1>', pg)
         title = re.sub(r'<[^>]+>', '', h1.group(0))[4:-5] if h1 else ''

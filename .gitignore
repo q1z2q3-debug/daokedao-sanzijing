@@ -22,3 +22,7 @@ docs/dl/*.apk
 *.tar
 *.tar.gz
 backups/
+
+# P2 历史清理：单文件轻量版等大件构建产物不进工作树（仓库外冷存）
+*（单文件·轻量）.html
+app/assets/app.html
