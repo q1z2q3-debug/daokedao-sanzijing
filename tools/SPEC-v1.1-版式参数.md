@@ -249,3 +249,11 @@ mark{
 三、年份与卷次只写经外部来源核过的；凡记得而不保者，宁删年份，不得以「约」「据传」充精确。
 四、`UPGRADE`（89 条）为丙栏主源；`CITE` 表降为兜底，只对未被 `UPGRADE` 覆盖的具名条目生效，二者不得同时追加，渲染后须机检「条目内书名数 ≤2」。
 五、机检正则：`《[^》]{2,60}》|〈[^〉]{3,80}〉`，全册丙栏命中须 100%。
+
+## 八·资产规程（P1 止血，2026-12-02）
+
+一、**安装包只走 GitHub Release**：仓内（含 `docs/dl/`、`apk/versions/`）不再提交 `.apk`；`docs/dl/` 只保留 `install-*.txt` 安装说明与 `SHA256SUMS.txt` 校验清单。所有安卓安装包统一以 Release 资产形式发布，页面直链指向 `https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>`。
+
+二、**图片一律 WebP**：新图不得以 JPG/PNG 入库；入书图统一转 WebP 后置入 `assets/`，二进制图像在 `.gitattributes` 中标记 `binary`，不参与文本行尾转换与文本 diff。
+
+三、**单文件 HTML 与 APK 内不得内嵌 base64 大图**：图走外置资源（`assets/` 或 Release/归档仓），不得以 base64 data URI 把大图塞进单文件 HTML 或安装包；确需内嵌的仅限小尺寸图标、SVG 内联。

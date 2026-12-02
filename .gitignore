@@ -15,3 +15,10 @@ app/build/
 app/assets/_shots/
 
 app/assets/fonts/
+
+# P1 资产规程：安装包与归档不进主仓（只走 GitHub Release / 归档仓）
+apk/versions/*.apk
+docs/dl/*.apk
+*.tar
+*.tar.gz
+backups/

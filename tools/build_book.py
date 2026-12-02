@@ -25,9 +25,13 @@ import style_v328
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
-BASE = os.path.join(ROOT, '三字经·样书·五课合览.html')
-if not os.path.exists(BASE):
-    BASE = os.path.join(ROOT, '_archive', '旧样张与旧课数样书', '三字经·样书·五课合览.html')
+# 1–5 课原页源文件查找优先级：tools/base（主库保留）→ 仓库根 → 旧归档（历史回退，不报错）
+_BASE_CANDIDATES = [
+    os.path.join(ROOT, 'tools', 'base', '三字经·样书·五课合览.html'),
+    os.path.join(ROOT, '三字经·样书·五课合览.html'),
+    os.path.join(ROOT, '_archive', '旧样张与旧课数样书', '三字经·样书·五课合览.html'),
+]
+BASE = next((p for p in _BASE_CANDIDATES if os.path.exists(p)), _BASE_CANDIDATES[0])
 
 PH_CSS = """
 figure.ph .phbox{width:100%;aspect-ratio:4/3;border:1px dashed #D6C9AE;background:#FBF7EC;
