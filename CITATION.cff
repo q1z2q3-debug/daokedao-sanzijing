@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "若引用本编，请注明书名与站点。"
+title: "润泽说"
+version: "4.24"
+license: CC-BY-NC-SA-4.0
+url: https://q1z2q3-debug.github.io/daokedao-sanzijing/
+authors:
+  - family-names: "乔忠"
+    name: "润泽"
